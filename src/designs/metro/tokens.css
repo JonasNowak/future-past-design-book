@@ -1,0 +1,1765 @@
+/* ==========================================================================
+   METRO UI (Windows Phone 8.1 / Zune / Microsoft Design Language)
+   Strictly scoped under [data-lang="metro"] — zero bleed into host shell.
+   Authentic WP8.1 ThemeResources.xaml tokens, Selawik ramp, WinJS motion,
+   0px square geometry (circles strictly reserved for App Bar & Radio dots).
+   ========================================================================== */
+
+/* ---- Keyframes (mt- prefixed) ---- */
+@keyframes mt-dot-travel {
+  0% {
+    transform: translateX(-12px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateX(34%);
+    animation-timing-function: linear;
+  }
+  68% {
+    transform: translateX(62%);
+    animation-timing-function: cubic-bezier(0.7, 0.0, 0.9, 0.3);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100% + 16px));
+    opacity: 0;
+  }
+}
+
+@keyframes mt-turnstile-in {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) rotateY(22deg) translateX(18px);
+    transform-origin: left center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(700px) rotateY(0deg) translateX(0);
+    transform-origin: left center;
+  }
+}
+
+@keyframes mt-alert-flip {
+  0% {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-80deg);
+    transform-origin: top center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0deg);
+    transform-origin: top center;
+  }
+}
+
+@keyframes mt-eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* ---- Core Theme Tokens: Dark (WP8.1 Default) ---- */
+[data-lang="metro"],
+[data-lang="metro"][data-mode="dark"] {
+  --mt-bg: #000000;
+  --mt-fg: #FFFFFF;
+  --mt-fg-subtle: rgba(255, 255, 255, 0.60);
+  --mt-fg-disabled: rgba(255, 255, 255, 0.40);
+  --mt-chrome: #1F1F1F;
+  --mt-chrome-elevated: #2B2B2B;
+  --mt-chrome-overlay: rgba(31, 31, 31, 0.92);
+  --mt-border: rgba(255, 255, 255, 0.75);
+  --mt-border-strong: #FFFFFF;
+  --mt-inactive: rgba(255, 255, 255, 0.20);
+  --mt-press-wash: rgba(255, 255, 255, 0.22);
+  --mt-contrast-bg: #FFFFFF;
+  --mt-contrast-fg: #000000;
+
+  /* Authentic WP8.1 TextBox: ALWAYS light-fill rectangle with dark ink */
+  --mt-textbox-bg: #D9D9D9;
+  --mt-textbox-bg-focus: #FFFFFF;
+  --mt-textbox-fg: #000000;
+  --mt-textbox-placeholder: rgba(0, 0, 0, 0.56);
+  --mt-textbox-border: #BFBFBF;
+
+  /* User-selectable WP8 System Accent (Cobalt/Cyan default) */
+  --mt-accent: #1BA1E2;
+  --mt-on-accent: #FFFFFF;
+  --mt-accent-cobalt: #1BA1E2;
+  --mt-accent-crimson: #A20025;
+  --mt-accent-emerald: #008A00;
+  --mt-accent-amber: #F0A30A;
+  --mt-danger: #E51400;
+
+  /* Typography */
+  --mt-font-sans: "Selawik", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mt-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Motion — WinJS Primary & WP8 Toolkit */
+  --mt-ease-primary: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --mt-ease-pivot: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --mt-dur-tilt: 120ms;
+  --mt-dur-nudge: 90ms;
+  --mt-dur-pivot: 250ms;
+  --mt-dur-page: 300ms;
+
+  /* Geometry */
+  --mt-unit: 12px;
+  --mt-tile-gap: 4px;
+  --mt-radius-square: 0px;
+  --mt-radius-round: 50%;
+
+  color: var(--mt-fg);
+  background-color: var(--mt-bg);
+  font-family: var(--mt-font-sans);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Light Theme (WP8.1 ThemeResources.xaml — 87% black ink, not pure inversion) ---- */
+[data-lang="metro"][data-mode="light"] {
+  --mt-bg: #FFFFFF;
+  --mt-fg: rgba(0, 0, 0, 0.87);
+  --mt-fg-subtle: rgba(0, 0, 0, 0.40);
+  --mt-fg-disabled: rgba(0, 0, 0, 0.30);
+  --mt-chrome: #DDDDDD;
+  --mt-chrome-elevated: #ECECEC;
+  --mt-chrome-overlay: rgba(221, 221, 221, 0.94);
+  --mt-border: rgba(0, 0, 0, 0.60);
+  --mt-border-strong: rgba(0, 0, 0, 0.87);
+  --mt-inactive: rgba(0, 0, 0, 0.18);
+  --mt-press-wash: rgba(0, 0, 0, 0.15);
+  --mt-contrast-bg: rgba(0, 0, 0, 0.87);
+  --mt-contrast-fg: #FFFFFF;
+
+  --mt-textbox-bg: #EBEBEB;
+  --mt-textbox-bg-focus: #FFFFFF;
+  --mt-textbox-fg: rgba(0, 0, 0, 0.87);
+  --mt-textbox-placeholder: rgba(0, 0, 0, 0.50);
+  --mt-textbox-border: rgba(0, 0, 0, 0.42);
+}
+
+/* ---- Dynamic Accent Attribute Presets ---- */
+[data-lang="metro"][data-accent="cobalt"] {
+  --mt-accent: #1BA1E2;
+  --mt-on-accent: #FFFFFF;
+}
+[data-lang="metro"][data-accent="crimson"] {
+  --mt-accent: #A20025;
+  --mt-on-accent: #FFFFFF;
+}
+[data-lang="metro"][data-accent="emerald"] {
+  --mt-accent: #008A00;
+  --mt-on-accent: #FFFFFF;
+}
+[data-lang="metro"][data-accent="amber"] {
+  --mt-accent: #F0A30A;
+  --mt-on-accent: #FFFFFF;
+}
+
+/* Scoped box-sizing reset */
+[data-lang="metro"] *,
+[data-lang="metro"] *::before,
+[data-lang="metro"] *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   PROCEDURAL TEXTURE & SURFACE SWATCHES (Authentically Digital Planes)
+   ========================================================================== */
+
+/* 1. Flat Digital Plane: True OLED black / white canvas, zero noise, Swiss hairline */
+[data-lang="metro"] .mt-tex-flat-plane,
+[data-lang="metro"].mt-tex-flat-plane {
+  background-color: var(--mt-bg);
+  background-image:
+    linear-gradient(to right, var(--mt-inactive) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mt-inactive) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-top: 3px solid var(--mt-accent);
+  border-radius: 0;
+  position: relative;
+}
+
+/* 2. Live Tile Mosaic: Sharp 0px 12dp grid tile geometry in system accent */
+[data-lang="metro"] .mt-tex-live-tile,
+[data-lang="metro"].mt-tex-live-tile {
+  background-color: var(--mt-bg);
+  background-image:
+    linear-gradient(90deg, var(--mt-accent) 0 48%, transparent 48% 52%, var(--mt-chrome) 52% 100%),
+    linear-gradient(180deg, transparent 0 48%, var(--mt-bg) 48% 54%, transparent 54% 100%);
+  background-size: 100% 100%;
+  border-radius: 0;
+  position: relative;
+}
+
+/* 3. Panorama Bleed: Horizontal Swiss transit band with edge-clipped type rhythm */
+[data-lang="metro"] .mt-tex-panorama-bleed,
+[data-lang="metro"].mt-tex-panorama-bleed {
+  background-color: var(--mt-bg);
+  background-image:
+    linear-gradient(90deg, var(--mt-accent) 0 6px, transparent 6px 100%),
+    linear-gradient(180deg, transparent 0 68%, var(--mt-chrome) 68% 100%);
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+[data-lang="metro"] .mt-tex-panorama-bleed::after,
+[data-lang="metro"].mt-tex-panorama-bleed::after {
+  content: "panorama";
+  position: absolute;
+  left: 14px;
+  top: 6px;
+  font-family: var(--mt-font-sans);
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--mt-fg);
+  opacity: 0.28;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 4. Accent Rail & Chrome Slab: WP8 #1F1F1F chrome paired with 4px location rail */
+[data-lang="metro"] .mt-tex-accent-rail,
+[data-lang="metro"].mt-tex-accent-rail {
+  background-color: var(--mt-chrome);
+  background-image:
+    linear-gradient(90deg, var(--mt-accent) 0 4px, transparent 4px 100%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 11px,
+      var(--mt-inactive) 11px 12px
+    );
+  border-radius: 0;
+  position: relative;
+}
+
+/* ==========================================================================
+   MOTION INTERACTIONS — 3D TILT-ON-PRESS & CONTENT PRESS NUDGE
+   ========================================================================== */
+
+[data-lang="metro"] .mt-tilt {
+  transform-style: preserve-3d;
+  transition: transform var(--mt-dur-tilt) var(--mt-ease-primary);
+  will-change: transform;
+}
+
+[data-lang="metro"] .mt-tilt.is-tilting {
+  transform: perspective(650px)
+    rotateX(var(--mt-tilt-x, 5deg))
+    rotateY(var(--mt-tilt-y, -5deg))
+    scale(0.97);
+}
+
+[data-lang="metro"] .mt-tilt:active:not(.is-tilting) {
+  transform: perspective(650px) rotateX(6deg) rotateY(-4deg) scale(0.97);
+}
+
+[data-lang="metro"] .mt-press-nudge {
+  transition: transform var(--mt-dur-nudge) var(--mt-ease-primary);
+}
+
+[data-lang="metro"] .mt-press-nudge:active {
+  transform: translate(-4px, 4px);
+}
+
+/* ==========================================================================
+   PRIMITIVE CONTROLS (Shared between spec.js & music-mockup.js)
+   ========================================================================== */
+
+[data-lang="metro"] .mt-prim-root {
+  container-type: inline-size;
+  background-color: var(--mt-bg);
+  color: var(--mt-fg);
+  font-family: var(--mt-font-sans);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+[data-lang="metro"] .mt-prim-body {
+  padding: 12px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+[data-lang="metro"] .mt-prim-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-lang="metro"] .mt-overline {
+  font-family: var(--mt-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mt-fg-subtle);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* ---- Top-Anchored WP8 Flat Banner Alert / MessageBox ---- */
+[data-lang="metro"] .mt-alert-banner {
+  background-color: var(--mt-chrome);
+  color: var(--mt-fg);
+  border-left: 4px solid var(--mt-accent);
+  border-radius: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: mt-alert-flip var(--mt-dur-page) var(--mt-ease-primary) both;
+}
+
+[data-lang="metro"] .mt-alert-banner.mt-alert-danger {
+  border-left-color: var(--mt-danger);
+}
+
+[data-lang="metro"] .mt-alert-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+[data-lang="metro"] .mt-alert-title {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--mt-fg);
+}
+
+[data-lang="metro"] .mt-alert-tag {
+  font-family: var(--mt-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mt-accent);
+}
+
+[data-lang="metro"] .mt-alert-danger .mt-alert-tag {
+  color: var(--mt-danger);
+}
+
+[data-lang="metro"] .mt-alert-copy {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--mt-fg-subtle);
+  margin: 0;
+}
+
+[data-lang="metro"] .mt-alert-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+/* ---- Accent Swatch Picker (Sharp 0px WP8 Color Chips) ---- */
+[data-lang="metro"] .mt-accent-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+[data-lang="metro"] .mt-accent-chip {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--mt-dur-tilt) var(--mt-ease-primary), border-color 120ms ease;
+}
+
+[data-lang="metro"] .mt-accent-chip[aria-pressed="true"] {
+  border-color: var(--mt-fg);
+  outline: 2px solid var(--mt-bg);
+  outline-offset: -4px;
+}
+
+[data-lang="metro"] .mt-accent-chip:focus-visible {
+  outline: 2px solid var(--mt-fg);
+  outline-offset: 2px;
+}
+
+[data-lang="metro"] .mt-accent-name {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: lowercase;
+  color: var(--mt-accent);
+  margin-left: 4px;
+}
+
+/* ---- Metro Border Button (Strict 0px, 2px stroke, flush-left intrinsic width) ---- */
+[data-lang="metro"] .mt-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-lang="metro"] .mt-btn {
+  appearance: none;
+  background: transparent;
+  color: var(--mt-fg);
+  border: 2px solid var(--mt-fg);
+  border-radius: 0;
+  padding: 7px 14px;
+  min-height: 36px;
+  font-family: var(--mt-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 90ms ease, color 90ms ease, border-color 90ms ease, transform var(--mt-dur-tilt) var(--mt-ease-primary);
+}
+
+[data-lang="metro"] .mt-btn:hover:not(:disabled) {
+  background-color: var(--mt-inactive);
+}
+
+[data-lang="metro"] .mt-btn:active:not(:disabled) {
+  background-color: var(--mt-press-wash);
+  transform: scale(0.98);
+}
+
+[data-lang="metro"] .mt-btn:focus-visible {
+  outline: 2px solid var(--mt-accent);
+  outline-offset: 2px;
+}
+
+[data-lang="metro"] .mt-btn-primary {
+  background-color: var(--mt-accent);
+  border-color: var(--mt-accent);
+  color: var(--mt-on-accent);
+}
+
+[data-lang="metro"] .mt-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  background-color: var(--mt-accent);
+}
+
+[data-lang="metro"] .mt-btn-danger {
+  border-color: var(--mt-danger);
+  color: var(--mt-danger);
+}
+
+[data-lang="metro"] .mt-btn-danger:hover:not(:disabled) {
+  background-color: rgba(229, 20, 0, 0.16);
+}
+
+[data-lang="metro"] .mt-btn:disabled {
+  opacity: 0.40;
+  cursor: not-allowed;
+}
+
+/* ---- Pivot Headers (Lowercase Light, 3px square accent underline, edge bleed) ---- */
+[data-lang="metro"] .mt-pivot-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--mt-inactive);
+  padding-bottom: 0;
+}
+
+[data-lang="metro"] .mt-pivot-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 2px 0 8px;
+  margin-bottom: -1px;
+  font-family: var(--mt-font-sans);
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  color: var(--mt-fg-subtle);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: color var(--mt-dur-pivot) var(--mt-ease-pivot), border-color var(--mt-dur-pivot) var(--mt-ease-pivot);
+}
+
+[data-lang="metro"] .mt-pivot-tab:hover {
+  color: var(--mt-fg);
+}
+
+[data-lang="metro"] .mt-pivot-tab[aria-selected="true"] {
+  color: var(--mt-fg);
+  border-bottom-color: var(--mt-accent);
+}
+
+[data-lang="metro"] .mt-pivot-tab:focus-visible {
+  outline: 2px solid var(--mt-accent);
+  outline-offset: 2px;
+}
+
+/* ---- WP8 Rectangular ToggleSwitch (52x20px track + 2px gutter + overhanging square thumb) ---- */
+[data-lang="metro"] .mt-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+
+[data-lang="metro"] .mt-toggle-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-lang="metro"] .mt-toggle-label {
+  font-size: 12px;
+  color: var(--mt-fg-subtle);
+  line-height: 1.2;
+}
+
+[data-lang="metro"] .mt-toggle-state {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--mt-fg);
+  line-height: 1.15;
+}
+
+[data-lang="metro"] .mt-toggle {
+  appearance: none;
+  position: relative;
+  width: 52px;
+  height: 20px;
+  padding: 2px;
+  border: 2px solid var(--mt-fg);
+  border-radius: 0;
+  background-color: var(--mt-bg);
+  cursor: pointer;
+  flex: 0 0 auto;
+  overflow: visible;
+  transition: border-color var(--mt-dur-pivot) var(--mt-ease-primary);
+}
+
+[data-lang="metro"] .mt-toggle-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background-color: var(--mt-accent);
+  border-radius: 0;
+  transition: width var(--mt-dur-pivot) var(--mt-ease-primary);
+}
+
+[data-lang="metro"] .mt-toggle[aria-checked="true"] .mt-toggle-fill {
+  width: 100%;
+}
+
+[data-lang="metro"] .mt-toggle-thumb {
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  width: 14px;
+  height: 24px;
+  background-color: var(--mt-fg);
+  border: 2px solid var(--mt-bg);
+  border-radius: 0;
+  transition: transform var(--mt-dur-pivot) var(--mt-ease-primary);
+}
+
+[data-lang="metro"] .mt-toggle[aria-checked="true"] .mt-toggle-thumb {
+  transform: translateX(38px);
+}
+
+[data-lang="metro"] .mt-toggle:focus-visible {
+  outline: 2px solid var(--mt-accent);
+  outline-offset: 4px;
+}
+
+/* ---- WP8 Square CheckBox (20x20px) & Round Radio (20px circle + 10px dot — RESERVED!) ---- */
+[data-lang="metro"] .mt-choice-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+[data-lang="metro"] .mt-check-label,
+[data-lang="metro"] .mt-radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--mt-fg);
+  user-select: none;
+}
+
+[data-lang="metro"] .mt-check-box {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--mt-fg);
+  border-radius: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+[data-lang="metro"] .mt-check-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+[data-lang="metro"] .mt-check-input:checked + .mt-check-box {
+  background-color: var(--mt-accent);
+  border-color: var(--mt-accent);
+}
+
+[data-lang="metro"] .mt-check-input:focus-visible + .mt-check-box {
+  outline: 2px solid var(--mt-accent);
+  outline-offset: 2px;
+}
+
+[data-lang="metro"] .mt-radio-outer {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--mt-fg);
+  border-radius: var(--mt-radius-round);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+[data-lang="metro"] .mt-radio-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--mt-radius-round);
+  background-color: transparent;
+  transition: background-color 120ms ease, transform 120ms var(--mt-ease-primary);
+  transform: scale(0.4);
+}
+
+[data-lang="metro"] .mt-check-input:checked + .mt-radio-outer .mt-radio-dot {
+  background-color: var(--mt-accent);
+  transform: scale(1);
+}
+
+[data-lang="metro"] .mt-check-input:focus-visible + .mt-radio-outer {
+  outline: 2px solid var(--mt-accent);
+  outline-offset: 2px;
+}
+
+/* ---- WP8 Light-Fill Metro TextBox (0px, 3px border, dark ink on both themes!) ---- */
+[data-lang="metro"] .mt-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+[data-lang="metro"] .mt-textbox {
+  appearance: none;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 34px 7px 10px;
+  border: 3px solid var(--mt-textbox-border);
+  border-radius: 0;
+  background-color: var(--mt-textbox-bg);
+  color: var(--mt-textbox-fg);
+  font-family: var(--mt-font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.25;
+  caret-color: var(--mt-accent);
+  outline: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+[data-lang="metro"] .mt-textbox::placeholder {
+  color: var(--mt-textbox-placeholder);
+}
+
+[data-lang="metro"] .mt-textbox:focus {
+  background-color: var(--mt-textbox-bg-focus);
+  border-color: var(--mt-accent);
+}
+
+[data-lang="metro"] .mt-textbox-clear {
+  position: absolute;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mt-textbox-fg);
+  font-family: var(--mt-font-sans);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.65;
+}
+
+[data-lang="metro"] .mt-textbox-clear:hover {
+  opacity: 1;
+  color: var(--mt-accent);
+}
+
+/* ---- WP8 Rectangular Slider (10px sharp track, 10x24px rectangular thumb) ---- */
+[data-lang="metro"] .mt-slider-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 28px;
+}
+
+[data-lang="metro"] .mt-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 0;
+  background: linear-gradient(
+    to right,
+    var(--mt-accent) 0%,
+    var(--mt-accent) var(--mt-fill-pct, 50%),
+    var(--mt-inactive) var(--mt-fill-pct, 50%),
+    var(--mt-inactive) 100%
+  );
+  outline: none;
+  cursor: pointer;
+  margin: 0;
+}
+
+[data-lang="metro"] .mt-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 24px;
+  border-radius: 0;
+  background: var(--mt-fg);
+  border: 2px solid var(--mt-bg);
+  cursor: pointer;
+}
+
+[data-lang="metro"] .mt-slider::-moz-range-thumb {
+  width: 10px;
+  height: 24px;
+  border-radius: 0;
+  background: var(--mt-fg);
+  border: 2px solid var(--mt-bg);
+  cursor: pointer;
+}
+
+[data-lang="metro"] .mt-slider:focus-visible {
+  outline: 2px solid var(--mt-accent);
+  outline-offset: 6px;
+}
+
+/* ---- 5-Dot Traveling Indeterminate Progress Bar (Signature WP8 Loader) ---- */
+[data-lang="metro"] .mt-dots-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+[data-lang="metro"] .mt-dot {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 0;
+  background-color: var(--mt-accent);
+  animation: mt-dot-travel 2.3s cubic-bezier(0.1, 0.7, 0.3, 1) infinite;
+}
+
+[data-lang="metro"] .mt-dot:nth-child(2) { animation-delay: 0.14s; }
+[data-lang="metro"] .mt-dot:nth-child(3) { animation-delay: 0.28s; }
+[data-lang="metro"] .mt-dot:nth-child(4) { animation-delay: 0.42s; }
+[data-lang="metro"] .mt-dot:nth-child(5) { animation-delay: 0.56s; }
+
+/* Determinate Rectangular Progress Bar */
+[data-lang="metro"] .mt-progress-bar {
+  width: 100%;
+  height: 5px;
+  background-color: var(--mt-inactive);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+[data-lang="metro"] .mt-progress-fill {
+  height: 100%;
+  background-color: var(--mt-accent);
+  border-radius: 0;
+  transition: width 180ms var(--mt-ease-primary);
+}
+
+/* Sharp Square Status Badge (zero pill rounding) */
+[data-lang="metro"] .mt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 0;
+  background-color: var(--mt-accent);
+  color: var(--mt-on-accent);
+  font-family: var(--mt-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+[data-lang="metro"] .mt-badge-chrome {
+  background-color: var(--mt-chrome);
+  color: var(--mt-fg);
+  border-left: 3px solid var(--mt-accent);
+}
+
+/* ---- WP8 Bottom Application Bar (Circular 42px Icon Buttons — RESERVED!) ---- */
+[data-lang="metro"] .mt-appbar {
+  background-color: var(--mt-chrome);
+  color: var(--mt-fg);
+  padding: 10px 12px 10px;
+  position: relative;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background-color 180ms ease;
+}
+
+[data-lang="metro"] .mt-appbar-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  position: relative;
+  padding-right: 26px;
+}
+
+[data-lang="metro"] .mt-appbar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+[data-lang="metro"] .mt-appbar-btn {
+  appearance: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 2px solid var(--mt-fg);
+  border-radius: var(--mt-radius-round);
+  background: transparent;
+  color: var(--mt-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 100ms ease, color 100ms ease, border-color 100ms ease, transform 100ms var(--mt-ease-primary);
+}
+
+[data-lang="metro"] .mt-appbar-btn:hover {
+  border-color: var(--mt-accent);
+  color: var(--mt-accent);
+}
+
+[data-lang="metro"] .mt-appbar-btn:active,
+[data-lang="metro"] .mt-appbar-btn.is-active {
+  background-color: var(--mt-fg);
+  border-color: var(--mt-fg);
+  color: var(--mt-chrome);
+}
+
+[data-lang="metro"] .mt-appbar-btn:focus-visible {
+  outline: 2px solid var(--mt-accent);
+  outline-offset: 3px;
+}
+
+[data-lang="metro"] .mt-appbar-label {
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: lowercase;
+  color: var(--mt-fg);
+  line-height: 1;
+  display: none;
+}
+
+[data-lang="metro"] .mt-appbar.is-expanded .mt-appbar-label {
+  display: block;
+}
+
+[data-lang="metro"] .mt-appbar-dots {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--mt-fg);
+  font-size: 20px;
+  letter-spacing: 2px;
+  line-height: 1;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+
+[data-lang="metro"] .mt-appbar-dots:hover {
+  color: var(--mt-accent);
+}
+
+[data-lang="metro"] .mt-appbar-menu {
+  display: none;
+  flex-direction: column;
+  border-top: 1px solid var(--mt-inactive);
+  padding-top: 6px;
+}
+
+[data-lang="metro"] .mt-appbar.is-expanded .mt-appbar-menu {
+  display: flex;
+}
+
+[data-lang="metro"] .mt-appbar-menu-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--mt-fg);
+  text-align: left;
+  padding: 8px 4px;
+  font-family: var(--mt-font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: lowercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[data-lang="metro"] .mt-appbar-menu-btn:hover {
+  color: var(--mt-accent);
+}
+
+/* ==========================================================================
+   MUSIC MOCKUP — ALL 3 RENDITIONS (Zune / WP8.1 Music+Videos Hub)
+   ========================================================================== */
+
+[data-lang="metro"] .mt-music-root {
+  container-type: inline-size;
+  background-color: var(--mt-bg);
+  color: var(--mt-fg);
+  font-family: var(--mt-font-sans);
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  user-select: none;
+}
+
+[data-lang="metro"] .mt-music-root.is-compact {
+  min-height: 460px;
+}
+
+/* Top Status Tray & App Overline */
+[data-lang="metro"] .mt-music-tray {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 4px;
+}
+
+[data-lang="metro"] .mt-app-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mt-fg);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-lang="metro"] .mt-app-title-accent {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--mt-accent);
+  border-radius: 0;
+}
+
+[data-lang="metro"] .mt-tray-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-lang="metro"] .mt-tray-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 2px 0 3px;
+  font-family: var(--mt-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: lowercase;
+  color: var(--mt-fg-subtle);
+  cursor: pointer;
+}
+
+[data-lang="metro"] .mt-tray-tab[aria-selected="true"] {
+  color: var(--mt-fg);
+  border-bottom-color: var(--mt-accent);
+}
+
+/* Top-Anchored Simulated Alert inside Music Mockup */
+[data-lang="metro"] .mt-music-alert {
+  display: none;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Panel Container */
+[data-lang="metro"] .mt-music-stage {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+[data-lang="metro"] .mt-panel {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  animation: mt-turnstile-in 260ms var(--mt-ease-primary) both;
+}
+
+[data-lang="metro"] .mt-panel[hidden] {
+  display: none;
+}
+
+/* ---- Oversized Lowercase Panoramic Header (Bleeds past right edge!) ---- */
+[data-lang="metro"] .mt-panorama-head {
+  padding: 2px 0 6px 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+[data-lang="metro"] .mt-panorama-title {
+  margin: 0;
+  font-family: var(--mt-font-sans);
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+  color: var(--mt-fg);
+  flex: 0 0 auto;
+}
+
+[data-lang="metro"] .mt-panorama-peek {
+  font-family: var(--mt-font-sans);
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+  color: var(--mt-fg);
+  opacity: 0.22;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+/* ---- RENDITION 1: NOW PLAYING (Zune / WP8 Music Hub) ---- */
+[data-lang="metro"] .mt-np-body {
+  flex: 1 1 auto;
+  padding: 6px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+[data-lang="metro"] .mt-np-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Full-Bleed Square Geometric Live Tile Cover */
+[data-lang="metro"] .mt-cover-tile {
+  position: relative;
+  width: 100%;
+  max-width: 224px;
+  aspect-ratio: 1 / 1;
+  background-color: var(--mt-accent);
+  border-radius: 0;
+  overflow: hidden;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+[data-lang="metro"] .mt-cover-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-lang="metro"] .mt-cover-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-family: var(--mt-font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mt-on-accent);
+  opacity: 0.92;
+}
+
+[data-lang="metro"] .mt-cover-caption {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  right: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--mt-on-accent);
+}
+
+[data-lang="metro"] .mt-cover-tile-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+[data-lang="metro"] .mt-cover-bpm {
+  font-family: var(--mt-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.88;
+}
+
+/* Track Typographic Stack */
+[data-lang="metro"] .mt-np-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+[data-lang="metro"] .mt-np-artist {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mt-accent);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="metro"] .mt-np-track {
+  font-size: 24px;
+  font-weight: 350;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--mt-fg);
+  margin: 0;
+  word-break: break-word;
+}
+
+[data-lang="metro"] .mt-np-album {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--mt-fg-subtle);
+  margin: 0;
+}
+
+[data-lang="metro"] .mt-np-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+[data-lang="metro"] .mt-np-chip {
+  font-family: var(--mt-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 0;
+  background-color: var(--mt-chrome);
+  color: var(--mt-fg-subtle);
+  letter-spacing: 0.04em;
+}
+
+/* Razor-Sharp Rectangular Seek Bar */
+[data-lang="metro"] .mt-seek-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-lang="metro"] .mt-seek-track {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+[data-lang="metro"] .mt-seek-rail {
+  width: 100%;
+  height: 5px;
+  background-color: var(--mt-inactive);
+  border-radius: 0;
+  position: relative;
+  overflow: visible;
+}
+
+[data-lang="metro"] .mt-seek-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--mt-accent);
+  border-radius: 0;
+}
+
+[data-lang="metro"] .mt-seek-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 8px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  background-color: var(--mt-fg);
+  border: 1px solid var(--mt-bg);
+  border-radius: 0;
+  pointer-events: none;
+}
+
+[data-lang="metro"] .mt-seek-times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mt-font-mono);
+  font-size: 11px;
+  color: var(--mt-fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="metro"] .mt-np-flags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+[data-lang="metro"] .mt-flag-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 2px 0;
+  font-family: var(--mt-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: lowercase;
+  color: var(--mt-fg-subtle);
+  cursor: pointer;
+}
+
+[data-lang="metro"] .mt-flag-btn[aria-pressed="true"] {
+  color: var(--mt-accent);
+}
+
+/* ---- RENDITION 2: LIBRARY & QUEUE (Pivot Hub) ---- */
+[data-lang="metro"] .mt-lib-head {
+  padding: 2px 0 0 14px;
+}
+
+[data-lang="metro"] .mt-lib-search {
+  padding: 12px 14px 8px;
+}
+
+[data-lang="metro"] .mt-lib-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+}
+
+[data-lang="metro"] .mt-letter-marker {
+  padding: 10px 14px 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-lang="metro"] .mt-letter-tile {
+  width: 28px;
+  height: 28px;
+  background-color: var(--mt-accent);
+  color: var(--mt-on-accent);
+  border-radius: 0;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 0 3px 5px;
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: lowercase;
+  line-height: 1;
+}
+
+[data-lang="metro"] .mt-letter-artist {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mt-fg-subtle);
+}
+
+[data-lang="metro"] .mt-track-row {
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 0;
+  padding: 10px 14px 10px 10px;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--mt-fg);
+}
+
+[data-lang="metro"] .mt-track-row:hover {
+  background-color: var(--mt-chrome);
+}
+
+[data-lang="metro"] .mt-track-row.is-current {
+  border-left-color: var(--mt-accent);
+  background-color: var(--mt-chrome);
+}
+
+[data-lang="metro"] .mt-track-num {
+  font-family: var(--mt-font-mono);
+  font-size: 12px;
+  color: var(--mt-fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="metro"] .mt-track-row.is-current .mt-track-num {
+  color: var(--mt-accent);
+  font-weight: 700;
+}
+
+[data-lang="metro"] .mt-track-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-lang="metro"] .mt-track-title {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--mt-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="metro"] .mt-track-row.is-current .mt-track-title {
+  color: var(--mt-accent);
+  font-weight: 600;
+}
+
+[data-lang="metro"] .mt-track-sub {
+  font-size: 12px;
+  color: var(--mt-fg-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="metro"] .mt-track-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-lang="metro"] .mt-track-dur {
+  font-family: var(--mt-font-mono);
+  font-size: 11px;
+  color: var(--mt-fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="metro"] .mt-mini-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+[data-lang="metro"] .mt-mini-bars span {
+  display: block;
+  width: 2px;
+  height: 100%;
+  background-color: var(--mt-accent);
+  transform-origin: bottom;
+  animation: mt-eq-pulse 720ms ease-in-out infinite;
+}
+
+[data-lang="metro"] .mt-mini-bars span:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+[data-lang="metro"] .mt-mini-bars span:nth-child(3) {
+  animation-delay: 360ms;
+}
+
+[data-lang="metro"] .mt-mini-bars.is-paused span {
+  animation: none;
+  transform: scaleY(0.35);
+}
+
+[data-lang="metro"] .mt-empty-state {
+  padding: 20px 14px;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--mt-fg-subtle);
+  text-align: left;
+}
+
+/* ---- RENDITION 3: SIGNAL & EQ CONSOLE (Live Tile Audio Hub) ---- */
+[data-lang="metro"] .mt-sig-body {
+  flex: 1 1 auto;
+  padding: 4px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-lang="metro"] .mt-sig-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-lang="metro"] .mt-sig-canvas-box {
+  width: 100%;
+  height: 86px;
+  background-color: var(--mt-chrome);
+  border-top: 2px solid var(--mt-accent);
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+[data-lang="metro"] .mt-sig-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-lang="metro"] .mt-sig-canvas-tag {
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  font-family: var(--mt-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mt-fg-subtle);
+  pointer-events: none;
+}
+
+/* 5-Band EQ Grid */
+[data-lang="metro"] .mt-eq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-lang="metro"] .mt-eq-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-lang="metro"] .mt-eq-label {
+  font-family: var(--mt-font-mono);
+  font-size: 11px;
+  color: var(--mt-fg-subtle);
+  white-space: nowrap;
+}
+
+[data-lang="metro"] .mt-eq-val {
+  font-family: var(--mt-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mt-fg);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Filter + Volume Block */
+[data-lang="metro"] .mt-filter-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding-top: 4px;
+  border-top: 1px solid var(--mt-inactive);
+}
+
+[data-lang="metro"] .mt-param-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+[data-lang="metro"] .mt-param-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+[data-lang="metro"] .mt-param-name {
+  color: var(--mt-fg-subtle);
+  text-transform: lowercase;
+}
+
+[data-lang="metro"] .mt-param-readout {
+  font-family: var(--mt-font-mono);
+  font-size: 11px;
+  color: var(--mt-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Square Live Tile Output Route Selectors (4px tile gap, 0px corners!) */
+[data-lang="metro"] .mt-route-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--mt-tile-gap);
+}
+
+[data-lang="metro"] .mt-route-tile {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--mt-chrome);
+  color: var(--mt-fg);
+  padding: 10px 8px 8px;
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+
+[data-lang="metro"] .mt-route-tile[aria-pressed="true"] {
+  background-color: var(--mt-accent);
+  color: var(--mt-on-accent);
+}
+
+[data-lang="metro"] .mt-route-tile:focus-visible {
+  outline: 2px solid var(--mt-fg);
+  outline-offset: -2px;
+}
+
+[data-lang="metro"] .mt-route-code {
+  font-family: var(--mt-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+[data-lang="metro"] .mt-route-short {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+[data-lang="metro"] .mt-sig-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--mt-inactive);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   SIMULATED STATES: [data-sim="rest" | "focus" | "active" | "alert"]
+   ========================================================================== */
+
+[data-lang="metro"][data-sim="focus"] .mt-textbox,
+[data-lang="metro"][data-sim="focus"] .mt-btn-primary,
+[data-lang="metro"][data-sim="focus"] .mt-route-tile[aria-pressed="true"],
+[data-lang="metro"][data-sim="focus"] .mt-seek-track {
+  outline: 2px solid var(--mt-accent);
+  outline-offset: 2px;
+}
+
+[data-lang="metro"][data-sim="focus"] .mt-textbox {
+  background-color: var(--mt-textbox-bg-focus);
+  border-color: var(--mt-accent);
+}
+
+[data-lang="metro"][data-sim="active"] .mt-cover-tile {
+  transform: perspective(650px) rotateX(6deg) rotateY(-6deg) scale(0.965);
+}
+
+[data-lang="metro"][data-sim="active"] .mt-btn:not(.mt-btn-primary):not(:disabled) {
+  background-color: var(--mt-press-wash);
+}
+
+[data-lang="metro"][data-sim="active"] .mt-appbar-btn.mt-btn-play {
+  background-color: var(--mt-fg);
+  border-color: var(--mt-fg);
+  color: var(--mt-chrome);
+}
+
+[data-lang="metro"][data-sim="alert"] .mt-music-alert {
+  display: flex;
+}
+
+/* ==========================================================================
+   CONTAINER-QUERY RESPONSIVENESS (Narrow 320px Comparison vs Wide Full-Page)
+   ========================================================================== */
+
+@container (min-width: 540px) {
+  [data-lang="metro"] .mt-panorama-title,
+  [data-lang="metro"] .mt-panorama-peek {
+    font-size: 56px;
+  }
+
+  [data-lang="metro"] .mt-np-grid {
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+  }
+
+  [data-lang="metro"] .mt-cover-tile {
+    width: 210px;
+    max-width: 210px;
+  }
+
+  [data-lang="metro"] .mt-np-track {
+    font-size: 30px;
+  }
+
+  [data-lang="metro"] .mt-filter-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  [data-lang="metro"] .mt-sig-canvas-box {
+    height: 110px;
+  }
+}
+
+@container (max-width: 360px) {
+  [data-lang="metro"] .mt-panorama-title,
+  [data-lang="metro"] .mt-panorama-peek {
+    font-size: 38px;
+  }
+
+  [data-lang="metro"] .mt-cover-tile {
+    max-width: 176px;
+  }
+
+  [data-lang="metro"] .mt-np-track {
+    font-size: 20px;
+  }
+
+  [data-lang="metro"] .mt-pivot-tab {
+    font-size: 22px;
+  }
+
+  [data-lang="metro"] .mt-appbar-row {
+    gap: 12px;
+  }
+
+  [data-lang="metro"] .mt-appbar-btn {
+    width: 38px;
+    height: 38px;
+  }
+}

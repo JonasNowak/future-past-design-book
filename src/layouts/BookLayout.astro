@@ -1,0 +1,83 @@
+---
+import '../styles/fonts.css';
+import '../styles/book.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  activePath?: string;
+}
+
+const {
+  title,
+  description = 'Interactive Astro Design Book comparing Nothing OS, Teenage Engineering, Bauhaus, suckless, Metro UI, and Antigravity IDE.',
+  activePath = '/',
+} = Astro.props;
+
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const chapters = [
+  { slug: 'nothing', label: '01 Nothing' },
+  { slug: 'teenage-engineering', label: '02 TE' },
+  { slug: 'bauhaus', label: '03 Bauhaus' },
+  { slug: 'suckless', label: '04 suckless' },
+  { slug: 'metro', label: '05 Metro' },
+  { slug: 'antigravity', label: '06 Antigravity' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — Future-Past Design Book</title>
+    <meta name="description" content={description} />
+  </head>
+  <body data-base={B}>
+    <header class="book-nav">
+      <div class="book-nav-inner">
+        <a href={`${B}/`} class="book-brand">
+          <span>FUTURE—PAST</span>
+          <span class="book-brand-folio">DESIGN MONOGRAPH · 6 SYSTEMS</span>
+        </a>
+        <nav class="book-nav-links" aria-label="Primary navigation">
+          <a href={`${B}/`} class="book-nav-link" aria-current={activePath === '/' ? 'page' : undefined}>Cover</a>
+          <a href={`${B}/compare`} class="book-nav-link" aria-current={activePath === '/compare' ? 'page' : undefined}>Compare (6-Col)</a>
+          <a href={`${B}/music`} class="book-nav-link" aria-current={activePath === '/music' ? 'page' : undefined}>Music Studio (3×)</a>
+          <span class="book-nav-sep" aria-hidden="true"></span>
+          {chapters.map((ch) => (
+            <a
+              href={`${B}/book/${ch.slug}`}
+              class="book-nav-link"
+              aria-current={activePath === `/book/${ch.slug}` ? 'page' : undefined}
+            >
+              {ch.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="book-footer">
+      <span>FUTURE—PAST DESIGN BOOK · Minimalism with Latent Material Complexity</span>
+      <span>6 Specialist Subagent Editions · 100% Local SIL OFL Typography · Pure Astro + Vanilla JS/CSS</span>
+    </footer>
+
+    <div id="book-copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+    <script>
+      window.__bookToast = (msg) => {
+        const el = document.getElementById('book-copy-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-shown');
+        clearTimeout(window.__bookToastTimer);
+        window.__bookToastTimer = setTimeout(() => el.classList.remove('is-shown'), 1800);
+      };
+    </script>
+  </body>
+</html>

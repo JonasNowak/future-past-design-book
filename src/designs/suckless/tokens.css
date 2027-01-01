@@ -1,0 +1,1274 @@
+/* ==========================================================================
+ * suckless (dwm / st / dmenu / surf / sent) — Design Language Tokens & Styles
+ * ==========================================================================
+ * Strict rules:
+ *  - ALL selectors scoped under [data-lang="suckless"]
+ *  - Exact dwm/config.def.h dark palette & stark paper-white sent light mode
+ *  - border-radius: 0px | 1px solid borders | transition: none (0ms snap)
+ *  - Zero drop shadows, zero gradients, zero decorative icons
+ *  - Monospace only: "JetBrains Mono", "Space Mono", monospace
+ */
+
+/* --- Base Palette & Dark Mode (dwm/config.def.h exact) --- */
+[data-lang="suckless"],
+[data-lang="suckless"][data-mode="dark"] {
+  --sl-gray1: #222222; /* col_gray1: SchemeNorm bg */
+  --sl-gray2: #444444; /* col_gray2: SchemeNorm border */
+  --sl-gray3: #bbbbbb; /* col_gray3: SchemeNorm fg */
+  --sl-gray4: #eeeeee; /* col_gray4: SchemeSel fg */
+  --sl-cyan: #005577;  /* col_cyan:  SchemeSel bg & focused border */
+  --sl-out-bg: #00ffff; /* dmenu SchemeOut bg */
+  --sl-out-fg: #000000; /* dmenu SchemeOut fg */
+  --sl-alert: #cc3333;  /* UrgentHint / destructive */
+  --sl-alert-fg: #eeeeee;
+
+  --sl-bg: var(--sl-gray1);
+  --sl-surface: #222222;
+  --sl-tty-bg: #111111;
+  --sl-border: var(--sl-gray2);
+  --sl-fg: var(--sl-gray3);
+  --sl-fg-strong: var(--sl-gray4);
+  --sl-fg-dim: #777777;
+  --sl-sel-bg: var(--sl-cyan);
+  --sl-sel-fg: var(--sl-gray4);
+  --sl-sel-border: var(--sl-cyan);
+  --sl-bar-bg: #1a1a1a;
+
+  --sl-font: "JetBrains Mono", "Space Mono", monospace;
+  --sl-border-px: 1px;
+  --sl-radius: 0px;
+}
+
+/* --- Stark Paper Light Mode (sent black-on-white + dwm col_cyan) --- */
+[data-lang="suckless"][data-mode="light"] {
+  --sl-gray1: #ffffff;
+  --sl-gray2: #cccccc;
+  --sl-gray3: #222222;
+  --sl-gray4: #ffffff;
+  --sl-cyan: #005577;
+  --sl-out-bg: #005577;
+  --sl-out-fg: #ffffff;
+  --sl-alert: #cc3333;
+  --sl-alert-fg: #ffffff;
+
+  --sl-bg: #ffffff;
+  --sl-surface: #ffffff;
+  --sl-tty-bg: #f5f5f5;
+  --sl-border: #cccccc;
+  --sl-fg: #222222;
+  --sl-fg-strong: #000000;
+  --sl-fg-dim: #666666;
+  --sl-sel-bg: #005577;
+  --sl-sel-fg: #ffffff;
+  --sl-sel-border: #005577;
+  --sl-bar-bg: #f0f0f0;
+}
+
+/* --- Global Scoped Discipline: 0px, 0ms, No Shadows, Monospace --- */
+[data-lang="suckless"] {
+  font-family: var(--sl-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--sl-fg);
+  background-color: var(--sl-bg);
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  transition: none !important;
+  line-height: 1.35;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-lang="suckless"] *,
+[data-lang="suckless"] *::before,
+[data-lang="suckless"] *::after {
+  font-family: var(--sl-font);
+  font-variant-numeric: tabular-nums;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+  box-sizing: border-box;
+}
+
+[data-lang="suckless"] button,
+[data-lang="suckless"] input {
+  font-family: var(--sl-font);
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--sl-border);
+  padding: 0;
+  margin: 0;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+[data-lang="suckless"] button {
+  cursor: pointer;
+  user-select: none;
+}
+
+[data-lang="suckless"] button:focus-visible,
+[data-lang="suckless"] input:focus-visible {
+  outline: 1px solid var(--sl-sel-border);
+  outline-offset: -1px;
+}
+
+/* ==========================================================================
+ * Procedural Reference Swatches (Zero Gradients — Crisp SVG 1px Bitmaps)
+ * ========================================================================== */
+
+/* 1. st Monospace Cell Raster (10x16 px 1px grid) */
+[data-lang="suckless"] .sl-tex-cellgrid,
+[data-lang="suckless"].sl-tex-cellgrid {
+  background-color: #222222;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18'%3E%3Crect width='12' height='18' fill='%23222222'/%3E%3Cpath d='M12 0H0V18' fill='none' stroke='%23444444' stroke-width='1'/%3E%3Crect x='3' y='5' width='5' height='8' fill='%23005577' fill-opacity='0.35'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  border: 1px solid var(--sl-border);
+}
+
+[data-lang="suckless"][data-mode="light"] .sl-tex-cellgrid,
+[data-lang="suckless"][data-mode="light"].sl-tex-cellgrid {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18'%3E%3Crect width='12' height='18' fill='%23ffffff'/%3E%3Cpath d='M12 0H0V18' fill='none' stroke='%23cccccc' stroke-width='1'/%3E%3Crect x='3' y='5' width='5' height='8' fill='%23005577' fill-opacity='0.18'/%3E%3C/svg%3E");
+}
+
+/* 2. dwm 1px Master-Stack Tiling (mfact = 0.55, borderpx = 1) */
+[data-lang="suckless"] .sl-tex-1px-tiling,
+[data-lang="suckless"].sl-tex-1px-tiling {
+  background-color: #222222;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' fill='%23222222'/%3E%3Crect x='0' y='0' width='120' height='12' fill='%231a1a1a'/%3E%3Crect x='0' y='0' width='18' height='12' fill='%23005577'/%3E%3Cline x1='0' y1='12.5' x2='120' y2='12.5' stroke='%23444444' stroke-width='1'/%3E%3Crect x='1.5' y='14.5' width='64' height='56' fill='%23222222' stroke='%23005577' stroke-width='1'/%3E%3Crect x='67.5' y='14.5' width='51' height='27' fill='%23222222' stroke='%23444444' stroke-width='1'/%3E%3Crect x='67.5' y='43.5' width='51' height='27' fill='%23222222' stroke='%23444444' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: 1px solid var(--sl-border);
+}
+
+[data-lang="suckless"][data-mode="light"] .sl-tex-1px-tiling,
+[data-lang="suckless"][data-mode="light"].sl-tex-1px-tiling {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' fill='%23ffffff'/%3E%3Crect x='0' y='0' width='120' height='12' fill='%23f0f0f0'/%3E%3Crect x='0' y='0' width='18' height='12' fill='%23005577'/%3E%3Cline x1='0' y1='12.5' x2='120' y2='12.5' stroke='%23cccccc' stroke-width='1'/%3E%3Crect x='1.5' y='14.5' width='64' height='56' fill='%23ffffff' stroke='%23005577' stroke-width='1'/%3E%3Crect x='67.5' y='14.5' width='51' height='27' fill='%23ffffff' stroke='%23cccccc' stroke-width='1'/%3E%3Crect x='67.5' y='43.5' width='51' height='27' fill='%23ffffff' stroke='%23cccccc' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* 3. dwm Single-Row Status Bar Strip */
+[data-lang="suckless"] .sl-tex-status-bar,
+[data-lang="suckless"].sl-tex-status-bar {
+  background-color: #222222;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' fill='%23222222'/%3E%3Crect x='0' y='26' width='120' height='20' fill='%231a1a1a'/%3E%3Cline x1='0' y1='26.5' x2='120' y2='26.5' stroke='%23444444' stroke-width='1'/%3E%3Cline x1='0' y1='45.5' x2='120' y2='45.5' stroke='%23444444' stroke-width='1'/%3E%3Crect x='0' y='27' width='16' height='18' fill='%23005577'/%3E%3Crect x='2' y='29' width='3' height='3' fill='%23eeeeee'/%3E%3Crect x='6' y='34' width='5' height='5' fill='%23eeeeee'/%3E%3Crect x='22' y='34' width='5' height='5' fill='%23bbbbbb'/%3E%3Crect x='38' y='34' width='5' height='5' fill='%23bbbbbb'/%3E%3Crect x='18' y='29' width='3' height='3' fill='none' stroke='%23bbbbbb' stroke-width='1'/%3E%3Crect x='54' y='35' width='12' height='2' fill='%23bbbbbb'/%3E%3Crect x='84' y='34' width='30' height='4' fill='%23bbbbbb'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: 1px solid var(--sl-border);
+}
+
+[data-lang="suckless"][data-mode="light"] .sl-tex-status-bar,
+[data-lang="suckless"][data-mode="light"].sl-tex-status-bar {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' fill='%23ffffff'/%3E%3Crect x='0' y='26' width='120' height='20' fill='%23f0f0f0'/%3E%3Cline x1='0' y1='26.5' x2='120' y2='26.5' stroke='%23cccccc' stroke-width='1'/%3E%3Cline x1='0' y1='45.5' x2='120' y2='45.5' stroke='%23cccccc' stroke-width='1'/%3E%3Crect x='0' y='27' width='16' height='18' fill='%23005577'/%3E%3Crect x='2' y='29' width='3' height='3' fill='%23ffffff'/%3E%3Crect x='6' y='34' width='5' height='5' fill='%23ffffff'/%3E%3Crect x='22' y='34' width='5' height='5' fill='%23222222'/%3E%3Crect x='38' y='34' width='5' height='5' fill='%23222222'/%3E%3Crect x='18' y='29' width='3' height='3' fill='none' stroke='%23222222' stroke-width='1'/%3E%3Crect x='54' y='35' width='12' height='2' fill='%23222222'/%3E%3Crect x='84' y='34' width='30' height='4' fill='%23222222'/%3E%3C/svg%3E");
+}
+
+/* 4. dmenu / dwm SchemeSel Inverted Selection Band */
+[data-lang="suckless"] .sl-tex-inverted-sel,
+[data-lang="suckless"].sl-tex-inverted-sel {
+  background-color: #222222;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' fill='%23222222'/%3E%3Crect x='0' y='8' width='68' height='4' fill='%23bbbbbb'/%3E%3Crect x='0' y='22' width='120' height='16' fill='%23005577'/%3E%3Crect x='6' y='28' width='78' height='4' fill='%23eeeeee'/%3E%3Crect x='104' y='26' width='6' height='8' fill='%23eeeeee'/%3E%3Crect x='0' y='46' width='54' height='4' fill='%23bbbbbb'/%3E%3Crect x='0' y='58' width='82' height='4' fill='%23777777'/%3E%3Cline x1='0' y1='18.5' x2='120' y2='18.5' stroke='%23444444' stroke-width='1'/%3E%3Cline x1='0' y1='40.5' x2='120' y2='40.5' stroke='%23444444' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: 1px solid var(--sl-border);
+}
+
+[data-lang="suckless"][data-mode="light"] .sl-tex-inverted-sel,
+[data-lang="suckless"][data-mode="light"].sl-tex-inverted-sel {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' fill='%23ffffff'/%3E%3Crect x='6' y='8' width='68' height='4' fill='%23222222'/%3E%3Crect x='0' y='22' width='120' height='16' fill='%23005577'/%3E%3Crect x='6' y='28' width='78' height='4' fill='%23ffffff'/%3E%3Crect x='104' y='26' width='6' height='8' fill='%23ffffff'/%3E%3Crect x='6' y='46' width='54' height='4' fill='%23222222'/%3E%3Crect x='6' y='58' width='82' height='4' fill='%23666666'/%3E%3Cline x1='0' y1='18.5' x2='120' y2='18.5' stroke='%23cccccc' stroke-width='1'/%3E%3Cline x1='0' y1='40.5' x2='120' y2='40.5' stroke='%23cccccc' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+ * Simulated States ([data-sim="rest" | "focus" | "active" | "alert"])
+ * ========================================================================== */
+
+[data-lang="suckless"][data-sim="focus"] .sl-app,
+[data-lang="suckless"] [data-sim="focus"].sl-app {
+  border-color: var(--sl-sel-border);
+}
+
+[data-lang="suckless"][data-sim="focus"] .sl-pane-master,
+[data-lang="suckless"] [data-sim="focus"] .sl-pane-master {
+  border-color: var(--sl-sel-border);
+}
+
+[data-lang="suckless"][data-sim="focus"] .sl-sim-flag,
+[data-lang="suckless"] [data-sim="focus"] .sl-sim-flag {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+}
+
+[data-lang="suckless"][data-sim="active"] .sl-app,
+[data-lang="suckless"] [data-sim="active"].sl-app {
+  border-color: var(--sl-sel-border);
+}
+
+[data-lang="suckless"][data-sim="active"] .sl-pane-hdr,
+[data-lang="suckless"] [data-sim="active"] .sl-pane-hdr {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+  border-bottom-color: var(--sl-sel-border);
+}
+
+[data-lang="suckless"][data-sim="active"] .sl-sim-flag,
+[data-lang="suckless"] [data-sim="active"] .sl-sim-flag {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+}
+
+[data-lang="suckless"][data-sim="alert"] .sl-app,
+[data-lang="suckless"] [data-sim="alert"].sl-app {
+  border-color: var(--sl-alert);
+}
+
+[data-lang="suckless"][data-sim="alert"] .sl-topbar,
+[data-lang="suckless"] [data-sim="alert"] .sl-topbar {
+  border-bottom-color: var(--sl-alert);
+}
+
+[data-lang="suckless"][data-sim="alert"] .sl-sim-flag,
+[data-lang="suckless"] [data-sim="alert"] .sl-sim-flag {
+  background: var(--sl-alert);
+  color: var(--sl-alert-fg);
+}
+
+[data-lang="suckless"][data-sim="alert"] .sl-urgent-strip,
+[data-lang="suckless"] [data-sim="alert"] .sl-urgent-strip {
+  display: flex;
+}
+
+/* ==========================================================================
+ * Interactive Primitives Showcase (mountPrimitives)
+ * ========================================================================== */
+
+[data-lang="suckless"] .sl-prim-root {
+  background: var(--sl-bg);
+  color: var(--sl-fg);
+  border: 1px solid var(--sl-border);
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+[data-lang="suckless"] .sl-prim-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--sl-bar-bg);
+  border-bottom: 1px solid var(--sl-border);
+  padding: 2px 6px;
+  font-size: 11px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+[data-lang="suckless"] .sl-prim-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+}
+
+[data-lang="suckless"] .sl-prim-cell {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--sl-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-lang="suckless"] .sl-prim-cell:last-child {
+  border-bottom: none;
+}
+
+[data-lang="suckless"] .sl-prim-label {
+  font-size: 10px;
+  color: var(--sl-fg-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+[data-lang="suckless"] .sl-prim-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+/* dmenu-style bracketed buttons */
+[data-lang="suckless"] .sl-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-bg);
+  color: var(--sl-fg);
+  font-size: 11px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+[data-lang="suckless"] .sl-btn:hover {
+  border-color: var(--sl-sel-border);
+  color: var(--sl-fg-strong);
+}
+
+[data-lang="suckless"] .sl-btn:active,
+[data-lang="suckless"] .sl-btn.is-active,
+[data-lang="suckless"] .sl-btn-primary {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+  border-color: var(--sl-sel-border);
+}
+
+[data-lang="suckless"] .sl-btn-primary:hover {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+  border-color: var(--sl-fg-strong);
+}
+
+[data-lang="suckless"] .sl-btn-danger {
+  border-color: var(--sl-alert);
+  color: var(--sl-alert);
+  background: var(--sl-bg);
+}
+
+[data-lang="suckless"] .sl-btn-danger:hover,
+[data-lang="suckless"] .sl-btn-danger:active,
+[data-lang="suckless"] .sl-btn-danger.is-active {
+  background: var(--sl-alert);
+  color: var(--sl-alert-fg);
+  border-color: var(--sl-alert);
+}
+
+/* Prompt Input */
+[data-lang="suckless"] .sl-prompt-wrap {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-tty-bg);
+  width: 100%;
+}
+
+[data-lang="suckless"] .sl-prompt-wrap:focus-within {
+  border-color: var(--sl-sel-border);
+}
+
+[data-lang="suckless"] .sl-prompt-prefix {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+  padding: 2px 5px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+[data-lang="suckless"] .sl-prompt-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none !important;
+  background: transparent;
+  color: var(--sl-fg-strong);
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+[data-lang="suckless"] .sl-prompt-meta {
+  padding: 2px 5px;
+  font-size: 10px;
+  color: var(--sl-fg-dim);
+  border-left: 1px solid var(--sl-border);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* dwm Tag Bar */
+[data-lang="suckless"] .sl-tagbar {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-bar-bg);
+}
+
+[data-lang="suckless"] .sl-tag {
+  position: relative;
+  border: none;
+  border-right: 1px solid var(--sl-border);
+  padding: 2px 6px;
+  font-size: 11px;
+  color: var(--sl-fg);
+  background: transparent;
+  white-space: nowrap;
+}
+
+[data-lang="suckless"] .sl-tag:last-child {
+  border-right: none;
+}
+
+[data-lang="suckless"] .sl-tag.is-occupied::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 3px;
+  height: 3px;
+  border: 1px solid currentColor;
+}
+
+[data-lang="suckless"] .sl-tag.is-active {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+  font-weight: 700;
+}
+
+[data-lang="suckless"] .sl-tag.is-active::before {
+  background: var(--sl-sel-fg);
+  border-color: var(--sl-sel-fg);
+}
+
+/* Status Tag & ASCII Meters */
+[data-lang="suckless"] .sl-status-tag {
+  display: inline-block;
+  border: 1px solid var(--sl-border);
+  padding: 1px 5px;
+  font-size: 11px;
+  color: var(--sl-fg-strong);
+  background: var(--sl-bar-bg);
+}
+
+[data-lang="suckless"] .sl-ascii-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--sl-fg-strong);
+  cursor: pointer;
+  user-select: none;
+}
+
+[data-lang="suckless"] .sl-ascii-bar-track {
+  border: 1px solid var(--sl-border);
+  background: var(--sl-tty-bg);
+  padding: 1px 4px;
+  letter-spacing: 0;
+  color: var(--sl-fg-strong);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+[data-lang="suckless"] .sl-ascii-bar-fill {
+  color: var(--sl-sel-bg);
+}
+
+[data-lang="suckless"][data-mode="dark"] .sl-ascii-bar-fill {
+  color: #33aacc;
+}
+
+[data-lang="suckless"] .sl-alert-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 6px;
+  background: var(--sl-alert);
+  color: var(--sl-alert-fg);
+  border: 1px solid var(--sl-alert);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+[data-lang="suckless"] .sl-alert-bar.is-acked {
+  background: var(--sl-bar-bg);
+  color: var(--sl-fg-dim);
+  border-color: var(--sl-border);
+  font-weight: 400;
+}
+
+[data-lang="suckless"] .sl-alert-bar .sl-btn {
+  border-color: currentColor;
+  color: inherit;
+  background: transparent;
+  padding: 0 4px;
+  font-size: 10px;
+}
+
+/* ==========================================================================
+ * Music Mockup Shell — Responsive dwm/st/dmenu Architecture
+ * ========================================================================== */
+
+[data-lang="suckless"] .sl-app {
+  container-type: inline-size;
+  container-name: sl-app;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--sl-bg);
+  color: var(--sl-fg);
+  border: 1px solid var(--sl-border);
+  font-size: 11px;
+  line-height: 1.3;
+  overflow: hidden;
+  outline: none;
+}
+
+[data-lang="suckless"] .sl-app:focus {
+  border-color: var(--sl-sel-border);
+}
+
+/* dwm Single-Row Top Bar */
+[data-lang="suckless"] .sl-topbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: var(--sl-bar-bg);
+  border-bottom: 1px solid var(--sl-border);
+  min-height: 22px;
+  font-size: 10.5px;
+  overflow: hidden;
+}
+
+[data-lang="suckless"] .sl-topbar-left {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+[data-lang="suckless"] .sl-topbar-tags {
+  display: flex;
+  align-items: stretch;
+}
+
+[data-lang="suckless"] .sl-bar-tag {
+  position: relative;
+  border: none;
+  border-right: 1px solid var(--sl-border);
+  padding: 2px 5px;
+  font-size: 10.5px;
+  color: var(--sl-fg);
+  background: transparent;
+  white-space: nowrap;
+}
+
+[data-lang="suckless"] .sl-bar-tag::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 2px;
+  height: 2px;
+  background: var(--sl-fg-dim);
+}
+
+[data-lang="suckless"] .sl-bar-tag:hover {
+  color: var(--sl-fg-strong);
+  background: var(--sl-bg);
+}
+
+[data-lang="suckless"] .sl-bar-tag.is-active {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+  font-weight: 700;
+}
+
+[data-lang="suckless"] .sl-bar-tag.is-active::before {
+  background: var(--sl-sel-fg);
+}
+
+[data-lang="suckless"] .sl-layout-sym {
+  border: none;
+  border-right: 1px solid var(--sl-border);
+  padding: 2px 5px;
+  color: var(--sl-fg-strong);
+  background: transparent;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+[data-lang="suckless"] .sl-layout-sym:hover {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+}
+
+[data-lang="suckless"] .sl-topbar-right {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+}
+
+[data-lang="suckless"] .sl-status-readout {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  color: var(--sl-fg-strong);
+  border-left: 1px solid var(--sl-border);
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+[data-lang="suckless"] .sl-sim-flag {
+  display: none;
+  align-items: center;
+  padding: 2px 4px;
+  border-left: 1px solid var(--sl-border);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--sl-fg-dim);
+  white-space: nowrap;
+}
+
+[data-lang="suckless"][data-sim="focus"] .sl-sim-flag,
+[data-lang="suckless"][data-sim="active"] .sl-sim-flag,
+[data-lang="suckless"][data-sim="alert"] .sl-sim-flag,
+[data-lang="suckless"] [data-sim="focus"] .sl-sim-flag,
+[data-lang="suckless"] [data-sim="active"] .sl-sim-flag,
+[data-lang="suckless"] [data-sim="alert"] .sl-sim-flag {
+  display: inline-flex;
+}
+
+/* Urgent Banner (visible in alert sim state) */
+[data-lang="suckless"] .sl-urgent-strip {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px;
+  background: var(--sl-alert);
+  color: var(--sl-alert-fg);
+  border-bottom: 1px solid var(--sl-alert);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Rendition Visibility */
+[data-lang="suckless"] .sl-view {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+[data-lang="suckless"] .sl-view.is-active {
+  display: flex;
+}
+
+/* ==========================================================================
+ * Rendition 1: Now Playing — dwm / st Master-Stack Split
+ * ========================================================================== */
+
+[data-lang="suckless"] .sl-master-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  background: var(--sl-bg);
+}
+
+@container sl-app (min-width: 470px) {
+  [data-lang="suckless"] .sl-master-stack {
+    grid-template-columns: 55% 45%; /* exact dwm mfact = 0.55 */
+  }
+}
+
+[data-lang="suckless"] .sl-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--sl-bg);
+}
+
+[data-lang="suckless"] .sl-pane-master {
+  border-bottom: 1px solid var(--sl-border);
+}
+
+@container sl-app (min-width: 470px) {
+  [data-lang="suckless"] .sl-pane-master {
+    border-bottom: none;
+    border-right: 1px solid var(--sl-sel-border);
+  }
+}
+
+[data-lang="suckless"] .sl-pane-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 6px;
+  background: var(--sl-bar-bg);
+  border-bottom: 1px solid var(--sl-border);
+  font-size: 10px;
+  color: var(--sl-fg-strong);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+[data-lang="suckless"] .sl-pane-master .sl-pane-hdr {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+  border-bottom-color: var(--sl-sel-border);
+  font-weight: 700;
+}
+
+/* Metadata Table (7 fields: TITLE, ARTIST, ALBUM, BPM, KEY, CODEC, BITRATE) */
+[data-lang="suckless"] .sl-meta-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-size: 11px;
+}
+
+[data-lang="suckless"] .sl-meta-row {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  border-bottom: 1px solid var(--sl-border);
+}
+
+[data-lang="suckless"] .sl-meta-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--sl-border);
+}
+
+[data-lang="suckless"] .sl-meta-sub {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  min-width: 0;
+}
+
+[data-lang="suckless"] .sl-meta-sub:first-child {
+  border-right: 1px solid var(--sl-border);
+}
+
+[data-lang="suckless"] .sl-meta-k {
+  padding: 2px 5px;
+  color: var(--sl-fg-dim);
+  background: var(--sl-bar-bg);
+  border-right: 1px solid var(--sl-border);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+[data-lang="suckless"] .sl-meta-v {
+  padding: 2px 6px;
+  color: var(--sl-fg-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+}
+
+[data-lang="suckless"] .sl-meta-v.is-title {
+  font-weight: 700;
+}
+
+/* Clickable ASCII/Block Progress Bar */
+[data-lang="suckless"] .sl-prog-wrap {
+  padding: 5px 6px;
+  background: var(--sl-tty-bg);
+  border-bottom: 1px solid var(--sl-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+[data-lang="suckless"] .sl-prog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--sl-fg);
+}
+
+[data-lang="suckless"] .sl-prog-bar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-bg);
+  padding: 2px 4px;
+  font-size: 11px;
+  color: var(--sl-fg-strong);
+  cursor: pointer;
+  text-align: left;
+  gap: 4px;
+}
+
+[data-lang="suckless"] .sl-prog-bar-btn:hover {
+  border-color: var(--sl-sel-border);
+}
+
+[data-lang="suckless"] .sl-prog-glyphs {
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+[data-lang="suckless"] .sl-prog-filled {
+  color: var(--sl-sel-bg);
+}
+
+[data-lang="suckless"][data-mode="dark"] .sl-prog-filled {
+  color: #33aacc;
+}
+
+[data-lang="suckless"] .sl-prog-pct {
+  flex: 0 0 auto;
+  font-weight: 700;
+  color: var(--sl-fg-strong);
+  min-width: 34px;
+  text-align: right;
+}
+
+/* Stack Pane: Transport + Volume + Next Peek */
+[data-lang="suckless"] .sl-stack-block {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--sl-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-lang="suckless"] .sl-stack-block:last-child {
+  border-bottom: none;
+  flex: 1 1 auto;
+}
+
+[data-lang="suckless"] .sl-transport-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+[data-lang="suckless"] .sl-vol-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+[data-lang="suckless"] .sl-vol-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+[data-lang="suckless"] .sl-vol-meter {
+  font-size: 10.5px;
+  color: var(--sl-fg-strong);
+  padding: 1px 4px;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-tty-bg);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+[data-lang="suckless"] .sl-next-peek {
+  font-size: 10px;
+  color: var(--sl-fg-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-lang="suckless"] .sl-next-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+[data-lang="suckless"] .sl-next-line span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+ * Rendition 2: Library & Queue — dmenu + st Tabular List
+ * ========================================================================== */
+
+[data-lang="suckless"] .sl-dmenu-bar {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--sl-border);
+  background: var(--sl-tty-bg);
+}
+
+[data-lang="suckless"] .sl-dmenu-bar:focus-within {
+  border-bottom-color: var(--sl-sel-border);
+}
+
+[data-lang="suckless"] .sl-dmenu-prompt {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+  padding: 3px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+[data-lang="suckless"] .sl-dmenu-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none !important;
+  background: transparent;
+  color: var(--sl-fg-strong);
+  padding: 3px 6px;
+  font-size: 11px;
+}
+
+[data-lang="suckless"] .sl-dmenu-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  font-size: 10px;
+  color: var(--sl-fg-dim);
+  border-left: 1px solid var(--sl-border);
+  white-space: nowrap;
+}
+
+[data-lang="suckless"] .sl-dmenu-clr {
+  border: none;
+  border-left: 1px solid var(--sl-border);
+  padding: 2px 5px;
+  font-size: 10px;
+  color: var(--sl-fg);
+  background: var(--sl-bar-bg);
+  white-space: nowrap;
+}
+
+[data-lang="suckless"] .sl-dmenu-clr:hover {
+  background: var(--sl-alert);
+  color: var(--sl-alert-fg);
+}
+
+/* Dense 1-Line-Per-Track Table */
+[data-lang="suckless"] .sl-tbl-head,
+[data-lang="suckless"] .sl-tbl-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1.35fr) minmax(0, 1fr) 34px 40px;
+  align-items: center;
+  width: 100%;
+  border-bottom: 1px solid var(--sl-border);
+  font-size: 10.5px;
+  text-align: left;
+}
+
+[data-lang="suckless"] .sl-tbl-head {
+  background: var(--sl-bar-bg);
+  color: var(--sl-fg-dim);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+[data-lang="suckless"] .sl-tbl-head > span,
+[data-lang="suckless"] .sl-tbl-row > span {
+  padding: 3px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-right: 1px solid var(--sl-border);
+}
+
+[data-lang="suckless"] .sl-tbl-head > span:last-child,
+[data-lang="suckless"] .sl-tbl-row > span:last-child {
+  border-right: none;
+  text-align: right;
+}
+
+[data-lang="suckless"] .sl-tbl-head > span:nth-child(4),
+[data-lang="suckless"] .sl-tbl-row > span:nth-child(4) {
+  text-align: right;
+}
+
+[data-lang="suckless"] .sl-tbl-row {
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  background: var(--sl-bg);
+  color: var(--sl-fg);
+  cursor: pointer;
+}
+
+[data-lang="suckless"] .sl-tbl-row:hover {
+  background: var(--sl-bar-bg);
+  color: var(--sl-fg-strong);
+}
+
+[data-lang="suckless"] .sl-tbl-row.is-active {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+  font-weight: 700;
+}
+
+[data-lang="suckless"] .sl-tbl-row.is-active > span {
+  border-right-color: rgba(255, 255, 255, 0.25);
+}
+
+[data-lang="suckless"] .sl-tbl-empty {
+  padding: 10px 6px;
+  text-align: center;
+  color: var(--sl-fg-dim);
+  font-size: 11px;
+  border-bottom: 1px solid var(--sl-border);
+}
+
+[data-lang="suckless"] .sl-queue-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 6px;
+  background: var(--sl-bar-bg);
+  font-size: 10px;
+  color: var(--sl-fg);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+ * Rendition 3: Signal & EQ Console — tty DSP Monitor
+ * ========================================================================== */
+
+[data-lang="suckless"] .sl-dsp-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+}
+
+@container sl-app (min-width: 500px) {
+  [data-lang="suckless"] .sl-dsp-layout {
+    grid-template-columns: 52% 48%;
+  }
+}
+
+[data-lang="suckless"] .sl-dsp-meter-pane {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--sl-border);
+  background: var(--sl-tty-bg);
+  min-width: 0;
+}
+
+@container sl-app (min-width: 500px) {
+  [data-lang="suckless"] .sl-dsp-meter-pane {
+    border-bottom: none;
+    border-right: 1px solid var(--sl-border);
+  }
+}
+
+[data-lang="suckless"] .sl-dsp-canvas-wrap {
+  padding: 4px 6px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+[data-lang="suckless"] .sl-dsp-canvas {
+  display: block;
+  width: 100%;
+  height: 62px;
+  background: var(--sl-tty-bg);
+  border: 1px solid var(--sl-border);
+  image-rendering: pixelated;
+}
+
+[data-lang="suckless"] .sl-dsp-blocks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  padding: 2px 4px;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-bg);
+  color: var(--sl-fg-strong);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+[data-lang="suckless"] .sl-dsp-glyph-line {
+  letter-spacing: 0.08em;
+  color: var(--sl-sel-bg);
+}
+
+[data-lang="suckless"][data-mode="dark"] .sl-dsp-glyph-line {
+  color: #33aacc;
+}
+
+[data-lang="suckless"] .sl-dsp-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--sl-border);
+  font-size: 9.5px;
+  background: var(--sl-bar-bg);
+}
+
+[data-lang="suckless"] .sl-dsp-tel-cell {
+  padding: 2px 4px;
+  border-right: 1px solid var(--sl-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="suckless"] .sl-dsp-tel-cell:last-child {
+  border-right: none;
+}
+
+/* EQ + Cutoff + Routes Pane */
+[data-lang="suckless"] .sl-dsp-ctrl-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--sl-bg);
+}
+
+[data-lang="suckless"] .sl-eq-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+[data-lang="suckless"] .sl-eq-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px auto;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+  border-bottom: 1px solid var(--sl-border);
+  font-size: 10.5px;
+}
+
+[data-lang="suckless"] .sl-eq-band {
+  color: var(--sl-fg-dim);
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+[data-lang="suckless"] .sl-eq-bar {
+  font-size: 10px;
+  color: var(--sl-fg-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+[data-lang="suckless"] .sl-eq-val {
+  text-align: right;
+  color: var(--sl-fg-strong);
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+[data-lang="suckless"] .sl-eq-btns {
+  display: inline-flex;
+  gap: 2px;
+}
+
+[data-lang="suckless"] .sl-step-btn {
+  padding: 0 4px;
+  font-size: 10.5px;
+  line-height: 1.25;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-bar-bg);
+  color: var(--sl-fg-strong);
+}
+
+[data-lang="suckless"] .sl-step-btn:hover {
+  background: var(--sl-sel-bg);
+  color: var(--sl-sel-fg);
+  border-color: var(--sl-sel-border);
+}
+
+/* Cutoff & Output Routes */
+[data-lang="suckless"] .sl-lpf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 5px;
+  border-bottom: 1px solid var(--sl-border);
+  background: var(--sl-bar-bg);
+  font-size: 10px;
+  flex-wrap: wrap;
+}
+
+[data-lang="suckless"] .sl-route-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 5px;
+  flex-wrap: wrap;
+}
+
+[data-lang="suckless"] .sl-route-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+/* Bottom Keybind Strip */
+[data-lang="suckless"] .sl-keystrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 6px;
+  background: var(--sl-bar-bg);
+  border-top: 1px solid var(--sl-border);
+  font-size: 9.5px;
+  color: var(--sl-fg-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="suckless"] .sl-keystrip b {
+  color: var(--sl-fg-strong);
+  font-weight: 700;
+}
+
+/* Narrow-card density refinements (<= 380px compare columns) */
+@container sl-app (max-width: 390px) {
+  [data-lang="suckless"] .sl-bar-tag {
+    padding: 2px 4px;
+    font-size: 10px;
+  }
+
+  [data-lang="suckless"] .sl-status-readout {
+    font-size: 9.5px;
+    padding: 2px 4px;
+  }
+
+  [data-lang="suckless"] .sl-tbl-head,
+  [data-lang="suckless"] .sl-tbl-row {
+    grid-template-columns: 22px minmax(0, 1.3fr) minmax(0, 0.9fr) 30px 36px;
+    font-size: 10px;
+  }
+
+  [data-lang="suckless"] .sl-eq-row {
+    grid-template-columns: 42px minmax(0, 1fr) 44px auto;
+    font-size: 10px;
+  }
+}

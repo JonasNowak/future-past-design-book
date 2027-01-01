@@ -1,0 +1,1708 @@
+/* ==========================================================================
+ * NOTHING OS 5 — DESIGN TOKENS, TEXTURES, PRIMITIVES & MUSIC DECK STYLES
+ * Strictly scoped under [data-lang="nothing"] — zero bleed into shell/siblings.
+ * Fonts: "Doto", "Geist", "Geist Mono", "Space Grotesk", "Space Mono" (local).
+ * ========================================================================== */
+
+[data-lang="nothing"],
+[data-lang="nothing"][data-mode="dark"] {
+  /* Core OLED Dark & OS 5 Translucent Tokens */
+  --nt-bg: #000000;
+  --nt-surface-solid: #1b1b1b;
+  --nt-surface: rgba(20, 20, 20, 0.66);
+  --nt-surface-2: rgba(44, 44, 44, 0.72);
+  --nt-surface-elevated: #242424;
+  --nt-surface-fallback: #141414;
+  --nt-circle-chip: #1c1c1c;
+  --nt-tile: rgba(255, 255, 255, 0.055);
+  --nt-tile-hover: rgba(255, 255, 255, 0.09);
+
+  --nt-ink: 255, 255, 255;
+  --nt-inv-ink: 0, 0, 0;
+  --nt-text: #ffffff;
+  --nt-text-inv: #000000;
+  --nt-text-dim: rgba(255, 255, 255, 0.55);
+  --nt-text-muted: rgba(255, 255, 255, 0.36);
+  --nt-text-glow: rgba(255, 255, 255, 0.18);
+
+  --nt-border: rgba(255, 255, 255, 0.1);
+  --nt-border-strong: rgba(255, 255, 255, 0.18);
+  --nt-border-subtle: rgba(255, 255, 255, 0.05);
+
+  /* Canonical Signal Red & Data Encodings */
+  --nt-accent: #d71921;
+  --nt-accent-press: #b21319;
+  --nt-accent-deep: #ae141b;
+  --nt-accent-print: #c8102e;
+  --nt-on-accent: #ffffff;
+  --nt-data-positive: rgb(34, 197, 94);
+  --nt-data-goal: #ffd700;
+  --nt-data-blue: #002f6c;
+
+  /* OS 5 Frost & Substrates */
+  --nt-frost: blur(24px) saturate(1.4);
+  --nt-dot-grid: rgba(255, 255, 255, 0.065);
+  --nt-dot-grid-swatch: rgba(255, 255, 255, 0.16);
+  --nt-dot-unlit: rgba(255, 255, 255, 0.14);
+  --nt-glyph-bloom: 0 0 24px rgba(255, 255, 255, 0.18);
+
+  /* Typography — Vendored SIL OFL Faces Only */
+  --nt-font-body: "Geist", "Space Grotesk", system-ui, sans-serif;
+  --nt-font-classic: "Space Grotesk", "Geist", system-ui, sans-serif;
+  --nt-font-display: "Doto", "Geist Mono", monospace;
+  --nt-font-mono: "Geist Mono", "Space Mono", monospace;
+  --nt-font-mono-classic: "Space Mono", "Geist Mono", monospace;
+  --nt-tracking-label: 0.1em;
+  --nt-tracking-kicker: 0.16em;
+
+  /* OS 5 Geometry & Radii */
+  --nt-radius-sm: 12px;
+  --nt-radius-md: 20px;
+  --nt-radius-lg: 28px;
+  --nt-radius-pill: 999px;
+
+  /* Mechanical Motion Grammar (No Springs) */
+  --nt-motion-fast: 140ms;
+  --nt-motion-std: 280ms;
+  --nt-motion-slow: 400ms;
+  --nt-ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+  --nt-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --nt-press-scale: 0.97;
+
+  color: var(--nt-text);
+  font-family: var(--nt-font-body);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+[data-lang="nothing"][data-mode="light"] {
+  --nt-bg: #ebebeb;
+  --nt-surface-solid: #ffffff;
+  --nt-surface: rgba(255, 255, 255, 0.72);
+  --nt-surface-2: rgba(255, 255, 255, 0.92);
+  --nt-surface-elevated: #e2e2e2;
+  --nt-surface-fallback: #ffffff;
+  --nt-circle-chip: #e2e2e2;
+  --nt-tile: rgba(0, 0, 0, 0.055);
+  --nt-tile-hover: rgba(0, 0, 0, 0.09);
+
+  --nt-ink: 10, 10, 10;
+  --nt-inv-ink: 255, 255, 255;
+  --nt-text: #0a0a0a;
+  --nt-text-inv: #ffffff;
+  --nt-text-dim: rgba(0, 0, 0, 0.54);
+  --nt-text-muted: rgba(0, 0, 0, 0.36);
+  --nt-text-glow: rgba(0, 0, 0, 0.14);
+
+  --nt-border: rgba(0, 0, 0, 0.08);
+  --nt-border-strong: rgba(0, 0, 0, 0.16);
+  --nt-border-subtle: rgba(0, 0, 0, 0.05);
+
+  --nt-data-positive: rgb(21, 128, 61);
+  --nt-data-goal: #b8860b;
+
+  --nt-dot-grid: rgba(0, 0, 0, 0.075);
+  --nt-dot-grid-swatch: rgba(0, 0, 0, 0.18);
+  --nt-dot-unlit: rgba(0, 0, 0, 0.14);
+  --nt-glyph-bloom: 0 0 22px rgba(10, 10, 10, 0.12);
+}
+
+[data-lang="nothing"] *,
+[data-lang="nothing"] *::before,
+[data-lang="nothing"] *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+ * PROCEDURAL TEXTURE CLASSES (4 Signature Nothing Surfaces)
+ * ========================================================================== */
+
+/* 1. 16px Micro-Dot Matrix Substrate */
+[data-lang="nothing"] .nt-tex-dotgrid,
+[data-lang="nothing"].nt-tex-dotgrid {
+  background-color: var(--nt-bg);
+  background-image:
+    radial-gradient(circle, var(--nt-dot-grid-swatch) 1px, transparent 1.15px);
+  background-size: 16px 16px;
+  background-position: 8px 8px;
+}
+
+/* 2. OS 5 Frosted Glass Surface (rgba + blur + single hairline) */
+[data-lang="nothing"] .nt-tex-frost,
+[data-lang="nothing"].nt-tex-frost {
+  background-color: var(--nt-surface);
+  background-image: linear-gradient(
+    180deg,
+    rgba(var(--nt-ink), 0.055) 0%,
+    rgba(var(--nt-ink), 0.01) 42%,
+    rgba(var(--nt-ink), 0) 100%
+  );
+  -webkit-backdrop-filter: var(--nt-frost);
+  backdrop-filter: var(--nt-frost);
+  border: 1px solid var(--nt-border);
+}
+
+/* 3. Glyph LED Halo Bloom (monochrome white optical diffusion + dot ring) */
+[data-lang="nothing"] .nt-tex-glyph-halo,
+[data-lang="nothing"].nt-tex-glyph-halo {
+  background-color: var(--nt-bg);
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(var(--nt-ink), 0.24) 0%,
+      rgba(var(--nt-ink), 0.09) 28%,
+      rgba(var(--nt-ink), 0.02) 54%,
+      transparent 72%
+    ),
+    radial-gradient(circle, var(--nt-dot-grid-swatch) 1px, transparent 1.15px);
+  background-size: 100% 100%, 12px 12px;
+  background-position: center center, 6px 6px;
+  border: 1px solid var(--nt-border);
+  box-shadow: inset 0 0 28px rgba(var(--nt-ink), 0.12);
+}
+
+/* 4. OLED Anodized Hardware Tile (#1B1B1B / #FFFFFF recessed matte tile) */
+[data-lang="nothing"] .nt-tex-oled-tile,
+[data-lang="nothing"].nt-tex-oled-tile {
+  background-color: var(--nt-surface-solid);
+  background-image:
+    linear-gradient(135deg, rgba(var(--nt-ink), 0.04) 0%, transparent 55%),
+    radial-gradient(circle, rgba(var(--nt-ink), 0.04) 0.75px, transparent 0.9px);
+  background-size: 100% 100%, 8px 8px;
+  border: 1px solid var(--nt-border);
+}
+
+/* ==========================================================================
+ * KEYFRAMES (Mechanical LED Cadence — steps(4), never smooth bounce)
+ * ========================================================================== */
+
+@keyframes nt-led-pulse {
+  0% { opacity: 1; }
+  25% { opacity: 0.72; }
+  50% { opacity: 0.28; }
+  75% { opacity: 0.72; }
+  100% { opacity: 1; }
+}
+
+@keyframes nt-led-alert {
+  0% { opacity: 1; }
+  50% { opacity: 0.22; }
+  100% { opacity: 1; }
+}
+
+@keyframes nt-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+ * SIMULATED STATES: [data-sim="rest" | "focus" | "active" | "alert"]
+ * ========================================================================== */
+
+[data-lang="nothing"][data-sim="focus"] .nt-deck,
+[data-lang="nothing"][data-sim="focus"] .nt-prim-root {
+  border-color: rgba(var(--nt-ink), 0.34);
+}
+
+[data-lang="nothing"][data-sim="focus"] .nt-input-wrap,
+[data-lang="nothing"][data-sim="focus"] .nt-play-capsule,
+[data-lang="nothing"][data-sim="focus"] .nt-btn--primary,
+[data-lang="nothing"][data-sim="focus"] .nt-seg {
+  outline: 1.5px solid rgba(var(--nt-ink), 0.78);
+  outline-offset: 2px;
+  box-shadow: var(--nt-glyph-bloom);
+}
+
+[data-lang="nothing"][data-sim="active"] .nt-play-capsule,
+[data-lang="nothing"][data-sim="active"] .nt-btn--primary {
+  background-color: var(--nt-accent-press);
+  transform: scale(var(--nt-press-scale));
+}
+
+[data-lang="nothing"][data-sim="active"] .nt-led-dot--signal {
+  animation: nt-led-pulse 0.6s steps(4) infinite;
+}
+
+[data-lang="nothing"][data-sim="active"] .nt-card,
+[data-lang="nothing"][data-sim="active"] .nt-deck {
+  border-color: var(--nt-border-strong);
+}
+
+[data-lang="nothing"][data-sim="alert"] .nt-deck,
+[data-lang="nothing"][data-sim="alert"] .nt-prim-root {
+  border-color: rgba(215, 25, 33, 0.65);
+}
+
+[data-lang="nothing"][data-sim="alert"] .nt-alert-strip {
+  display: flex;
+  animation: nt-fade-rise var(--nt-motion-fast) var(--nt-ease-entrance) both;
+}
+
+[data-lang="nothing"][data-sim="alert"] .nt-led-dot--signal {
+  background-color: var(--nt-accent);
+  animation: nt-led-alert 0.55s steps(2) infinite;
+}
+
+[data-lang="nothing"][data-sim="alert"] .nt-alert-banner {
+  border-color: rgba(215, 25, 33, 0.72);
+}
+
+/* ==========================================================================
+ * SHARED TYPOGRAPHY & UTILITY CLASSES
+ * ========================================================================== */
+
+[data-lang="nothing"] .nt-kicker {
+  font-family: var(--nt-font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: var(--nt-tracking-kicker);
+  text-transform: uppercase;
+  color: var(--nt-text-dim);
+  line-height: 1.2;
+}
+
+[data-lang="nothing"] .nt-mono {
+  font-family: var(--nt-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="nothing"] .nt-doto {
+  font-family: var(--nt-font-display);
+  font-weight: 500;
+  font-variation-settings: "wght" 500, "ROND" 100;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="nothing"] .nt-led-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--nt-text);
+  flex-shrink: 0;
+}
+
+[data-lang="nothing"] .nt-led-dot--signal {
+  background-color: var(--nt-accent);
+  animation: nt-led-pulse 1.1s steps(4) infinite;
+}
+
+[data-lang="nothing"] .nt-led-dot--dim {
+  background-color: var(--nt-dot-unlit);
+  animation: none;
+}
+
+/* ==========================================================================
+ * SHARED INTERACTIVE PRIMITIVES (Buttons, Switches, Segments, Sliders, Inputs)
+ * ========================================================================== */
+
+[data-lang="nothing"] .nt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: var(--nt-radius-pill);
+  font-family: var(--nt-font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--nt-tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  user-select: none;
+  transition:
+    transform var(--nt-motion-fast) var(--nt-ease-entrance),
+    opacity var(--nt-motion-fast) var(--nt-ease-std),
+    background-color var(--nt-motion-fast) var(--nt-ease-std),
+    border-color var(--nt-motion-fast) var(--nt-ease-std);
+}
+
+[data-lang="nothing"] .nt-btn:hover {
+  opacity: 0.86;
+}
+
+[data-lang="nothing"] .nt-btn:active {
+  transform: scale(var(--nt-press-scale));
+  opacity: 0.85;
+}
+
+[data-lang="nothing"] .nt-btn:focus-visible {
+  outline: 1.5px solid rgba(var(--nt-ink), 0.7);
+  outline-offset: 2px;
+}
+
+[data-lang="nothing"] .nt-btn--primary {
+  background-color: var(--nt-accent);
+  color: var(--nt-on-accent);
+}
+
+[data-lang="nothing"] .nt-btn--primary:active {
+  background-color: var(--nt-accent-press);
+  opacity: 1;
+}
+
+[data-lang="nothing"] .nt-btn--invert {
+  background-color: var(--nt-text);
+  color: var(--nt-text-inv);
+}
+
+[data-lang="nothing"] .nt-btn--frost {
+  background-color: var(--nt-surface);
+  color: var(--nt-text);
+  border-color: var(--nt-border);
+  -webkit-backdrop-filter: var(--nt-frost);
+  backdrop-filter: var(--nt-frost);
+}
+
+[data-lang="nothing"] .nt-btn--outline {
+  background-color: transparent;
+  color: var(--nt-text-dim);
+  border-color: var(--nt-border-strong);
+}
+
+[data-lang="nothing"] .nt-btn--outline:hover {
+  color: var(--nt-text);
+  opacity: 1;
+}
+
+[data-lang="nothing"] .nt-btn--sm {
+  min-height: 30px;
+  padding: 5px 12px;
+  font-size: 0.6875rem;
+}
+
+/* Monochrome Inverted Pill Toggle Switch */
+[data-lang="nothing"] .nt-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 48px;
+  height: 28px;
+  padding: 3px;
+  border-radius: var(--nt-radius-pill);
+  border: 1px solid var(--nt-border-strong);
+  background-color: var(--nt-surface-elevated);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--nt-motion-std) var(--nt-ease-std),
+    border-color var(--nt-motion-std) var(--nt-ease-std),
+    transform var(--nt-motion-fast) var(--nt-ease-entrance);
+}
+
+[data-lang="nothing"] .nt-switch:active {
+  transform: scale(var(--nt-press-scale));
+}
+
+[data-lang="nothing"] .nt-switch:focus-visible {
+  outline: 1.5px solid rgba(var(--nt-ink), 0.7);
+  outline-offset: 2px;
+}
+
+[data-lang="nothing"] .nt-switch__knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--nt-text-dim);
+  transform: translateX(0);
+  transition:
+    transform var(--nt-motion-std) var(--nt-ease-std),
+    background-color var(--nt-motion-std) var(--nt-ease-std);
+}
+
+[data-lang="nothing"] .nt-switch[aria-checked="true"] {
+  background-color: var(--nt-text);
+  border-color: var(--nt-text);
+}
+
+[data-lang="nothing"] .nt-switch[aria-checked="true"] .nt-switch__knob {
+  background-color: var(--nt-text-inv);
+  transform: translateX(20px);
+}
+
+/* Segmented Mode Pill — Physically Sliding Thumb */
+[data-lang="nothing"] .nt-seg {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-tile);
+  border: 1px solid var(--nt-border);
+  isolation: isolate;
+}
+
+[data-lang="nothing"] .nt-seg__thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  bottom: 4px;
+  width: calc((100% - 8px) / var(--nt-seg-count, 3));
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-text);
+  transform: translateX(calc(var(--nt-seg-index, 0) * 100%));
+  transition: transform var(--nt-motion-std) var(--nt-ease-std);
+  z-index: 0;
+  pointer-events: none;
+}
+
+[data-lang="nothing"] .nt-seg__btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: var(--nt-radius-pill);
+  background: transparent;
+  color: var(--nt-text-dim);
+  font-family: var(--nt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color var(--nt-motion-fast) var(--nt-ease-std),
+    transform var(--nt-motion-fast) var(--nt-ease-entrance);
+}
+
+[data-lang="nothing"] .nt-seg__btn:active {
+  transform: scale(var(--nt-press-scale));
+}
+
+[data-lang="nothing"] .nt-seg__btn[aria-pressed="true"],
+[data-lang="nothing"] .nt-seg__btn[aria-selected="true"] {
+  color: var(--nt-text-inv);
+  font-weight: 600;
+}
+
+[data-lang="nothing"] .nt-seg__btn:focus-visible {
+  outline: 1.5px solid rgba(var(--nt-ink), 0.7);
+  outline-offset: -2px;
+}
+
+/* Stadium Pill Input Field */
+[data-lang="nothing"] .nt-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-surface-solid);
+  border: 1px solid var(--nt-border);
+  transition: border-color var(--nt-motion-fast) var(--nt-ease-std);
+}
+
+[data-lang="nothing"] .nt-input-wrap:focus-within {
+  border-color: rgba(var(--nt-ink), 0.52);
+}
+
+[data-lang="nothing"] .nt-input-icon {
+  color: var(--nt-text-dim);
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+[data-lang="nothing"] .nt-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--nt-text);
+  font-family: var(--nt-font-body);
+  font-size: 0.84rem;
+  outline: none;
+  padding: 8px 0;
+}
+
+[data-lang="nothing"] .nt-input::placeholder {
+  color: var(--nt-text-dim);
+}
+
+[data-lang="nothing"] .nt-input-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--nt-tile);
+  color: var(--nt-text-dim);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity var(--nt-motion-fast) var(--nt-ease-std), transform var(--nt-motion-fast) var(--nt-ease-entrance);
+}
+
+[data-lang="nothing"] .nt-input-clear:hover {
+  color: var(--nt-text);
+}
+
+[data-lang="nothing"] .nt-input-clear:active {
+  transform: scale(var(--nt-press-scale));
+}
+
+/* Dot-Track Range Slider */
+[data-lang="nothing"] .nt-slider-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  width: 100%;
+}
+
+[data-lang="nothing"] .nt-slider-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-dot-unlit);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+[data-lang="nothing"] .nt-slider-fill {
+  height: 100%;
+  width: var(--nt-pct, 50%);
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-text);
+}
+
+[data-lang="nothing"] .nt-slider-notches {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+[data-lang="nothing"] .nt-slider-notches span {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background-color: var(--nt-text-muted);
+}
+
+[data-lang="nothing"] .nt-range {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+[data-lang="nothing"] .nt-range:focus-visible {
+  outline: none;
+}
+
+[data-lang="nothing"] .nt-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--nt-text);
+  border: 2px solid var(--nt-bg);
+  transition: transform var(--nt-motion-fast) var(--nt-ease-entrance);
+}
+
+[data-lang="nothing"] .nt-range:active::-webkit-slider-thumb {
+  transform: scale(1.16);
+}
+
+[data-lang="nothing"] .nt-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--nt-text);
+  border: 2px solid var(--nt-bg);
+}
+
+/* Status Badge / Glyph Chip */
+[data-lang="nothing"] .nt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--nt-radius-pill);
+  border: 1px solid var(--nt-border);
+  background-color: var(--nt-tile);
+  font-family: var(--nt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: var(--nt-tracking-label);
+  text-transform: uppercase;
+  color: var(--nt-text-dim);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+[data-lang="nothing"] .nt-chip--live {
+  color: var(--nt-text);
+  border-color: var(--nt-border-strong);
+}
+
+/* Dot-Matrix Progress Bar */
+[data-lang="nothing"] .nt-dot-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  padding: 6px 0;
+}
+
+[data-lang="nothing"] .nt-dot-progress__cell {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--nt-dot-unlit);
+  flex-shrink: 0;
+  transition:
+    background-color var(--nt-motion-fast) var(--nt-ease-std),
+    transform var(--nt-motion-fast) var(--nt-ease-entrance);
+}
+
+[data-lang="nothing"] .nt-dot-progress__cell.is-lit {
+  background-color: var(--nt-text);
+}
+
+[data-lang="nothing"] .nt-dot-progress__cell.is-head {
+  background-color: var(--nt-accent);
+  transform: scale(1.25);
+}
+
+/* Alert Banner (Solid Fallback Surface — Never Frosted Overlays) */
+[data-lang="nothing"] .nt-alert-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--nt-radius-md);
+  background-color: var(--nt-surface-fallback);
+  border: 1px solid var(--nt-border-strong);
+}
+
+[data-lang="nothing"] .nt-alert-banner__lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+[data-lang="nothing"] .nt-alert-banner__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--nt-text);
+  margin: 0 0 3px;
+}
+
+[data-lang="nothing"] .nt-alert-banner__body {
+  font-size: 0.78rem;
+  color: var(--nt-text-dim);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* ==========================================================================
+ * PRIMITIVES WORKBENCH LAYOUT (mountPrimitives)
+ * ========================================================================== */
+
+[data-lang="nothing"] .nt-prim-root {
+  container-type: inline-size;
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--nt-radius-lg);
+  background-color: var(--nt-bg);
+  background-image: radial-gradient(circle, var(--nt-dot-grid) 1px, transparent 1.15px);
+  background-size: 16px 16px;
+  border: 1px solid var(--nt-border);
+  transition: border-color var(--nt-motion-std) var(--nt-ease-std);
+}
+
+[data-lang="nothing"] .nt-prim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@container (max-width: 520px) {
+  [data-lang="nothing"] .nt-prim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+[data-lang="nothing"] .nt-prim-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--nt-radius-md);
+  background-color: var(--nt-surface);
+  -webkit-backdrop-filter: var(--nt-frost);
+  backdrop-filter: var(--nt-frost);
+  border: 1px solid var(--nt-border);
+}
+
+[data-lang="nothing"] .nt-prim-card--full {
+  grid-column: 1 / -1;
+}
+
+[data-lang="nothing"] .nt-prim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+[data-lang="nothing"] .nt-prim-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-lang="nothing"] .nt-prim-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--nt-radius-sm);
+  background-color: var(--nt-tile);
+}
+
+[data-lang="nothing"] .nt-prim-switch-title {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--nt-text);
+}
+
+[data-lang="nothing"] .nt-prim-switch-sub {
+  font-size: 0.72rem;
+  color: var(--nt-text-dim);
+}
+
+[data-lang="nothing"] .nt-glyph-9x9 {
+  display: inline-grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 1.5px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+[data-lang="nothing"] .nt-glyph-9x9 i {
+  display: block;
+  border-radius: 50%;
+  background: transparent;
+}
+
+[data-lang="nothing"] .nt-glyph-9x9 i.on {
+  background: currentColor;
+}
+
+[data-lang="nothing"] .nt-glyph-9x9 i.sig {
+  background: var(--nt-accent);
+}
+
+/* ==========================================================================
+ * MUSIC DECK SHELL & RESPONSIVE LAYOUT (mountMusicMockup)
+ * Adapts cleanly from narrow 320px 6-col card up to 960px studio view.
+ * ========================================================================== */
+
+[data-lang="nothing"] .nt-deck {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-height: 470px;
+  padding: 14px;
+  border-radius: var(--nt-radius-lg);
+  background-color: var(--nt-bg);
+  background-image: radial-gradient(circle, var(--nt-dot-grid) 1px, transparent 1.15px);
+  background-size: 16px 16px;
+  border: 1px solid var(--nt-border);
+  color: var(--nt-text);
+  overflow: hidden;
+  transition:
+    background-color var(--nt-motion-std) var(--nt-ease-std),
+    border-color var(--nt-motion-std) var(--nt-ease-std);
+}
+
+[data-lang="nothing"] .nt-deck--compact {
+  min-height: 430px;
+  padding: 12px;
+  gap: 10px;
+}
+
+/* Top Status / Brand Header */
+[data-lang="nothing"] .nt-deck-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+[data-lang="nothing"] .nt-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+[data-lang="nothing"] .nt-brand-word {
+  font-family: var(--nt-font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-variation-settings: "wght" 500, "ROND" 100;
+  letter-spacing: 0.06em;
+  color: var(--nt-text);
+  white-space: nowrap;
+}
+
+[data-lang="nothing"] .nt-brand-sub {
+  font-family: var(--nt-font-mono);
+  font-size: 0.625rem;
+  color: var(--nt-text-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[data-lang="nothing"] .nt-synth-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--nt-radius-pill);
+  border: 1px solid var(--nt-border);
+  background: var(--nt-tile);
+  color: var(--nt-text-dim);
+  font-family: var(--nt-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--nt-motion-fast) var(--nt-ease-std),
+    color var(--nt-motion-fast) var(--nt-ease-std),
+    transform var(--nt-motion-fast) var(--nt-ease-entrance);
+}
+
+[data-lang="nothing"] .nt-synth-pill:active {
+  transform: scale(var(--nt-press-scale));
+}
+
+[data-lang="nothing"] .nt-synth-pill[aria-pressed="true"] {
+  background: var(--nt-text);
+  color: var(--nt-text-inv);
+  border-color: var(--nt-text);
+}
+
+/* Simulated Alert Strip (hidden at rest, visible under data-sim="alert") */
+[data-lang="nothing"] .nt-alert-strip {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-surface-fallback);
+  border: 1px solid rgba(215, 25, 33, 0.72);
+  font-family: var(--nt-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nt-text);
+}
+
+/* Rendition Panels (Crossfade in-place, never destroyed on tick) */
+[data-lang="nothing"] .nt-panels {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-lang="nothing"] .nt-panel {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+
+[data-lang="nothing"] .nt-panel.is-active {
+  display: flex;
+  animation: nt-fade-rise 200ms var(--nt-ease-entrance) both;
+}
+
+/* Frosted Card inside Music Deck */
+[data-lang="nothing"] .nt-card {
+  border-radius: var(--nt-radius-md);
+  background-color: var(--nt-surface);
+  -webkit-backdrop-filter: var(--nt-frost);
+  backdrop-filter: var(--nt-frost);
+  border: 1px solid var(--nt-border);
+  padding: 13px 14px;
+}
+
+/* ==========================================================================
+ * RENDITION 1: NOW PLAYING (Glyph LED Ring + Doto Timer + Red Play Capsule)
+ * ========================================================================== */
+
+[data-lang="nothing"] .nt-r1-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+@container (min-width: 580px) {
+  [data-lang="nothing"] .nt-r1-layout {
+    grid-template-columns: minmax(210px, 250px) 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+}
+
+[data-lang="nothing"] .nt-glyph-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  border-radius: var(--nt-radius-md);
+  background-color: var(--nt-surface-fallback);
+  border: 1px solid var(--nt-border);
+  overflow: hidden;
+}
+
+[data-lang="nothing"] .nt-glyph-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(var(--nt-ink), 0.1) 0%,
+    rgba(var(--nt-ink), 0.02) 48%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+[data-lang="nothing"] .nt-glyph-ring-box {
+  position: relative;
+  width: 178px;
+  height: 178px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+@container (min-width: 580px) {
+  [data-lang="nothing"] .nt-glyph-ring-box {
+    width: 210px;
+    height: 210px;
+  }
+}
+
+[data-lang="nothing"] .nt-glyph-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+[data-lang="nothing"] .nt-glyph-dot {
+  fill: var(--nt-dot-unlit);
+  transition: fill var(--nt-motion-fast) var(--nt-ease-std), r var(--nt-motion-fast) var(--nt-ease-entrance);
+}
+
+[data-lang="nothing"] .nt-glyph-dot.is-lit {
+  fill: var(--nt-text);
+}
+
+[data-lang="nothing"] .nt-glyph-dot.is-head {
+  fill: var(--nt-text);
+}
+
+[data-lang="nothing"] .nt-glyph-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  pointer-events: none;
+  text-align: center;
+}
+
+[data-lang="nothing"] .nt-doto-timer {
+  font-family: var(--nt-font-display);
+  font-size: 2.15rem;
+  font-weight: 500;
+  font-variation-settings: "wght" 500, "ROND" 100;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--nt-text);
+  font-variant-numeric: tabular-nums;
+}
+
+@container (min-width: 580px) {
+  [data-lang="nothing"] .nt-doto-timer {
+    font-size: 2.55rem;
+  }
+}
+
+[data-lang="nothing"] .nt-timer-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--nt-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nt-text-dim);
+}
+
+[data-lang="nothing"] .nt-r1-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  min-width: 0;
+}
+
+/* Telemetry / Album Frosted Card */
+[data-lang="nothing"] .nt-track-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+[data-lang="nothing"] .nt-track-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-lang="nothing"] .nt-track-title {
+  font-family: var(--nt-font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--nt-text);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-lang="nothing"] .nt-track-artist {
+  font-size: 0.78rem;
+  color: var(--nt-text-dim);
+  margin: 2px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-lang="nothing"] .nt-track-num {
+  font-family: var(--nt-font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-variation-settings: "wght" 500, "ROND" 100;
+  color: var(--nt-text-dim);
+  flex-shrink: 0;
+}
+
+[data-lang="nothing"] .nt-telemetry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+[data-lang="nothing"] .nt-telem-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-tile);
+  border: 1px solid var(--nt-border-subtle);
+  font-family: var(--nt-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nt-text-dim);
+}
+
+/* Scrubbable Dot Progress Rail */
+[data-lang="nothing"] .nt-scrub-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-lang="nothing"] .nt-dot-rail-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+[data-lang="nothing"] .nt-dot-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 3px;
+  pointer-events: none;
+}
+
+[data-lang="nothing"] .nt-dot-rail__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--nt-dot-unlit);
+  flex-shrink: 0;
+  transition:
+    background-color 110ms var(--nt-ease-std),
+    transform 110ms var(--nt-ease-entrance);
+}
+
+[data-lang="nothing"] .nt-dot-rail__dot.is-lit {
+  background-color: var(--nt-text);
+}
+
+[data-lang="nothing"] .nt-dot-rail__dot.is-head {
+  background-color: var(--nt-accent);
+  transform: scale(1.45);
+}
+
+[data-lang="nothing"] .nt-dot-rail-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+[data-lang="nothing"] .nt-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--nt-font-mono);
+  font-size: 0.6875rem;
+  color: var(--nt-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Transport Controls Row */
+[data-lang="nothing"] .nt-transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+[data-lang="nothing"] .nt-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--nt-border);
+  background-color: var(--nt-circle-chip);
+  color: var(--nt-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    transform var(--nt-motion-fast) var(--nt-ease-entrance),
+    opacity var(--nt-motion-fast) var(--nt-ease-std),
+    background-color var(--nt-motion-fast) var(--nt-ease-std),
+    color var(--nt-motion-fast) var(--nt-ease-std);
+}
+
+[data-lang="nothing"] .nt-icon-btn:hover {
+  opacity: 0.84;
+}
+
+[data-lang="nothing"] .nt-icon-btn:active {
+  transform: scale(var(--nt-press-scale));
+}
+
+[data-lang="nothing"] .nt-icon-btn:focus-visible {
+  outline: 1.5px solid rgba(var(--nt-ink), 0.7);
+  outline-offset: 2px;
+}
+
+[data-lang="nothing"] .nt-icon-btn--ghost {
+  width: 34px;
+  height: 34px;
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--nt-text-dim);
+}
+
+[data-lang="nothing"] .nt-icon-btn--ghost[aria-pressed="true"] {
+  background-color: var(--nt-text);
+  color: var(--nt-text-inv);
+}
+
+[data-lang="nothing"] .nt-repeat-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  font-family: var(--nt-font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Tactile Canonical Signal Red Play Capsule */
+[data-lang="nothing"] .nt-play-capsule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 96px;
+  height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-accent);
+  color: var(--nt-on-accent);
+  font-family: var(--nt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    transform var(--nt-motion-fast) var(--nt-ease-entrance),
+    background-color var(--nt-motion-fast) var(--nt-ease-std);
+}
+
+[data-lang="nothing"] .nt-play-capsule:hover {
+  opacity: 0.92;
+}
+
+[data-lang="nothing"] .nt-play-capsule:active {
+  background-color: var(--nt-accent-press);
+  transform: scale(var(--nt-press-scale));
+  opacity: 1;
+}
+
+[data-lang="nothing"] .nt-play-capsule:focus-visible {
+  outline: 1.5px solid rgba(var(--nt-ink), 0.78);
+  outline-offset: 2px;
+}
+
+/* Volume Bar */
+[data-lang="nothing"] .nt-vol-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-lang="nothing"] .nt-vol-icon {
+  color: var(--nt-text-dim);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+[data-lang="nothing"] .nt-vol-val {
+  font-family: var(--nt-font-mono);
+  font-size: 0.6875rem;
+  color: var(--nt-text-dim);
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+ * RENDITION 2: LIBRARY & QUEUE
+ * ========================================================================== */
+
+[data-lang="nothing"] .nt-r2-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-lang="nothing"] .nt-r2-bar .nt-input-wrap {
+  flex: 1 1 auto;
+}
+
+[data-lang="nothing"] .nt-r2-count {
+  font-family: var(--nt-font-mono);
+  font-size: 0.6875rem;
+  color: var(--nt-text-dim);
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+[data-lang="nothing"] .nt-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 296px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+[data-lang="nothing"] .nt-track-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: var(--nt-radius-sm);
+  border: 1px solid transparent;
+  background-color: var(--nt-tile);
+  color: var(--nt-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--nt-motion-fast) var(--nt-ease-std),
+    border-color var(--nt-motion-fast) var(--nt-ease-std),
+    transform var(--nt-motion-fast) var(--nt-ease-entrance);
+}
+
+[data-lang="nothing"] .nt-track-row:hover {
+  background-color: var(--nt-tile-hover);
+}
+
+[data-lang="nothing"] .nt-track-row:active {
+  transform: scale(0.985);
+}
+
+[data-lang="nothing"] .nt-track-row.is-active {
+  background-color: var(--nt-surface);
+  border-color: var(--nt-border-strong);
+}
+
+[data-lang="nothing"] .nt-track-row__idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--nt-font-mono);
+  font-size: 0.6875rem;
+  color: var(--nt-text-dim);
+}
+
+[data-lang="nothing"] .nt-track-row__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-lang="nothing"] .nt-track-row__title {
+  font-family: var(--nt-font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--nt-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-lang="nothing"] .nt-track-row.is-active .nt-track-row__title {
+  font-weight: 600;
+}
+
+[data-lang="nothing"] .nt-track-row__sub {
+  font-size: 0.7rem;
+  color: var(--nt-text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-lang="nothing"] .nt-track-row__stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--nt-font-mono);
+  font-size: 0.6875rem;
+  color: var(--nt-text-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-lang="nothing"] .nt-track-row__bpm {
+  padding: 2px 6px;
+  border-radius: var(--nt-radius-pill);
+  background: var(--nt-tile);
+  font-size: 0.625rem;
+}
+
+@container (max-width: 340px) {
+  [data-lang="nothing"] .nt-track-row__bpm {
+    display: none;
+  }
+}
+
+[data-lang="nothing"] .nt-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px 16px;
+  border-radius: var(--nt-radius-md);
+  border: 1px dashed var(--nt-border-strong);
+  color: var(--nt-text-dim);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+[data-lang="nothing"] .nt-r2-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-surface);
+  -webkit-backdrop-filter: var(--nt-frost);
+  backdrop-filter: var(--nt-frost);
+  border: 1px solid var(--nt-border);
+  margin-top: auto;
+}
+
+[data-lang="nothing"] .nt-r2-now {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.75rem;
+}
+
+[data-lang="nothing"] .nt-r2-now-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+ * RENDITION 3: SIGNAL & EQ CONSOLE
+ * ========================================================================== */
+
+[data-lang="nothing"] .nt-spec-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--nt-radius-md);
+  background-color: var(--nt-surface-fallback);
+  border: 1px solid var(--nt-border);
+}
+
+[data-lang="nothing"] .nt-spec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+[data-lang="nothing"] .nt-spec-canvas {
+  display: block;
+  width: 100%;
+  height: 92px;
+  border-radius: var(--nt-radius-sm);
+}
+
+@container (min-width: 580px) {
+  [data-lang="nothing"] .nt-spec-canvas {
+    height: 118px;
+  }
+}
+
+[data-lang="nothing"] .nt-r3-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@container (min-width: 580px) {
+  [data-lang="nothing"] .nt-r3-controls {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 12px;
+  }
+}
+
+/* 5-Band Tactile Vertical EQ Matrix */
+[data-lang="nothing"] .nt-eq-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-lang="nothing"] .nt-eq-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+[data-lang="nothing"] .nt-eq-band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-lang="nothing"] .nt-eq-db {
+  font-family: var(--nt-font-mono);
+  font-size: 0.625rem;
+  color: var(--nt-text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+[data-lang="nothing"] .nt-eq-fader {
+  position: relative;
+  width: 30px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  touch-action: none;
+  border-radius: var(--nt-radius-pill);
+  outline: none;
+}
+
+[data-lang="nothing"] .nt-eq-fader:focus-visible {
+  outline: 1.5px solid rgba(var(--nt-ink), 0.72);
+  outline-offset: 2px;
+}
+
+[data-lang="nothing"] .nt-eq-track {
+  position: relative;
+  width: 4px;
+  height: 84px;
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-dot-unlit);
+}
+
+[data-lang="nothing"] .nt-eq-zero {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 1px;
+  background-color: var(--nt-border-strong);
+}
+
+[data-lang="nothing"] .nt-eq-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: var(--nt-radius-pill);
+  background-color: var(--nt-text);
+}
+
+[data-lang="nothing"] .nt-eq-thumb {
+  position: absolute;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--nt-text);
+  border: 2px solid var(--nt-bg);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: transform var(--nt-motion-fast) var(--nt-ease-entrance);
+}
+
+[data-lang="nothing"] .nt-eq-fader:active .nt-eq-thumb {
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+[data-lang="nothing"] .nt-eq-lbl {
+  font-family: var(--nt-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nt-text-dim);
+}
+
+[data-lang="nothing"] .nt-r3-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-lang="nothing"] .nt-route-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--nt-font-mono);
+  font-size: 0.65rem;
+  color: var(--nt-text-dim);
+  padding-top: 2px;
+}
+
+/* ==========================================================================
+ * REDUCED MOTION ACCESSIBILITY
+ * ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-lang="nothing"] *,
+  [data-lang="nothing"] *::before,
+  [data-lang="nothing"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

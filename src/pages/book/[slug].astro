@@ -1,0 +1,379 @@
+---
+import BookLayout from '../../layouts/BookLayout.astro';
+import { DESIGNS, DESIGN_MAP } from '../../designs/index.js';
+import { DNA_AXES } from '../../scripts/design-contract.js';
+
+export function getStaticPaths() {
+  return DESIGNS.map((d) => ({
+    params: { slug: d.id },
+  }));
+}
+
+const { slug } = Astro.params;
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const design = DESIGN_MAP[slug];
+const currentIndex = DESIGNS.findIndex((d) => d.id === slug);
+const prevDesign = DESIGNS[(currentIndex - 1 + DESIGNS.length) % DESIGNS.length];
+const nextDesign = DESIGNS[(currentIndex + 1) % DESIGNS.length];
+---
+
+<BookLayout
+  title={`Ch. 0${design.order} · ${design.name}`}
+  description={design.tagline}
+  activePath={`/book/${design.id}`}
+>
+  <div class="book-wrap">
+    <!-- Chapter Header -->
+    <header class="chapter-header">
+      <div>
+        <p class="book-kicker">CHAPTER 0{design.order} · {design.era} · AUTHORED BY {design.authorAgent}</p>
+        <h1 class="book-h1" style={`font-family:${design.atomic?.typeFamily || 'inherit'};`}>{design.name}</h1>
+        <p class="book-lead">{design.tagline}</p>
+        <p style="font-size:13px; color: var(--book-ink-2); margin:10px 0 0;">
+          <strong>Lineage:</strong> {design.lineage}
+        </p>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="book-btn book-btn-sm" id="chapter-mode-dark" data-chapter-mode="dark">Dark Mode</button>
+        <button type="button" class="book-btn book-btn-sm" id="chapter-mode-light" data-chapter-mode="light">Light Mode</button>
+        <a href={`${B}/compare`} class="book-btn book-btn-sm book-btn-primary">Compare 6-Col →</a>
+      </div>
+    </header>
+
+    <!-- 1. Manifesto & Anti-Patterns -->
+    <section class="chapter-section">
+      <div class="chapter-section-head">
+        <div>
+          <p class="book-kicker">01 · PHILOSOPHY & GRAMMAR</p>
+          <h2 class="book-h2">Core Design Manifesto</h2>
+        </div>
+      </div>
+      <div class="manifesto-list">
+        {design.manifesto.map((m, idx) => (
+          <article class="manifesto-item">
+            <p class="book-kicker" style="margin-bottom:4px;">RULE 0{idx + 1}</p>
+            <h4>{m.title}</h4>
+            <p>{m.body}</p>
+          </article>
+        ))}
+      </div>
+      <div class="forbidden-box">
+        <p class="book-kicker" style="margin-bottom:4px;">BANNED ANTI-PATTERNS · NEVER DO</p>
+        <ul class="forbidden-list">
+          {design.forbidden.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Color Architecture -->
+    <section class="chapter-section">
+      <div class="chapter-section-head">
+        <div>
+          <p class="book-kicker">02 · CHROMATIC SYSTEM</p>
+          <h2 class="book-h2">Color Ladders & Accent Restraint</h2>
+        </div>
+        <span style="font-family:var(--book-font-mono); font-size:11px; color:var(--book-ink-2);">Click any swatch to copy HEX</span>
+      </div>
+
+      <h3 class="book-h3" style="margin-bottom:10px;">Dark Polarity Tokens</h3>
+      <div class="swatch-grid" style="margin-bottom:26px;">
+        {design.colors.dark.map((c) => (
+          <button type="button" class="color-card" data-copy-hex={c.hex}>
+            <div class="color-chip" style={`background:${c.hex};`}></div>
+            <div class="color-info">
+              <div class="color-name">
+                <span>{c.name}</span>
+                <span class="color-hex">{c.hex}</span>
+              </div>
+              <div class="color-hex" style="margin-top:2px; opacity:0.75;">{c.token}</div>
+              <div class="color-role">{c.role}</div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <h3 class="book-h3" style="margin-bottom:10px;">Light Polarity Tokens</h3>
+      <div class="swatch-grid">
+        {design.colors.light.map((c) => (
+          <button type="button" class="color-card" data-copy-hex={c.hex}>
+            <div class="color-chip" style={`background:${c.hex};`}></div>
+            <div class="color-info">
+              <div class="color-name">
+                <span>{c.name}</span>
+                <span class="color-hex">{c.hex}</span>
+              </div>
+              <div class="color-hex" style="margin-top:2px; opacity:0.75;">{c.token}</div>
+              <div class="color-role">{c.role}</div>
+            </div>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. Typography Specimen Lab -->
+    <section class="chapter-section">
+      <div class="chapter-section-head">
+        <div>
+          <p class="book-kicker">03 · TYPOGRAPHY & TABULAR METRICS</p>
+          <h2 class="book-h2">Live Type Scale Specimen</h2>
+        </div>
+        <div style="font-family:var(--book-font-mono); font-size:11px; color:var(--book-ink-2);">
+          Display: {design.typography.display} · Body: {design.typography.primary} · Mono: {design.typography.mono}
+        </div>
+      </div>
+      <p style="font-size:14px; color:var(--book-ink-2); margin:0 0 18px; max-width:72ch;">{design.typography.notes}</p>
+
+      <div class="type-lab-bar">
+        <input
+          id="type-lab-input"
+          class="type-lab-input"
+          type="text"
+          placeholder="Type custom specimen text to test all weights and tracking live..."
+          aria-label="Custom typography specimen text"
+        />
+        <button type="button" class="book-btn book-btn-sm" id="type-lab-reset">Reset Samples</button>
+      </div>
+
+      <div class="type-scale-list">
+        {design.typography.scale.map((row) => (
+          <div class="type-row">
+            <div class="type-row-meta">
+              <strong style="color:var(--book-ink); font-size:12px;">{row.role}</strong><br />
+              {row.family}<br />
+              {row.size} · w{row.weight} · trk {row.tracking}
+            </div>
+            <div
+              class="type-row-sample"
+              data-default-sample={row.sample}
+              style={`font-family:${row.family}; font-size:${row.size}; font-weight:${row.weight}; letter-spacing:${row.tracking}; text-transform:${row.transform || 'none'}; line-height:1.18; font-variant-numeric:tabular-nums;`}
+            >
+              {row.sample}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. Textures & Materiality -->
+    <section class="chapter-section">
+      <div class="chapter-section-head">
+        <div>
+          <p class="book-kicker">04 · SURFACES, DEPTH & TEXTURES</p>
+          <h2 class="book-h2">Procedural Material & Surface Recipes</h2>
+        </div>
+      </div>
+      <div class="texture-grid">
+        {design.textures.map((tex) => (
+          <article class="texture-card">
+            <div
+              class={`texture-preview ${tex.className}`}
+              data-lang={design.id}
+              data-mode={design.defaultMode || 'dark'}
+              data-chapter-themed
+            >
+              <span style="font-family:var(--book-font-mono); font-size:10px; padding:3px 7px; background:rgba(0,0,0,0.68); color:#fff;">
+                .{tex.className}
+              </span>
+            </div>
+            <div class="texture-body">
+              <h3 class="book-h3">{tex.name}</h3>
+              <code>{tex.recipe}</code>
+              <p style="margin:6px 0 0; font-size:12px; color:var(--book-ink-2);">{tex.notes}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. Geometry, Grid & Motion -->
+    <section class="chapter-section">
+      <div class="chapter-section-head">
+        <div>
+          <p class="book-kicker">05 · SPATIAL GEOMETRY & MOTION GRAMMAR</p>
+          <h2 class="book-h2">Grid, Radii, Borders & Kinetic Physics</h2>
+        </div>
+      </div>
+      <div class="chapter-grid-2">
+        <div class="manifesto-item">
+          <p class="book-kicker">SPATIAL & CORNER RULES</p>
+          <p style="margin-bottom:10px;"><strong>Grid:</strong> {design.geometry.grid}</p>
+          <p style="margin-bottom:10px;"><strong>Borders:</strong> {design.geometry.borders}</p>
+          <p style="margin-bottom:12px;"><strong>Elevation:</strong> {design.geometry.elevation}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            {design.geometry.radii.map((r) => (
+              <div style="border:1px solid var(--book-rule-strong); padding:8px 10px; font-family:var(--book-font-mono); font-size:11px;">
+                <span style={`display:inline-block; width:14px; height:14px; border:2px solid var(--book-ink); border-radius:${r.value}; vertical-align:middle; margin-right:6px;`}></span>
+                <strong>{r.name}</strong>: {r.value} — <span style="color:var(--book-ink-2);">{r.usage}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="manifesto-item">
+          <p class="book-kicker">MOTION & FEEDBACK SPEC</p>
+          <p style="margin-bottom:8px;"><strong>Duration:</strong> <code>{design.motion.duration}</code></p>
+          <p style="margin-bottom:8px;"><strong>Easing:</strong> <code>{design.motion.easing}</code></p>
+          <p style="margin-bottom:8px;"><strong>Press Feedback:</strong> {design.motion.pressFeedback}</p>
+          <p style="margin-bottom:14px;"><strong>Signature Behavior:</strong> {design.motion.signature}</p>
+          <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; padding-top:10px; border-top:1px solid var(--book-rule);">
+            {DNA_AXES.map((axis) => (
+              <div style="font-family:var(--book-font-mono); font-size:11px; display:flex; justify-content:space-between;">
+                <span style="color:var(--book-ink-2);">{axis.label}</span>
+                <strong>{design.dnaScores[axis.key]}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive UI Elements Inventory -->
+    <section class="chapter-section">
+      <div class="chapter-section-head">
+        <div>
+          <p class="book-kicker">06 · ELEMENT INVENTORY</p>
+          <h2 class="book-h2">Interactive UI Primitives & Controls</h2>
+        </div>
+        <span style="font-family:var(--book-font-mono); font-size:11px; color:var(--book-ink-2);">
+          Mounted live from src/designs/{design.id}/spec.js
+        </span>
+      </div>
+      <div class="stage-frame">
+        <div
+          id="chapter-primitives-stage"
+          data-lang={design.id}
+          data-mode={design.defaultMode || 'dark'}
+          data-chapter-themed
+        ></div>
+      </div>
+    </section>
+
+    <!-- 7. Embedded 3-Rendition Music App Mockup -->
+    <section class="chapter-section" style="border-bottom:none;">
+      <div class="chapter-section-head">
+        <div>
+          <p class="book-kicker">07 · FUNCTIONAL APPLICATION STUDY</p>
+          <h2 class="book-h2">Three-Rendition JS Music App Mockup</h2>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="book-btn book-btn-sm is-active" data-ch-rendition="1">01 Now Playing</button>
+          <button type="button" class="book-btn book-btn-sm" data-ch-rendition="2">02 Library & Queue</button>
+          <button type="button" class="book-btn book-btn-sm" data-ch-rendition="3">03 Signal & EQ</button>
+          <button type="button" class="book-btn book-btn-sm" id="chapter-audio-btn">Audio: Muted</button>
+        </div>
+      </div>
+
+      <div class="stage-frame" style="max-width: 780px;">
+        <div
+          id="chapter-music-stage"
+          data-lang={design.id}
+          data-mode={design.defaultMode || 'dark'}
+          data-chapter-themed
+        ></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; margin-top:40px; padding-top:24px; border-top:1px solid var(--book-rule);">
+        <a href={`${B}/book/${prevDesign.id}`} class="book-btn">← Ch. 0{prevDesign.order} {prevDesign.name}</a>
+        <a href={`${B}/book/${nextDesign.id}`} class="book-btn book-btn-primary">Ch. 0{nextDesign.order} {nextDesign.name} →</a>
+      </div>
+    </section>
+  </div>
+
+  <script define:vars={{ slug: design.id, defaultMode: design.defaultMode || 'dark' }}>
+    window.__CHAPTER_SLUG = slug;
+    window.__CHAPTER_DEFAULT_MODE = defaultMode;
+  </script>
+
+  <script>
+    import { DESIGN_MAP } from '../../designs/index.js';
+    import { musicEngine } from '../../scripts/music-engine.js';
+
+    const slug = window.__CHAPTER_SLUG;
+    let currentMode = window.__CHAPTER_DEFAULT_MODE || 'dark';
+    const design = DESIGN_MAP[slug];
+
+    // Copy hex swatches
+    document.querySelectorAll('[data-copy-hex]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const hex = btn.getAttribute('data-copy-hex');
+        if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+        if (window.__bookToast) window.__bookToast(`Copied ${hex}`);
+      });
+    });
+
+    // Live typography lab
+    const typeInput = document.getElementById('type-lab-input');
+    const typeReset = document.getElementById('type-lab-reset');
+    const samples = document.querySelectorAll('.type-row-sample');
+    if (typeInput) {
+      typeInput.addEventListener('input', () => {
+        const val = typeInput.value.trim();
+        samples.forEach((el) => {
+          el.textContent = val || el.getAttribute('data-default-sample');
+        });
+      });
+    }
+    if (typeReset && typeInput) {
+      typeReset.addEventListener('click', () => {
+        typeInput.value = '';
+        samples.forEach((el) => {
+          el.textContent = el.getAttribute('data-default-sample');
+        });
+      });
+    }
+
+    // Mount primitives & music mockup
+    const primStage = document.getElementById('chapter-primitives-stage');
+    const musicStage = document.getElementById('chapter-music-stage');
+    let musicCtrl = null;
+
+    function applyMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('[data-chapter-themed]').forEach((el) => {
+        el.setAttribute('data-mode', mode);
+      });
+      document.querySelectorAll('[data-chapter-mode]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-chapter-mode') === mode);
+      });
+      if (primStage && design?.mountPrimitives) {
+        primStage.innerHTML = '';
+        design.mountPrimitives(primStage, { mode });
+      }
+      if (musicCtrl?.setMode) {
+        musicCtrl.setMode(mode);
+      }
+    }
+
+    if (musicStage && design?.mountMusicMockup) {
+      musicCtrl = design.mountMusicMockup(musicStage, musicEngine, {
+        rendition: 1,
+        mode: currentMode,
+        compact: false,
+      });
+    }
+    applyMode(currentMode);
+
+    document.querySelectorAll('[data-chapter-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => applyMode(btn.getAttribute('data-chapter-mode')));
+    });
+
+    document.querySelectorAll('[data-ch-rendition]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const r = Number(btn.getAttribute('data-ch-rendition'));
+        document.querySelectorAll('[data-ch-rendition]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        if (musicCtrl?.setRendition) musicCtrl.setRendition(r);
+      });
+    });
+
+    const audioBtn = document.getElementById('chapter-audio-btn');
+    if (audioBtn) {
+      musicEngine.subscribe((st) => {
+        audioBtn.textContent = st.audioEnabled ? 'Audio: Live Synth ON' : 'Audio: Muted';
+        audioBtn.classList.toggle('is-active', st.audioEnabled);
+      });
+      audioBtn.addEventListener('click', () => musicEngine.toggleAudioSynth());
+    }
+  </script>
+</BookLayout>

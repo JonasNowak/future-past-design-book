@@ -1,0 +1,174 @@
+---
+import BookLayout from '../layouts/BookLayout.astro';
+import { DESIGNS } from '../designs/index.js';
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BookLayout
+  title="3-Rendition Music App Studio"
+  description="Inspect all three interactive JavaScript Music App renditions (Now Playing, Library & Queue, Signal & EQ) side-by-side across all 6 subagent-crafted design systems."
+  activePath="/music"
+>
+  <div class="compare-toolbar">
+    <div class="compare-toolbar-inner">
+      <div class="toolbar-group">
+        <span class="toolbar-label">Dialect (1–6):</span>
+        {DESIGNS.map((d) => (
+          <button
+            type="button"
+            class={`book-btn book-btn-sm ${d.order === 1 ? 'is-active' : ''}`}
+            data-studio-lang={d.id}
+          >
+            0{d.order} {d.shortName}
+          </button>
+        ))}
+      </div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">Polarity:</span>
+        <button type="button" class="book-btn book-btn-sm is-active" data-studio-mode="dark">Dark</button>
+        <button type="button" class="book-btn book-btn-sm" data-studio-mode="light">Light</button>
+        <button type="button" class="book-btn book-btn-sm" id="studio-play-btn">Pause</button>
+        <button type="button" class="book-btn book-btn-sm" id="studio-audio-btn">Audio: Muted</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="book-wrap-wide">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:12px;">
+      <div>
+        <p class="book-kicker" id="studio-kicker">THREE RENDITIONS · ONE SHARED VANILLA JS ENGINE</p>
+        <h1 class="book-h2" id="studio-title" style="font-size:28px;">Nothing OS — 3-Rendition Music App Study</h1>
+      </div>
+      <a id="studio-chapter-link" href={`${B}/book/nothing`} class="book-btn book-btn-sm">Read Full Chapter Spec →</a>
+    </div>
+
+    <div class="music-studio-grid">
+      <section class="studio-pane">
+        <header class="studio-pane-head">
+          <span>Rendition I · Now Playing / Transport Deck</span>
+          <span>[01]</span>
+        </header>
+        <div class="studio-pane-body">
+          <div id="studio-r1"></div>
+        </div>
+      </section>
+
+      <section class="studio-pane">
+        <header class="studio-pane-head">
+          <span>Rendition II · Library, Queue & Search</span>
+          <span>[02]</span>
+        </header>
+        <div class="studio-pane-body">
+          <div id="studio-r2"></div>
+        </div>
+      </section>
+
+      <section class="studio-pane">
+        <header class="studio-pane-head">
+          <span>Rendition III · Signal, EQ & Telemetry</span>
+          <span>[03]</span>
+        </header>
+        <div class="studio-pane-body">
+          <div id="studio-r3"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    import { DESIGNS, DESIGN_MAP } from '../designs/index.js';
+    import { musicEngine } from '../scripts/music-engine.js';
+
+    const BASE = document.body.dataset.base || '';
+    let activeLang = DESIGNS[0].id;
+    let activeMode = 'dark';
+    let ctrls = [];
+
+    const r1 = document.getElementById('studio-r1');
+    const r2 = document.getElementById('studio-r2');
+    const r3 = document.getElementById('studio-r3');
+    const titleEl = document.getElementById('studio-title');
+    const kickerEl = document.getElementById('studio-kicker');
+    const linkEl = document.getElementById('studio-chapter-link');
+
+    function mountStudio(langId, mode) {
+      ctrls.forEach((c) => c?.destroy?.());
+      ctrls = [];
+      activeLang = langId;
+      activeMode = mode;
+
+      const design = DESIGN_MAP[langId];
+      if (!design) return;
+
+      if (titleEl) titleEl.textContent = `${design.name} — 3-Rendition Music App Study`;
+      if (kickerEl) kickerEl.textContent = `CH. 0${design.order} · AUTHORED BY ${design.authorAgent.toUpperCase()} · ONE SHARED JS ENGINE`;
+      if (linkEl) linkEl.setAttribute('href', `${BASE}/book/${design.id}`);
+
+      document.querySelectorAll('[data-studio-lang]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-studio-lang') === langId);
+      });
+      document.querySelectorAll('[data-studio-mode]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-studio-mode') === mode);
+      });
+
+      [
+        { el: r1, rendition: 1 },
+        { el: r2, rendition: 2 },
+        { el: r3, rendition: 3 },
+      ].forEach(({ el, rendition }) => {
+        if (!el) return;
+        el.innerHTML = '';
+        el.setAttribute('data-lang', design.id);
+        el.setAttribute('data-mode', mode);
+        const ctrl = design.mountMusicMockup(el, musicEngine, { rendition, mode, compact: false });
+        ctrls.push(ctrl);
+      });
+    }
+
+    document.querySelectorAll('[data-studio-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-studio-lang');
+        const defMode = DESIGN_MAP[id]?.defaultMode || activeMode;
+        mountStudio(id, defMode);
+      });
+    });
+
+    document.querySelectorAll('[data-studio-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = btn.getAttribute('data-studio-mode');
+        activeMode = m;
+        document.querySelectorAll('[data-studio-mode]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        [r1, r2, r3].forEach((el) => el?.setAttribute('data-mode', m));
+        ctrls.forEach((c) => c?.setMode?.(m));
+      });
+    });
+
+    const playBtn = document.getElementById('studio-play-btn');
+    const audioBtn = document.getElementById('studio-audio-btn');
+    musicEngine.subscribe((st) => {
+      if (playBtn) playBtn.textContent = st.isPlaying ? 'Pause' : 'Play';
+      if (audioBtn) {
+        audioBtn.textContent = st.audioEnabled ? 'Audio: Live Synth ON' : 'Audio: Muted';
+        audioBtn.classList.toggle('is-active', st.audioEnabled);
+      }
+    });
+    playBtn?.addEventListener('click', () => musicEngine.togglePlay());
+    audioBtn?.addEventListener('click', () => musicEngine.toggleAudioSynth());
+
+    // Keyboard shortcuts 1-6 for switching design language
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < DESIGNS.length) {
+        const d = DESIGNS[idx];
+        mountStudio(d.id, d.defaultMode || activeMode);
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        musicEngine.togglePlay();
+      }
+    });
+
+    mountStudio(DESIGNS[0].id, DESIGNS[0].defaultMode || 'dark');
+  </script>
+</BookLayout>

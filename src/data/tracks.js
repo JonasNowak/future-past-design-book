@@ -1,0 +1,113 @@
+export const TRACKS = [
+  {
+    id: 'trk-01',
+    number: '01',
+    title: 'Dessau Sine Study IV',
+    artist: 'Klangwerk 26',
+    album: 'Atelier Geometrie',
+    durationSec: 258,
+    bpm: 118,
+    key: 'A min',
+    format: 'FLAC 24/48',
+    bitrate: '1411 kbps',
+    baseFreq: 110.0,
+    chord: [110, 164.81, 220, 261.63],
+    tags: ['minimal', 'modular', 'bauhaus'],
+  },
+  {
+    id: 'trk-02',
+    number: '02',
+    title: 'Tape Loop 07 (Field)',
+    artist: 'Nordic Encoder',
+    album: 'Pocket Signal',
+    durationSec: 214,
+    bpm: 124,
+    key: 'D min',
+    format: 'WAV 24/96',
+    bitrate: '2304 kbps',
+    baseFreq: 146.83,
+    chord: [146.83, 220, 293.66, 349.23],
+    tags: ['tape', 'op-1', 'hardware'],
+  },
+  {
+    id: 'trk-03',
+    number: '03',
+    title: 'Zero Chrome Protocol',
+    artist: 'tty0 / dwm',
+    album: 'Compile-Time',
+    durationSec: 196,
+    bpm: 132,
+    key: 'F# min',
+    format: 'OPUS 320',
+    bitrate: '320 kbps',
+    baseFreq: 92.5,
+    chord: [92.5, 138.59, 185.0, 220.0],
+    tags: ['suckless', 'terminal', 'pulse'],
+  },
+  {
+    id: 'trk-04',
+    number: '04',
+    title: 'Glyph Matrix Nocturne',
+    artist: 'London Dot Array',
+    album: 'Sub-Surface 5.0',
+    durationSec: 289,
+    bpm: 110,
+    key: 'C min',
+    format: 'FLAC 24/48',
+    bitrate: '1620 kbps',
+    baseFreq: 130.81,
+    chord: [130.81, 196.0, 261.63, 311.13],
+    tags: ['ambient', 'glyph', 'oled'],
+  },
+  {
+    id: 'trk-05',
+    number: '05',
+    title: 'Zune Transit Panorama',
+    artist: 'King County Light',
+    album: 'Wayfinding 2011',
+    durationSec: 242,
+    bpm: 104,
+    key: 'E maj',
+    format: 'ALAC 16/44',
+    bitrate: '980 kbps',
+    baseFreq: 164.81,
+    chord: [164.81, 207.65, 246.94, 329.63],
+    tags: ['metro', 'panorama', 'swiss'],
+  },
+  {
+    id: 'trk-06',
+    number: '06',
+    title: 'Latent Specular Drift',
+    artist: 'Antigravity Lab',
+    album: 'Future Past v1',
+    durationSec: 305,
+    bpm: 120,
+    key: 'G min',
+    format: 'FLAC 32/96',
+    bitrate: '2840 kbps',
+    baseFreq: 98.0,
+    chord: [98.0, 146.83, 196.0, 233.08],
+    tags: ['synthesis', 'latent', 'master'],
+  },
+];
+
+export const EQ_BANDS = [
+  { id: '60hz', label: '60 Hz', short: 'SUB' },
+  { id: '230hz', label: '230 Hz', short: 'LOW' },
+  { id: '910hz', label: '910 Hz', short: 'MID' },
+  { id: '3.6khz', label: '3.6 kHz', short: 'PRS' },
+  { id: '14khz', label: '14 kHz', short: 'AIR' },
+];
+
+export const OUTPUT_ROUTES = [
+  { id: 'dac-usb', label: 'USB-C DAC · 48kHz', short: 'USB-DAC' },
+  { id: 'line-out', label: '3.5mm Balanced Out', short: 'LINE-OUT' },
+  { id: 'bt-ldac', label: 'Wireless LDAC 990', short: 'LDAC' },
+];
+
+export function formatTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+}

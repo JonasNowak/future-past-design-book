@@ -1,0 +1,446 @@
+---
+import BookLayout from '../layouts/BookLayout.astro';
+import { DESIGNS } from '../designs/index.js';
+import { DNA_AXES } from '../scripts/design-contract.js';
+import { TRACKS } from '../data/tracks.js';
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BookLayout
+  title="6-Column Compare & Contrast Observatory"
+  description="Synchronized 6-column comparison of Nothing OS, Teenage Engineering, Bauhaus, suckless, Metro UI, and the 6th live Antigravity IDE Synthesis Workbench."
+  activePath="/compare"
+>
+  <!-- Sticky Synchronized Control Bar -->
+  <div class="compare-toolbar">
+    <div class="compare-toolbar-inner">
+      <div class="toolbar-group">
+        <span class="toolbar-label">Rendition:</span>
+        <button type="button" class="book-btn book-btn-sm is-active" data-cmp-rendition="1">01 Now Playing</button>
+        <button type="button" class="book-btn book-btn-sm" data-cmp-rendition="2">02 Library</button>
+        <button type="button" class="book-btn book-btn-sm" data-cmp-rendition="3">03 Signal/EQ</button>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">Polarity:</span>
+        <button type="button" class="book-btn book-btn-sm is-active" data-cmp-mode="native">Native</button>
+        <button type="button" class="book-btn book-btn-sm" data-cmp-mode="dark">All Dark</button>
+        <button type="button" class="book-btn book-btn-sm" data-cmp-mode="light">All Light</button>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">State:</span>
+        <button type="button" class="book-btn book-btn-sm is-active" data-cmp-sim="rest">Rest</button>
+        <button type="button" class="book-btn book-btn-sm" data-cmp-sim="focus">Focus</button>
+        <button type="button" class="book-btn book-btn-sm" data-cmp-sim="active">Active</button>
+        <button type="button" class="book-btn book-btn-sm" data-cmp-sim="alert">Alert</button>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">Transport:</span>
+        <button type="button" class="book-btn book-btn-sm" id="cmp-play-btn">Pause</button>
+        <select id="cmp-track-select" aria-label="Select demo track" style="padding:5px 8px; font-family:var(--book-font-mono); font-size:11px; border:1px solid var(--book-ink); background:var(--book-surface);">
+          {TRACKS.map((t, i) => (
+            <option value={i}>{t.number} · {t.title}</option>
+          ))}
+        </select>
+        <button type="button" class="book-btn book-btn-sm" id="cmp-audio-btn">Audio: Muted</button>
+      </div>
+    </div>
+
+    <!-- Column visibility bar -->
+    <div class="compare-toolbar-inner" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--book-rule);">
+      <div class="toolbar-group">
+        <span class="toolbar-label">Columns:</span>
+        {DESIGNS.map((d) => (
+          <label style="display:inline-flex; align-items:center; gap:5px; font-family:var(--book-font-mono); font-size:11px; cursor:pointer; padding:2px 6px; border:1px solid var(--book-rule-strong); background:var(--book-surface);">
+            <input type="checkbox" checked data-col-toggle={d.id} />
+            <span>0{d.order} {d.shortName}</span>
+          </label>
+        ))}
+      </div>
+      <span style="font-family:var(--book-font-mono); font-size:11px; color:var(--book-ink-2);">
+        Column 06 = Live Antigravity IDE Workbench (switch tabs inside Col 6 for Mixer & Live CSS Editor)
+      </span>
+    </div>
+  </div>
+
+  <div class="book-wrap-wide">
+    <!-- Layer 1: 6-Column Synchronized Rosetta Stone -->
+    <section aria-label="Six-Column Synchronized Music App Rosetta Stone">
+      <div class="chapter-section-head" style="margin-bottom:14px;">
+        <div>
+          <p class="book-kicker">LAYER 01 · SYNCHRONIZED ROSETTA STONE</p>
+          <h1 class="book-h2" style="font-size:26px;">Same Music App Engine, Six Independent Subagent Dialects</h1>
+        </div>
+        <span style="font-family:var(--book-font-mono); font-size:11px; color:var(--book-ink-2);">
+          Interacting with any single column synchronizes playback, track, search, and EQ across all 6 live columns.
+        </span>
+      </div>
+
+      <div id="rosetta-grid" class="rosetta-grid" style="--visible-cols: 6;">
+        {DESIGNS.map((d) => (
+          <article class="rosetta-col" data-col-id={d.id}>
+            <header class="rosetta-col-head">
+              <div>
+                <div class="rosetta-col-title">
+                  <span>0{d.order}</span>
+                  <span>{d.shortName}</span>
+                </div>
+                <div class="rosetta-col-sub">{d.authorAgent}</div>
+              </div>
+              <a href={`${B}/book/${d.id}`} class="book-btn book-btn-sm" style="padding:3px 7px; font-size:10px;">Book →</a>
+            </header>
+            <div class="rosetta-col-body">
+              <div
+                class="rosetta-mount"
+                data-mount-lang={d.id}
+                data-default-mode={d.defaultMode || 'dark'}
+                data-lang={d.id}
+                data-mode={d.defaultMode || 'dark'}
+              ></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Layer 2: Atomic Comparison Strips -->
+    <section class="atomic-section" aria-label="Atomic Token and Primitive Comparison Strips">
+      <p class="book-kicker">LAYER 02 · ATOMIC SIDE-BY-SIDE STRIPS</p>
+      <h2 class="book-h2">Palette, Typography, Material Texture & Control Primitives</h2>
+
+      <!-- Band A: Palette & Accent Restraint -->
+      <div class="atomic-band">
+        <div class="atomic-band-head">A · Color Ladder & Signal Accent Budget</div>
+        <div class="atomic-row" data-atomic-row>
+          {DESIGNS.map((d) => (
+            <div class="atomic-cell" data-col-id={d.id}>
+              <div style="font-size:12px; font-weight:600; margin-bottom:8px;">0{d.order} {d.shortName}</div>
+              <div style="display:flex; height:32px; gap:3px; margin-bottom:8px;">
+                {(d.atomic?.palette || []).map((hex) => (
+                  <button
+                    type="button"
+                    data-copy-hex={hex}
+                    title={`Copy ${hex}`}
+                    style={`flex:1; background:${hex}; border:1px solid rgba(18,18,16,0.18); cursor:pointer; padding:0;`}
+                  ></button>
+                ))}
+              </div>
+              <div style="font-family:var(--book-font-mono); font-size:10px; color:var(--book-ink-2); display:flex; flex-wrap:wrap; gap:4px 8px;">
+                {(d.atomic?.palette || []).map((hex) => <span>{hex}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Band B: Typography & Tabular Numerals -->
+      <div class="atomic-band">
+        <div class="atomic-band-head">B · Typography Voice & Tabular Readout (0123456789 · 48.00 kHz)</div>
+        <div class="atomic-row" data-atomic-row>
+          {DESIGNS.map((d) => (
+            <div class="atomic-cell" data-col-id={d.id}>
+              <div style={`font-family:${d.atomic?.typeFamily}; font-weight:${d.atomic?.typeWeight || 600}; font-size:24px; line-height:1.1; margin-bottom:6px;`}>
+                {d.atomic?.sampleHeading || d.name}
+              </div>
+              <div style={`font-family:${d.atomic?.monoFamily}; font-size:12px; font-variant-numeric:tabular-nums; color:var(--book-ink-2);`}>
+                0123456789 · 48.00 kHz · -6.0 dB
+              </div>
+              <div style="font-family:var(--book-font-mono); font-size:10px; color:var(--book-ink-3); margin-top:6px;">
+                {d.typography.display} + {d.typography.mono}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Band C: Surface & Procedural Texture -->
+      <div class="atomic-band">
+        <div class="atomic-band-head">C · Signature Surface & Procedural Texture</div>
+        <div class="atomic-row" data-atomic-row>
+          {DESIGNS.map((d) => (
+            <div class="atomic-cell" data-col-id={d.id}>
+              <div
+                class={d.atomic?.textureClass || ''}
+                data-lang={d.id}
+                data-mode={d.defaultMode || 'dark'}
+                style="height:74px; border:1px solid var(--book-rule-strong); margin-bottom:8px; display:flex; align-items:flex-end; padding:6px;"
+              >
+                <span style="font-family:var(--book-font-mono); font-size:10px; background:rgba(0,0,0,0.7); color:#fff; padding:2px 6px;">
+                  {d.atomic?.textureLabel || d.textures[0]?.name}
+                </span>
+              </div>
+              <div style="font-size:11px; color:var(--book-ink-2);">{d.geometry.elevation}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Band D: Motion, Corners & Density -->
+      <div class="atomic-band">
+        <div class="atomic-band-head">D · Corner Geometry, Grid & Motion Grammar</div>
+        <div class="atomic-row" data-atomic-row>
+          {DESIGNS.map((d) => (
+            <div class="atomic-cell" data-col-id={d.id} style="font-size:12px;">
+              <div style="margin-bottom:5px;"><strong>Grid:</strong> {d.geometry.grid}</div>
+              <div style="margin-bottom:5px;"><strong>Motion:</strong> <code>{d.motion.duration}</code></div>
+              <div style="color:var(--book-ink-2); font-size:11px;">{d.motion.pressFeedback}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Layer 3: 8-Axis Structural DNA Observatory -->
+    <section class="atomic-section" aria-label="Eight-Axis Structural DNA Comparison">
+      <p class="book-kicker">LAYER 03 · 8-AXIS STRUCTURAL DNA MATRIX</p>
+      <h2 class="book-h2">Quantitative Architectural Profile (0–100)</h2>
+
+      <div class="dna-layout">
+        <div class="dna-radar-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:13px;">Interactive 8-Axis Radar</strong>
+            <span style="font-family:var(--book-font-mono); font-size:10px; color:var(--book-ink-2);">Click legend to isolate</span>
+          </div>
+          <svg id="dna-radar-svg" viewBox="0 0 540 420" style="width:100%; max-width:440px; display:block; margin:0 auto;" aria-label="8-axis design language radar chart"></svg>
+          <div id="dna-radar-legend" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; justify-content:center;"></div>
+        </div>
+
+        <div class="dna-table-wrap">
+          <table class="dna-table">
+            <thead>
+              <tr>
+                <th>Structural Axis</th>
+                {DESIGNS.map((d) => (
+                  <th data-col-id={d.id}>0{d.order} {d.shortName}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {DNA_AXES.map((axis) => (
+                <tr>
+                  <td><strong>{axis.label}</strong></td>
+                  {DESIGNS.map((d) => {
+                    const val = d.dnaScores[axis.key] ?? 0;
+                    const color = d.atomic?.palette?.[d.atomic.palette.length - 1] || '#121210';
+                    return (
+                      <td data-col-id={d.id}>
+                        <div class="dna-bar-cell">
+                          <div class="dna-bar-track">
+                            <div class="dna-bar-fill" style={`width:${val}%; background:${color};`}></div>
+                          </div>
+                          <span>{val}</span>
+                        </div>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { DESIGNS, DESIGN_MAP } from '../designs/index.js';
+    import { DNA_AXES } from '../scripts/design-contract.js';
+    import { musicEngine } from '../scripts/music-engine.js';
+
+    const controllers = new Map();
+    const visibleCols = new Set(DESIGNS.map((d) => d.id));
+    let polarityMode = 'native'; // 'native' | 'dark' | 'light'
+
+    // Mount all 6 independent subagent music mockups
+    document.querySelectorAll('.rosetta-mount').forEach((el) => {
+      const id = el.getAttribute('data-mount-lang');
+      const defMode = el.getAttribute('data-default-mode') || 'dark';
+      const design = DESIGN_MAP[id];
+      if (!design?.mountMusicMockup) return;
+      const ctrl = design.mountMusicMockup(el, musicEngine, {
+        rendition: 1,
+        mode: defMode,
+        compact: true,
+      });
+      controllers.set(id, { ctrl, el, defMode });
+    });
+
+    // Global rendition switch
+    document.querySelectorAll('[data-cmp-rendition]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const r = Number(btn.getAttribute('data-cmp-rendition'));
+        document.querySelectorAll('[data-cmp-rendition]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        musicEngine.setRendition(r);
+        controllers.forEach(({ ctrl }) => ctrl?.setRendition?.(r));
+      });
+    });
+
+    // Global polarity switch
+    document.querySelectorAll('[data-cmp-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        polarityMode = btn.getAttribute('data-cmp-mode');
+        document.querySelectorAll('[data-cmp-mode]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        controllers.forEach(({ ctrl, el, defMode }) => {
+          const nextMode = polarityMode === 'native' ? defMode : polarityMode;
+          el.setAttribute('data-mode', nextMode);
+          ctrl?.setMode?.(nextMode);
+        });
+      });
+    });
+
+    // Global simulated state injector
+    document.querySelectorAll('[data-cmp-sim]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sim = btn.getAttribute('data-cmp-sim');
+        document.querySelectorAll('[data-cmp-sim]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        musicEngine.setSimulatedState(sim);
+        controllers.forEach(({ ctrl, el }) => {
+          el.setAttribute('data-sim', sim);
+          ctrl?.setSimulatedState?.(sim);
+        });
+      });
+    });
+
+    // Column visibility toggles
+    function updateColumnVisibility() {
+      const count = Math.max(1, visibleCols.size);
+      const grid = document.getElementById('rosetta-grid');
+      if (grid) grid.style.setProperty('--visible-cols', String(count));
+      document.querySelectorAll('[data-atomic-row]').forEach((row) => {
+        row.style.setProperty('--visible-cols', String(count));
+      });
+      document.querySelectorAll('[data-col-id]').forEach((el) => {
+        const id = el.getAttribute('data-col-id');
+        el.classList.toggle('is-hidden', !visibleCols.has(id));
+      });
+    }
+
+    document.querySelectorAll('[data-col-toggle]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const id = cb.getAttribute('data-col-toggle');
+        if (cb.checked) {
+          visibleCols.add(id);
+        } else if (visibleCols.size > 1) {
+          visibleCols.delete(id);
+        } else {
+          cb.checked = true;
+        }
+        updateColumnVisibility();
+      });
+    });
+
+    // Master transport controls
+    const playBtn = document.getElementById('cmp-play-btn');
+    const trackSel = document.getElementById('cmp-track-select');
+    const audioBtn = document.getElementById('cmp-audio-btn');
+
+    musicEngine.subscribe((st) => {
+      if (playBtn) playBtn.textContent = st.isPlaying ? 'Pause' : 'Play';
+      if (trackSel && Number(trackSel.value) !== st.currentIndex) {
+        trackSel.value = String(st.currentIndex);
+      }
+      if (audioBtn) {
+        audioBtn.textContent = st.audioEnabled ? 'Audio: Live Synth ON' : 'Audio: Muted';
+        audioBtn.classList.toggle('is-active', st.audioEnabled);
+      }
+    });
+
+    playBtn?.addEventListener('click', () => musicEngine.togglePlay());
+    trackSel?.addEventListener('change', () => musicEngine.selectTrack(Number(trackSel.value)));
+    audioBtn?.addEventListener('click', () => musicEngine.toggleAudioSynth());
+
+    // Copy hex swatches
+    document.querySelectorAll('[data-copy-hex]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const hex = btn.getAttribute('data-copy-hex');
+        if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+        if (window.__bookToast) window.__bookToast(`Copied ${hex}`);
+      });
+    });
+
+    // Interactive 8-Axis SVG Radar Chart
+    const RADAR_COLORS = {
+      nothing: '#D71921',
+      'teenage-engineering': '#FF5A00',
+      bauhaus: '#1F4A9E',
+      suckless: '#005577',
+      metro: '#008A00',
+      antigravity: '#0284C7',
+    };
+    const activeRadar = new Set(DESIGNS.map((d) => d.id));
+
+    function drawRadar() {
+      const svg = document.getElementById('dna-radar-svg');
+      if (!svg) return;
+      const cx = 270;
+      const cy = 210;
+      const radius = 124;
+      const n = DNA_AXES.length;
+
+      let out = '';
+      // Concentric web rings
+      [0.25, 0.5, 0.75, 1].forEach((r) => {
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          pts.push(`${(cx + Math.cos(ang) * radius * r).toFixed(1)},${(cy + Math.sin(ang) * radius * r).toFixed(1)}`);
+        }
+        out += `<polygon points="${pts.join(' ')}" fill="none" stroke="rgba(18,18,16,0.14)" stroke-width="1" />`;
+      });
+
+      // Axis spokes & labels
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const x2 = cx + Math.cos(ang) * radius;
+        const y2 = cy + Math.sin(ang) * radius;
+        const lx = cx + Math.cos(ang) * (radius + 24);
+        const ly = cy + Math.sin(ang) * (radius + 24);
+        const anchor = Math.abs(Math.cos(ang)) < 0.2 ? 'middle' : Math.cos(ang) > 0 ? 'start' : 'end';
+        out += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(18,18,16,0.12)" stroke-width="1" />`;
+        out += `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="${anchor}" font-family="Geist Mono, monospace" font-size="9.5" fill="#57554E">${DNA_AXES[i].label}</text>`;
+      }
+
+      // Design polygons
+      DESIGNS.forEach((d) => {
+        if (!activeRadar.has(d.id)) return;
+        const col = RADAR_COLORS[d.id] || '#121210';
+        const pts = DNA_AXES.map((axis, i) => {
+          const val = (d.dnaScores[axis.key] ?? 50) / 100;
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          return `${(cx + Math.cos(ang) * radius * val).toFixed(1)},${(cy + Math.sin(ang) * radius * val).toFixed(1)}`;
+        });
+        out += `<polygon points="${pts.join(' ')}" fill="${col}" fill-opacity="0.12" stroke="${col}" stroke-width="2" />`;
+      });
+
+      svg.innerHTML = out;
+    }
+
+    const legend = document.getElementById('dna-radar-legend');
+    if (legend) {
+      DESIGNS.forEach((d) => {
+        const col = RADAR_COLORS[d.id] || '#121210';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'book-btn book-btn-sm is-active';
+        btn.style.fontSize = '11px';
+        btn.innerHTML = `<span style="width:8px;height:8px;background:${col};display:inline-block;"></span> ${d.shortName}`;
+        btn.addEventListener('click', () => {
+          if (activeRadar.has(d.id)) {
+            if (activeRadar.size > 1) {
+              activeRadar.delete(d.id);
+              btn.classList.remove('is-active');
+            }
+          } else {
+            activeRadar.add(d.id);
+            btn.classList.add('is-active');
+          }
+          drawRadar();
+        });
+        legend.appendChild(btn);
+      });
+    }
+    drawRadar();
+  </script>
+</BookLayout>

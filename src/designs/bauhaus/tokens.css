@@ -1,0 +1,1645 @@
+/* ==========================================================================
+   BAUHAUS · SWISS INTERNATIONAL TYPOGRAPHIC STYLE
+   Dessau 1926 / Zurich 1958 — Authentic Design Tokens & Scoped Component CSS
+   Strictly scoped under [data-lang="bauhaus"]. Zero external CDNs.
+   ========================================================================== */
+
+@keyframes bh-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. TOKEN DEFINITIONS — PAPER (default / light) & NIGHT (dark)
+   -------------------------------------------------------------------------- */
+[data-lang="bauhaus"],
+[data-lang="bauhaus"][data-mode="light"] {
+  /* Paper stock theme (Dessau uncoated poster stock) */
+  --bh-surface: #EBE3D3;
+  --bh-surface-raised: #F6F1E6;
+  --bh-surface-sunk: #DDD3BF;
+  --bh-ink: #141210;
+  --bh-ink-muted: #5A5248;
+  --bh-line: #C4B9A3;
+
+  /* Kandinsky Primary Triad */
+  --bh-red: #B8231A;
+  --bh-on-red: #FBF7EF;
+  --bh-yellow: #E3A51A;
+  --bh-on-yellow: #141210;
+  --bh-blue: #1F4A9E;
+  --bh-on-blue: #FBF7EF;
+
+  /* Composition-only Secondary Accents */
+  --bh-orange: #D9601A;
+  --bh-teal: #23716E;
+  --bh-pink: #C96EC8;
+
+  /* Semantic & Focus */
+  --bh-danger: var(--bh-red);
+  --bh-warning: var(--bh-yellow);
+  --bh-info: var(--bh-blue);
+  --bh-focus: #1F4A9E;
+
+  /* Hard-offset print-register shadows (never blurred) */
+  --bh-shadow-block: 4px 4px 0 0 #141210;
+  --bh-shadow-block-sm: 3px 3px 0 0 #141210;
+  --bh-grain-alpha: 0.06;
+
+  /* Locally vendored Bauhaus / Swiss typefaces ONLY */
+  --bh-font-sans: "Jost", "Firmament Sans", sans-serif;
+  --bh-font-display: "Jost", "Baumans", sans-serif;
+  --bh-font-alt: "Firmament Sans", "Jost", sans-serif;
+  --bh-font-mono: "DM Mono", monospace;
+
+  /* 8px Architectural Spacing Scale */
+  --bh-space-1: 4px;
+  --bh-space-2: 8px;
+  --bh-space-3: 12px;
+  --bh-space-4: 16px;
+  --bh-space-6: 24px;
+  --bh-space-8: 32px;
+  --bh-space-12: 48px;
+  --bh-space-16: 64px;
+
+  /* Strict Geometry: zero rounded rectangles, true circles only for semantics */
+  --bh-radius-0: 0px;
+  --bh-radius-disc: 50%;
+
+  /* Structural Rule Weights */
+  --bh-stroke-1: 1px;
+  --bh-stroke-2: 2px;
+  --bh-stroke-3: 3px;
+  --bh-stroke-4: 4px;
+  --bh-stroke-8: 8px;
+
+  /* Architectural Poise Motion */
+  --bh-dur: 120ms;
+  --bh-ease: linear;
+
+  color: var(--bh-ink);
+  font-family: var(--bh-font-sans);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-lang="bauhaus"][data-mode="dark"] {
+  /* Night theme (warm Dessau charcoal ink ground) */
+  --bh-surface: #121110;
+  --bh-surface-raised: #1C1A18;
+  --bh-surface-sunk: #0A0908;
+  --bh-ink: #EFE7D6;
+  --bh-ink-muted: #A39A8A;
+  --bh-line: #3A3631;
+
+  /* Kandinsky Primary Triad (luminous night calibration) */
+  --bh-red: #EC4A36;
+  --bh-on-red: #121110;
+  --bh-yellow: #F2B632;
+  --bh-on-yellow: #121110;
+  --bh-blue: #5582E0;
+  --bh-on-blue: #121110;
+
+  /* Composition-only Secondary Accents */
+  --bh-orange: #F07A32;
+  --bh-teal: #42A8A4;
+  --bh-pink: #E49AE3;
+
+  /* Semantic & Focus */
+  --bh-focus: #F2B632;
+
+  /* Hard-offset print-register shadows */
+  --bh-shadow-block: 4px 4px 0 0 #EFE7D6;
+  --bh-shadow-block-sm: 3px 3px 0 0 #EFE7D6;
+  --bh-grain-alpha: 0.085;
+}
+
+[data-lang="bauhaus"] *,
+[data-lang="bauhaus"] *::before,
+[data-lang="bauhaus"] *::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   2. PROCEDURAL TEXTURE CLASSES (4 authentic Bauhaus surfaces)
+   -------------------------------------------------------------------------- */
+[data-lang="bauhaus"].bh-tex-paper,
+[data-lang="bauhaus"] .bh-tex-paper {
+  background-color: var(--bh-surface);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      0deg,
+      rgba(20, 18, 16, 0.018) 0px,
+      rgba(20, 18, 16, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  color: var(--bh-ink);
+}
+
+[data-lang="bauhaus"].bh-tex-hard-shadow,
+[data-lang="bauhaus"] .bh-tex-hard-shadow {
+  background-color: var(--bh-surface-raised);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  box-shadow: var(--bh-shadow-block);
+  color: var(--bh-ink);
+}
+
+[data-lang="bauhaus"].bh-tex-triad-stripe,
+[data-lang="bauhaus"] .bh-tex-triad-stripe {
+  background-color: var(--bh-surface);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--bh-red) 0px,
+    var(--bh-red) 12px,
+    var(--bh-yellow) 12px,
+    var(--bh-yellow) 24px,
+    var(--bh-blue) 24px,
+    var(--bh-blue) 36px,
+    var(--bh-ink) 36px,
+    var(--bh-ink) 40px,
+    var(--bh-surface) 40px,
+    var(--bh-surface) 48px
+  );
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+}
+
+[data-lang="bauhaus"].bh-tex-constructivist-grid,
+[data-lang="bauhaus"] .bh-tex-constructivist-grid {
+  background-color: var(--bh-surface);
+  background-image:
+    linear-gradient(to right, var(--bh-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bh-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--bh-ink) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bh-ink) 1px, transparent 1px);
+  background-size: 8px 8px, 8px 8px, 32px 32px, 32px 32px;
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+}
+
+/* --------------------------------------------------------------------------
+   3. PRIMITIVES SPECIMEN SHEET (mountPrimitives)
+   -------------------------------------------------------------------------- */
+[data-lang="bauhaus"] .bh-primitives {
+  position: relative;
+  display: grid;
+  gap: var(--bh-space-4);
+  padding: var(--bh-space-4);
+  background-color: var(--bh-surface);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  color: var(--bh-ink);
+  font-family: var(--bh-font-sans);
+  overflow: hidden;
+}
+
+[data-lang="bauhaus"] .bh-prim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-space-3);
+  padding-bottom: var(--bh-space-3);
+  border-bottom: var(--bh-stroke-3) solid var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-prim-title {
+  margin: 0;
+  font-family: var(--bh-font-display);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+[data-lang="bauhaus"] .bh-prim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--bh-space-4);
+}
+
+[data-lang="bauhaus"] .bh-prim-cell {
+  display: grid;
+  align-content: start;
+  gap: var(--bh-space-3);
+  padding: var(--bh-space-3);
+  background: var(--bh-surface-raised);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+}
+
+[data-lang="bauhaus"] .bh-prim-cell--wide {
+  grid-column: 1 / -1;
+}
+
+[data-lang="bauhaus"] .bh-eyebrow {
+  margin: 0;
+  font-family: var(--bh-font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bh-ink-muted);
+}
+
+[data-lang="bauhaus"] .bh-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bh-space-2);
+}
+
+/* Buttons — strict 0px radius, hard-offset lift, flat press */
+[data-lang="bauhaus"] .bh-btn {
+  appearance: none;
+  font-family: var(--bh-font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  height: 36px;
+  padding: 0 var(--bh-space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bh-space-2);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--bh-dur) var(--bh-ease),
+    box-shadow var(--bh-dur) var(--bh-ease),
+    background-color var(--bh-dur) var(--bh-ease),
+    color var(--bh-dur) var(--bh-ease);
+}
+
+[data-lang="bauhaus"] .bh-btn-primary {
+  background: var(--bh-red);
+  border-color: var(--bh-ink);
+  color: var(--bh-on-red);
+}
+
+[data-lang="bauhaus"] .bh-btn-secondary {
+  background: var(--bh-surface-raised);
+  border-color: var(--bh-ink);
+  color: var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-btn-danger {
+  background: var(--bh-surface-raised);
+  border-color: var(--bh-red);
+  color: var(--bh-red);
+}
+
+[data-lang="bauhaus"] .bh-btn-blue {
+  background: var(--bh-blue);
+  border-color: var(--bh-ink);
+  color: var(--bh-on-blue);
+}
+
+[data-lang="bauhaus"] .bh-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--bh-shadow-block);
+}
+
+[data-lang="bauhaus"] .bh-btn:active:not(:disabled),
+[data-lang="bauhaus"] .bh-btn.is-pressed:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+[data-lang="bauhaus"] .bh-btn:focus-visible {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 3px;
+}
+
+[data-lang="bauhaus"] .bh-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+[data-lang="bauhaus"] .bh-btn-sm {
+  height: 30px;
+  padding: 0 var(--bh-space-3);
+  font-size: 11px;
+}
+
+/* Geometric Toggle Switch — Off: Ink Square; On: Blue Circle */
+[data-lang="bauhaus"] .bh-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bh-space-3);
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--bh-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bh-ink);
+  cursor: pointer;
+}
+
+[data-lang="bauhaus"] .bh-switch-track {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  flex: none;
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  background: var(--bh-surface-sunk);
+  transition: background-color var(--bh-dur) var(--bh-ease),
+    border-color var(--bh-dur) var(--bh-ease);
+}
+
+[data-lang="bauhaus"] .bh-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  transition: left var(--bh-dur) var(--bh-ease),
+    border-radius var(--bh-dur) var(--bh-ease),
+    background-color var(--bh-dur) var(--bh-ease);
+}
+
+[data-lang="bauhaus"] .bh-switch[aria-checked="true"] .bh-switch-track {
+  background: var(--bh-blue);
+  border-color: var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-switch[aria-checked="true"] .bh-switch-knob {
+  left: 26px;
+  border-radius: var(--bh-radius-disc);
+  background: var(--bh-on-blue);
+}
+
+[data-lang="bauhaus"] .bh-switch:focus-visible {
+  outline: none;
+}
+
+[data-lang="bauhaus"] .bh-switch:focus-visible .bh-switch-track {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 3px;
+}
+
+/* Square-bordered Input */
+[data-lang="bauhaus"] .bh-field {
+  display: grid;
+  gap: 6px;
+}
+
+[data-lang="bauhaus"] .bh-field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--bh-font-sans);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--bh-space-3);
+  background: var(--bh-surface-sunk);
+  color: var(--bh-ink);
+  font-family: var(--bh-font-sans);
+  font-size: 13px;
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  transition: border-color var(--bh-dur) var(--bh-ease);
+}
+
+[data-lang="bauhaus"] .bh-input::placeholder {
+  color: var(--bh-ink-muted);
+}
+
+[data-lang="bauhaus"] .bh-input:focus {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 2px;
+  border-color: var(--bh-focus);
+}
+
+/* Uppercase 0.08em Tracked Tabs with Red Active Bar */
+[data-lang="bauhaus"] .bh-tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bh-space-4);
+  border-bottom: var(--bh-stroke-2) solid var(--bh-line);
+}
+
+[data-lang="bauhaus"] .bh-tab {
+  position: relative;
+  padding: var(--bh-space-2) 0;
+  background: none;
+  border: 0;
+  border-radius: var(--bh-radius-0);
+  font-family: var(--bh-font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bh-ink-muted);
+  cursor: pointer;
+}
+
+[data-lang="bauhaus"] .bh-tab:hover {
+  color: var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-tab[aria-selected="true"] {
+  color: var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bh-stroke-2) * -1);
+  height: var(--bh-stroke-4);
+  background: var(--bh-red);
+}
+
+[data-lang="bauhaus"] .bh-tab:focus-visible {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 3px;
+}
+
+[data-lang="bauhaus"] .bh-tab-panel {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--bh-ink);
+}
+
+/* Semantic Status Badges (Red Square / Yellow Triangle / Blue Circle) */
+[data-lang="bauhaus"] .bh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 var(--bh-space-2);
+  font-family: var(--bh-font-sans);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  background: var(--bh-surface);
+  color: var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-badge-red {
+  background: var(--bh-red);
+  color: var(--bh-on-red);
+}
+
+[data-lang="bauhaus"] .bh-badge-yellow {
+  background: var(--bh-yellow);
+  color: var(--bh-on-yellow);
+}
+
+[data-lang="bauhaus"] .bh-badge-blue {
+  background: var(--bh-blue);
+  color: var(--bh-on-blue);
+}
+
+/* Sharp Segmented Meter */
+[data-lang="bauhaus"] .bh-meter {
+  display: grid;
+  gap: 6px;
+}
+
+[data-lang="bauhaus"] .bh-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--bh-space-2);
+}
+
+[data-lang="bauhaus"] .bh-meter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-lang="bauhaus"] .bh-meter-value {
+  font-family: var(--bh-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="bauhaus"] .bh-meter-track {
+  position: relative;
+  height: 16px;
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  background: var(--bh-surface-sunk);
+  overflow: hidden;
+}
+
+[data-lang="bauhaus"] .bh-meter-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 2px),
+    var(--bh-surface-sunk) calc(10% - 2px),
+    var(--bh-surface-sunk) 10%
+  );
+  pointer-events: none;
+}
+
+[data-lang="bauhaus"] .bh-meter-fill {
+  height: 100%;
+  background: var(--bh-blue);
+  transition: width var(--bh-dur) var(--bh-ease);
+}
+
+/* Sharp Range Control */
+[data-lang="bauhaus"] .bh-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+[data-lang="bauhaus"] .bh-range::-webkit-slider-runnable-track {
+  height: 8px;
+  background: var(--bh-surface-sunk);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+}
+
+[data-lang="bauhaus"] .bh-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  background: var(--bh-red);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+}
+
+[data-lang="bauhaus"] .bh-range::-moz-range-track {
+  height: 8px;
+  background: var(--bh-surface-sunk);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+}
+
+[data-lang="bauhaus"] .bh-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--bh-red);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+}
+
+[data-lang="bauhaus"] .bh-range:focus-visible {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 2px;
+}
+
+/* Triad-Coded Alert Banner */
+[data-lang="bauhaus"] .bh-alert {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  align-items: center;
+  gap: var(--bh-space-3);
+  padding: var(--bh-space-3) var(--bh-space-3) var(--bh-space-3) 0;
+  background: var(--bh-surface-raised);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+}
+
+[data-lang="bauhaus"] .bh-alert-stripe {
+  align-self: stretch;
+  margin: calc(var(--bh-space-3) * -1) 0;
+  background: linear-gradient(
+    to bottom,
+    var(--bh-red) 0% 33.33%,
+    var(--bh-yellow) 33.33% 66.66%,
+    var(--bh-blue) 66.66% 100%
+  );
+  border-right: var(--bh-stroke-2) solid var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-alert-body {
+  display: grid;
+  gap: 2px;
+}
+
+[data-lang="bauhaus"] .bh-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-lang="bauhaus"] .bh-alert-copy {
+  margin: 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--bh-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. MUSIC MOCKUP — DESSAU POSTER DECK / WORKSHOP INDEX / CONSTRUCTIVIST EQ
+   -------------------------------------------------------------------------- */
+[data-lang="bauhaus"] .bh-deck {
+  container-type: inline-size;
+  container-name: bh-deck;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  width: 100%;
+  min-width: 0;
+  background-color: var(--bh-surface);
+  color: var(--bh-ink);
+  border: var(--bh-stroke-3) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  font-family: var(--bh-font-sans);
+  overflow: hidden;
+}
+
+/* Masthead */
+[data-lang="bauhaus"] .bh-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-space-2);
+  padding: var(--bh-space-2) var(--bh-space-3);
+  background: var(--bh-surface-raised);
+  border-bottom: var(--bh-stroke-2) solid var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bh-space-2);
+  min-width: 0;
+}
+
+[data-lang="bauhaus"] .bh-brand-word {
+  font-family: var(--bh-font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[data-lang="bauhaus"] .bh-masthead-right {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-2);
+  flex-wrap: wrap;
+}
+
+[data-lang="bauhaus"] .bh-deck-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  background: var(--bh-surface);
+}
+
+[data-lang="bauhaus"] .bh-deck-tab {
+  appearance: none;
+  position: relative;
+  padding: 4px 8px;
+  border: 0;
+  border-right: var(--bh-stroke-1) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  background: transparent;
+  color: var(--bh-ink-muted);
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+[data-lang="bauhaus"] .bh-deck-tab:last-child {
+  border-right: 0;
+}
+
+[data-lang="bauhaus"] .bh-deck-tab[aria-selected="true"] {
+  background: var(--bh-ink);
+  color: var(--bh-surface-raised);
+}
+
+[data-lang="bauhaus"] .bh-deck-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--bh-red);
+}
+
+[data-lang="bauhaus"] .bh-deck-tab:focus-visible {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 2px;
+}
+
+[data-lang="bauhaus"] .bh-synth-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 7px;
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  background: var(--bh-surface);
+  color: var(--bh-ink);
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+[data-lang="bauhaus"] .bh-synth-btn[aria-pressed="true"] {
+  background: var(--bh-blue);
+  color: var(--bh-on-blue);
+}
+
+[data-lang="bauhaus"] .bh-synth-btn:focus-visible {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 2px;
+}
+
+/* Simulated Alert Strip (visible only in data-sim="alert") */
+[data-lang="bauhaus"] .bh-sim-alert {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-space-2);
+  padding: 6px var(--bh-space-3);
+  background: var(--bh-red);
+  color: var(--bh-on-red);
+  border-bottom: var(--bh-stroke-2) solid var(--bh-ink);
+  font-family: var(--bh-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-lang="bauhaus"] .bh-sim-alert-tag {
+  padding: 1px 6px;
+  background: var(--bh-yellow);
+  color: var(--bh-on-yellow);
+  font-weight: 700;
+  border: 1px solid var(--bh-ink);
+}
+
+/* Panels */
+[data-lang="bauhaus"] .bh-panel {
+  display: none;
+  min-width: 0;
+  animation: bh-enter 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+[data-lang="bauhaus"] .bh-panel.is-active {
+  display: grid;
+}
+
+/* ---------- RENDITION 1: DESSAU POSTER DECK ---------- */
+[data-lang="bauhaus"] .bh-r1 {
+  grid-template-columns: 1fr;
+}
+
+[data-lang="bauhaus"] .bh-r1-art-col {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bh-surface);
+  border-bottom: var(--bh-stroke-3) solid var(--bh-ink);
+  overflow: hidden;
+}
+
+[data-lang="bauhaus"] .bh-r1-art-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--bh-space-2);
+  padding: 6px var(--bh-space-3);
+  border-bottom: var(--bh-stroke-1) solid var(--bh-line);
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bh-ink-muted);
+}
+
+[data-lang="bauhaus"] .bh-r1-svg-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 220px;
+  background: var(--bh-surface);
+  overflow: hidden;
+}
+
+[data-lang="bauhaus"] .bh-r1-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-lang="bauhaus"] .bh-svg-red { fill: var(--bh-red); }
+[data-lang="bauhaus"] .bh-svg-yellow { fill: var(--bh-yellow); }
+[data-lang="bauhaus"] .bh-svg-blue { fill: var(--bh-blue); }
+[data-lang="bauhaus"] .bh-svg-ink { fill: var(--bh-ink); }
+[data-lang="bauhaus"] .bh-svg-cut { fill: var(--bh-surface); }
+[data-lang="bauhaus"] .bh-svg-grid { stroke: var(--bh-line); stroke-width: 1; }
+[data-lang="bauhaus"] .bh-svg-rule { fill: none; stroke: var(--bh-ink); stroke-width: 4; stroke-linecap: butt; }
+
+[data-lang="bauhaus"] .bh-r1-triad-foot {
+  display: grid;
+  grid-template-columns: 3fr 2fr 2fr;
+  height: 8px;
+  border-top: var(--bh-stroke-2) solid var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-r1-triad-foot > span:nth-child(1) { background: var(--bh-red); }
+[data-lang="bauhaus"] .bh-r1-triad-foot > span:nth-child(2) { background: var(--bh-yellow); border-left: 2px solid var(--bh-ink); border-right: 2px solid var(--bh-ink); }
+[data-lang="bauhaus"] .bh-r1-triad-foot > span:nth-child(3) { background: var(--bh-blue); }
+
+[data-lang="bauhaus"] .bh-r1-ctrl-col {
+  display: grid;
+  align-content: space-between;
+  gap: var(--bh-space-3);
+  padding: var(--bh-space-3);
+  background: var(--bh-surface-raised);
+  min-width: 0;
+}
+
+[data-lang="bauhaus"] .bh-track-head {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+[data-lang="bauhaus"] .bh-track-cat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--bh-space-2);
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bh-ink-muted);
+}
+
+[data-lang="bauhaus"] .bh-track-title {
+  margin: 0;
+  font-family: var(--bh-font-display);
+  font-size: clamp(20px, 5.5cqi, 34px);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--bh-ink);
+  word-break: break-word;
+}
+
+[data-lang="bauhaus"] .bh-track-sub {
+  margin: 0;
+  font-family: var(--bh-font-alt);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--bh-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Timecode & Scrub Block */
+[data-lang="bauhaus"] .bh-scrub-block {
+  display: grid;
+  gap: 6px;
+}
+
+[data-lang="bauhaus"] .bh-time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--bh-space-2);
+}
+
+[data-lang="bauhaus"] .bh-time-big {
+  font-family: var(--bh-font-mono);
+  font-size: 20px;
+  line-height: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-time-total {
+  font-family: var(--bh-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--bh-ink-muted);
+}
+
+[data-lang="bauhaus"] .bh-bar-control {
+  position: relative;
+  height: 16px;
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  background: var(--bh-surface-sunk);
+  overflow: hidden;
+}
+
+[data-lang="bauhaus"] .bh-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--bh-red);
+  pointer-events: none;
+}
+
+[data-lang="bauhaus"] .bh-bar-fill--blue {
+  background: var(--bh-blue);
+}
+
+[data-lang="bauhaus"] .bh-bar-fill--yellow {
+  background: var(--bh-yellow);
+}
+
+[data-lang="bauhaus"] .bh-bar-ticks {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 1px),
+    rgba(20, 18, 16, 0.25) calc(10% - 1px),
+    rgba(20, 18, 16, 0.25) 10%
+  );
+  pointer-events: none;
+}
+
+[data-lang="bauhaus"] .bh-bar-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+[data-lang="bauhaus"] .bh-bar-control:focus-within {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 2px;
+}
+
+/* Transport Controls */
+[data-lang="bauhaus"] .bh-transport {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto;
+  gap: 6px;
+  align-items: stretch;
+}
+
+[data-lang="bauhaus"] .bh-tbtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  height: 36px;
+  padding: 0 10px;
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  background: var(--bh-surface);
+  color: var(--bh-ink);
+  font-family: var(--bh-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--bh-dur) var(--bh-ease),
+    box-shadow var(--bh-dur) var(--bh-ease),
+    background-color var(--bh-dur) var(--bh-ease);
+}
+
+[data-lang="bauhaus"] .bh-tbtn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--bh-shadow-block-sm);
+}
+
+[data-lang="bauhaus"] .bh-tbtn:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+[data-lang="bauhaus"] .bh-tbtn:focus-visible {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 2px;
+}
+
+[data-lang="bauhaus"] .bh-tbtn-play {
+  background: var(--bh-red);
+  color: var(--bh-on-red);
+  box-shadow: var(--bh-shadow-block-sm);
+}
+
+[data-lang="bauhaus"] .bh-tbtn[aria-pressed="true"] {
+  background: var(--bh-blue);
+  color: var(--bh-on-blue);
+}
+
+[data-lang="bauhaus"] .bh-tbtn-mode {
+  padding: 0 7px;
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+}
+
+/* Volume Block */
+[data-lang="bauhaus"] .bh-vol-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--bh-space-2);
+  padding-top: var(--bh-space-2);
+  border-top: var(--bh-stroke-1) solid var(--bh-line);
+}
+
+[data-lang="bauhaus"] .bh-vol-label,
+[data-lang="bauhaus"] .bh-vol-val {
+  font-family: var(--bh-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-lang="bauhaus"] .bh-vol-bar {
+  height: 12px;
+}
+
+/* Wide asymmetric 7/5 Swiss Poster split via container query */
+@container bh-deck (min-width: 520px) {
+  [data-lang="bauhaus"] .bh-r1 {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  [data-lang="bauhaus"] .bh-r1-art-col {
+    border-bottom: 0;
+    border-right: var(--bh-stroke-3) solid var(--bh-ink);
+  }
+
+  [data-lang="bauhaus"] .bh-r1-svg-wrap {
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 230px;
+  }
+
+  [data-lang="bauhaus"] .bh-r1-ctrl-col {
+    padding: var(--bh-space-4);
+  }
+}
+
+/* ---------- RENDITION 2: WORKSHOP INDEX (LIBRARY & QUEUE) ---------- */
+[data-lang="bauhaus"] .bh-r2 {
+  grid-template-rows: auto auto 1fr auto;
+  background: var(--bh-surface-raised);
+}
+
+[data-lang="bauhaus"] .bh-r2-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--bh-space-2);
+  padding: var(--bh-space-3);
+  background: var(--bh-surface);
+  border-bottom: var(--bh-stroke-2) solid var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+[data-lang="bauhaus"] .bh-search-mark {
+  position: absolute;
+  left: 10px;
+  width: 8px;
+  height: 8px;
+  background: var(--bh-red);
+  pointer-events: none;
+}
+
+[data-lang="bauhaus"] .bh-search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 32px 0 26px;
+  background: var(--bh-surface-sunk);
+  color: var(--bh-ink);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  font-family: var(--bh-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+[data-lang="bauhaus"] .bh-search-input::placeholder {
+  color: var(--bh-ink-muted);
+  text-transform: uppercase;
+}
+
+[data-lang="bauhaus"] .bh-search-input:focus {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 2px;
+}
+
+[data-lang="bauhaus"] .bh-search-clear {
+  position: absolute;
+  right: 4px;
+  height: 24px;
+  padding: 0 6px;
+  background: var(--bh-ink);
+  color: var(--bh-surface-raised);
+  border: 0;
+  border-radius: var(--bh-radius-0);
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+[data-lang="bauhaus"] .bh-r2-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--bh-space-2);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  background: var(--bh-surface-raised);
+  font-family: var(--bh-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-lang="bauhaus"] .bh-table-head,
+[data-lang="bauhaus"] .bh-track-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 48px 46px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px var(--bh-space-3);
+}
+
+[data-lang="bauhaus"] .bh-table-head {
+  background: var(--bh-surface);
+  border-bottom: var(--bh-stroke-2) solid var(--bh-ink);
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bh-ink-muted);
+}
+
+[data-lang="bauhaus"] .bh-col-key {
+  display: none;
+}
+
+@container bh-deck (min-width: 460px) {
+  [data-lang="bauhaus"] .bh-table-head,
+  [data-lang="bauhaus"] .bh-track-row {
+    grid-template-columns: 36px minmax(0, 1fr) 64px 56px 52px;
+  }
+
+  [data-lang="bauhaus"] .bh-col-key {
+    display: block;
+  }
+}
+
+[data-lang="bauhaus"] .bh-track-list {
+  display: grid;
+  align-content: start;
+}
+
+[data-lang="bauhaus"] .bh-track-row {
+  position: relative;
+  width: 100%;
+  border: 0;
+  border-bottom: var(--bh-stroke-1) solid var(--bh-line);
+  border-left: var(--bh-stroke-4) solid transparent;
+  background: transparent;
+  color: var(--bh-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--bh-dur) var(--bh-ease);
+}
+
+[data-lang="bauhaus"] .bh-track-row:hover {
+  background: var(--bh-surface);
+}
+
+[data-lang="bauhaus"] .bh-track-row:focus-visible {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: -2px;
+}
+
+[data-lang="bauhaus"] .bh-track-row.is-active {
+  background: var(--bh-surface);
+  border-left-color: var(--bh-red);
+}
+
+[data-lang="bauhaus"] .bh-row-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--bh-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="bauhaus"] .bh-row-sq {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--bh-red);
+}
+
+[data-lang="bauhaus"] .bh-row-main {
+  min-width: 0;
+}
+
+[data-lang="bauhaus"] .bh-row-title {
+  font-family: var(--bh-font-sans);
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="bauhaus"] .bh-row-artist {
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--bh-ink-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="bauhaus"] .bh-row-mono {
+  font-family: var(--bh-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  color: var(--bh-ink-muted);
+  text-align: right;
+}
+
+[data-lang="bauhaus"] .bh-track-row.is-active .bh-row-mono {
+  color: var(--bh-ink);
+  font-weight: 500;
+}
+
+[data-lang="bauhaus"] .bh-r2-empty {
+  padding: var(--bh-space-6) var(--bh-space-3);
+  font-family: var(--bh-font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bh-ink-muted);
+}
+
+[data-lang="bauhaus"] .bh-r2-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-space-2);
+  padding: var(--bh-space-2) var(--bh-space-3);
+  background: var(--bh-surface);
+  border-top: var(--bh-stroke-2) solid var(--bh-ink);
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- RENDITION 3: CONSTRUCTIVIST ANALYZER & EQ CONSOLE ---------- */
+[data-lang="bauhaus"] .bh-r3 {
+  gap: var(--bh-space-3);
+  padding: var(--bh-space-3);
+  background: var(--bh-surface);
+}
+
+[data-lang="bauhaus"] .bh-spec-frame {
+  display: grid;
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  background: var(--bh-surface-sunk);
+}
+
+[data-lang="bauhaus"] .bh-spec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--bh-space-2);
+  padding: 5px var(--bh-space-2);
+  background: var(--bh-surface-raised);
+  border-bottom: var(--bh-stroke-2) solid var(--bh-ink);
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-lang="bauhaus"] .bh-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  overflow: hidden;
+}
+
+[data-lang="bauhaus"] .bh-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-lang="bauhaus"] .bh-eq-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+[data-lang="bauhaus"] .bh-eq-col {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  background: var(--bh-surface-raised);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-eq-short {
+  font-family: var(--bh-font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-lang="bauhaus"] .bh-eq-db {
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--bh-ink-muted);
+}
+
+[data-lang="bauhaus"] .bh-eq-fader {
+  position: relative;
+  width: 24px;
+  height: 82px;
+  background: var(--bh-surface-sunk);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  overflow: hidden;
+}
+
+[data-lang="bauhaus"] .bh-eq-zero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--bh-ink);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+[data-lang="bauhaus"] .bh-eq-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--bh-red);
+  pointer-events: none;
+}
+
+[data-lang="bauhaus"] .bh-eq-fill--yellow { background: var(--bh-yellow); }
+[data-lang="bauhaus"] .bh-eq-fill--blue { background: var(--bh-blue); }
+
+[data-lang="bauhaus"] .bh-eq-thumb {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 6px;
+  background: var(--bh-ink);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+[data-lang="bauhaus"] .bh-eq-input {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 82px;
+  height: 24px;
+  margin: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  cursor: ns-resize;
+}
+
+[data-lang="bauhaus"] .bh-eq-fader:focus-within {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 2px;
+}
+
+[data-lang="bauhaus"] .bh-eq-hz {
+  font-family: var(--bh-font-mono);
+  font-size: 9px;
+  color: var(--bh-ink-muted);
+  white-space: nowrap;
+}
+
+[data-lang="bauhaus"] .bh-r3-lower {
+  display: grid;
+  gap: var(--bh-space-3);
+}
+
+@container bh-deck (min-width: 520px) {
+  [data-lang="bauhaus"] .bh-r3-lower {
+    grid-template-columns: 5fr 7fr;
+    align-items: end;
+  }
+}
+
+[data-lang="bauhaus"] .bh-cutoff-box {
+  display: grid;
+  gap: 6px;
+  padding: var(--bh-space-2);
+  background: var(--bh-surface-raised);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+}
+
+[data-lang="bauhaus"] .bh-cutoff-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-lang="bauhaus"] .bh-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+[data-lang="bauhaus"] .bh-route-btn {
+  appearance: none;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 7px 8px;
+  background: var(--bh-surface-raised);
+  color: var(--bh-ink);
+  border: var(--bh-stroke-2) solid var(--bh-ink);
+  border-radius: var(--bh-radius-0);
+  font-family: var(--bh-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--bh-dur) var(--bh-ease),
+    box-shadow var(--bh-dur) var(--bh-ease);
+}
+
+[data-lang="bauhaus"] .bh-route-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--bh-shadow-block-sm);
+}
+
+[data-lang="bauhaus"] .bh-route-btn[aria-pressed="true"] {
+  background: var(--bh-blue);
+  color: var(--bh-on-blue);
+  box-shadow: var(--bh-shadow-block-sm);
+}
+
+[data-lang="bauhaus"] .bh-route-btn:focus-visible {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   5. SIMULATED STATES ([data-sim="rest" | "focus" | "active" | "alert"])
+   -------------------------------------------------------------------------- */
+[data-lang="bauhaus"][data-sim="focus"] .bh-deck,
+[data-lang="bauhaus"][data-sim="focus"] .bh-primitives {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 3px;
+}
+
+[data-lang="bauhaus"][data-sim="focus"] .bh-tbtn-play,
+[data-lang="bauhaus"][data-sim="focus"] .bh-search-input,
+[data-lang="bauhaus"][data-sim="focus"] .bh-btn-primary,
+[data-lang="bauhaus"][data-sim="focus"] .bh-input,
+[data-lang="bauhaus"][data-sim="focus"] .bh-route-btn[aria-pressed="true"] {
+  outline: var(--bh-stroke-2) solid var(--bh-focus);
+  outline-offset: 3px;
+}
+
+[data-lang="bauhaus"][data-sim="active"] .bh-tbtn-play,
+[data-lang="bauhaus"][data-sim="active"] .bh-btn-primary,
+[data-lang="bauhaus"][data-sim="active"] .bh-btn-secondary {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--bh-shadow-block);
+}
+
+[data-lang="bauhaus"][data-sim="active"] .bh-deck {
+  box-shadow: var(--bh-shadow-block);
+}
+
+[data-lang="bauhaus"][data-sim="alert"] .bh-deck,
+[data-lang="bauhaus"][data-sim="alert"] .bh-primitives {
+  border-color: var(--bh-red);
+  box-shadow: 4px 4px 0 0 var(--bh-red);
+}
+
+[data-lang="bauhaus"][data-sim="alert"] .bh-sim-alert {
+  display: flex;
+}
+
+[data-lang="bauhaus"][data-sim="alert"] .bh-alert {
+  border-color: var(--bh-red);
+  box-shadow: 4px 4px 0 0 var(--bh-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-lang="bauhaus"] .bh-btn,
+  [data-lang="bauhaus"] .bh-tbtn,
+  [data-lang="bauhaus"] .bh-switch-track,
+  [data-lang="bauhaus"] .bh-switch-knob,
+  [data-lang="bauhaus"] .bh-meter-fill,
+  [data-lang="bauhaus"] .bh-panel {
+    transition: none;
+    animation: none;
+  }
+}

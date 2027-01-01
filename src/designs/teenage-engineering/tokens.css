@@ -1,0 +1,1556 @@
+/* ==========================================================================
+   TEENAGE ENGINEERING / BRAUN DIETER RAMS — HARDWARE UI DESIGN SYSTEM
+   All rules strictly scoped under [data-lang="teenage-engineering"].
+   Zero external CDNs. Locally vendored fonts only.
+   ========================================================================== */
+
+[data-lang="teenage-engineering"],
+[data-lang="teenage-engineering"][data-mode="light"] {
+  /* ---- Bone Theme (Canonical TE / Braun Default) ---- */
+  --te-bg: #D9D6CB;
+  --te-enclosure: #E7E4DA;
+  --te-panel: #EDEBE2;
+  --te-panel-2: #F3F1EA;
+  --te-inset: #DAD7CC;
+  --te-seam: rgba(40, 36, 28, 0.10);
+  --te-seam-strong: rgba(40, 36, 28, 0.18);
+
+  --te-text: #2B2A26;
+  --te-text-2: #6F6C63;
+  --te-text-3: #8A867D;
+
+  --te-hi: rgba(255, 255, 255, 0.90);
+  --te-sh: rgba(76, 70, 54, 0.22);
+  --te-sh-soft: rgba(76, 70, 54, 0.12);
+
+  /* Sage Reflective LCD */
+  --te-lcd-bg: #B6C29C;
+  --te-lcd-bg-2: #AEBB92;
+  --te-lcd-fg: #36402B;
+  --te-lcd-fg-2: #5C6B49;
+  --te-lcd-glow: rgba(54, 64, 43, 0.25);
+
+  /* CRT Phosphor (Theme-Independent) */
+  --te-crt-bg: #0C140C;
+  --te-crt-green: #5BF870;
+  --te-crt-green-glow: rgba(91, 248, 112, 0.55);
+  --te-crt-amber: #FFB000;
+  --te-crt-amber-glow: rgba(255, 176, 0, 0.50);
+
+  /* Single Hero Accent */
+  --te-accent: #FF5A00;
+  --te-accent-press: #E04E00;
+  --te-on-accent: #1A1206;
+
+  /* 6 Tiny Coded Function / Encoder Dots */
+  --te-dot-red: #E8412B;
+  --te-dot-amber: #F5A623;
+  --te-dot-green: #46B45A;
+  --te-dot-teal: #29A99A;
+  --te-dot-blue: #2D6CDF;
+  --te-dot-pink: #DD5C93;
+  --te-dot-gray: #8C887F;
+
+  /* Locally Vendored Typography */
+  --te-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --te-font-mono: "Space Mono", "JetBrains Mono", ui-monospace, monospace;
+  --te-font-screen: "VT323", "Space Mono", ui-monospace, monospace;
+  --te-font-body: "Inter", "Space Grotesk", system-ui, sans-serif;
+
+  /* Scale */
+  --te-fs-screen: 22px;
+  --te-fs-wordmark: 16px;
+  --te-fs-body: 13px;
+  --te-fs-label: 10px;
+  --te-fs-micro: 9px;
+
+  /* 4px Spatial Grid */
+  --te-sp-1: 4px;
+  --te-sp-2: 8px;
+  --te-sp-3: 12px;
+  --te-sp-4: 16px;
+  --te-sp-5: 24px;
+  --te-sp-6: 32px;
+
+  /* Molded Geometry Radii */
+  --te-r-enclosure: 24px;
+  --te-r-module: 14px;
+  --te-r-control: 10px;
+  --te-r-pill: 999px;
+
+  /* Hardware Dimensions */
+  --te-screw: 11px;
+  --te-led: 8px;
+  --te-touch-min: 40px;
+
+  color: var(--te-text);
+  font-family: var(--te-font-display);
+  box-sizing: border-box;
+}
+
+[data-lang="teenage-engineering"][data-mode="dark"] {
+  /* ---- Graphite Theme (Warm Anodized Charcoal) ---- */
+  --te-bg: #161614;
+  --te-enclosure: #232220;
+  --te-panel: #2B2A28;
+  --te-panel-2: #343230;
+  --te-inset: #1B1A18;
+  --te-seam: rgba(0, 0, 0, 0.45);
+  --te-seam-strong: rgba(0, 0, 0, 0.68);
+
+  --te-text: #ECE9E0;
+  --te-text-2: #A8A49B;
+  --te-text-3: #7A776E;
+
+  --te-hi: rgba(255, 255, 255, 0.06);
+  --te-sh: rgba(0, 0, 0, 0.55);
+  --te-sh-soft: rgba(0, 0, 0, 0.35);
+
+  /* Dark Backlit Sage LCD */
+  --te-lcd-bg: #2A3326;
+  --te-lcd-bg-2: #232B20;
+  --te-lcd-fg: #9DBE7E;
+  --te-lcd-fg-2: #6E8757;
+  --te-lcd-glow: rgba(157, 190, 126, 0.30);
+
+  --te-dot-gray: #9A968C;
+}
+
+[data-lang="teenage-engineering"] *,
+[data-lang="teenage-engineering"] *::before,
+[data-lang="teenage-engineering"] *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   PROCEDURAL HARDWARE TEXTURES (Pure CSS)
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-tex-aluminum,
+[data-lang="teenage-engineering"].te-tex-aluminum {
+  background-color: var(--te-enclosure);
+  background-image:
+    linear-gradient(180deg, var(--te-hi) 0%, transparent 18%, transparent 86%, var(--te-sh-soft) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      rgba(0, 0, 0, 0.018) 1px,
+      rgba(0, 0, 0, 0.018) 2px
+    ),
+    radial-gradient(rgba(0, 0, 0, 0.03) 0.5px, transparent 0.75px);
+  background-size: 100% 100%, 4px 100%, 4px 4px;
+  border: 1px solid var(--te-seam);
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 -1px 0 var(--te-sh-soft) inset;
+}
+
+[data-lang="teenage-engineering"] .te-tex-lcd,
+[data-lang="teenage-engineering"].te-tex-lcd {
+  background-color: var(--te-lcd-bg);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.055) 0px,
+      rgba(0, 0, 0, 0.055) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.025) 0px,
+      rgba(0, 0, 0, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, var(--te-lcd-bg) 0%, var(--te-lcd-bg-2) 100%);
+  color: var(--te-lcd-fg);
+  border: 1px solid var(--te-seam);
+  box-shadow:
+    0 3px 8px var(--te-sh) inset,
+    0 -1px 0 var(--te-hi) inset;
+}
+
+[data-lang="teenage-engineering"] .te-tex-crt,
+[data-lang="teenage-engineering"].te-tex-crt {
+  background-color: var(--te-crt-bg);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.34) 0px,
+      rgba(0, 0, 0, 0.34) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at 50% 42%, rgba(91, 248, 112, 0.10) 0%, rgba(12, 20, 12, 0.94) 80%);
+  color: var(--te-crt-green);
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.72) inset,
+    0 0 18px rgba(91, 248, 112, 0.08) inset,
+    0 -1px 0 var(--te-hi) inset;
+}
+
+[data-lang="teenage-engineering"] .te-tex-speaker-vent,
+[data-lang="teenage-engineering"].te-tex-speaker-vent {
+  background-color: var(--te-enclosure);
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(22, 20, 16, 0.52) 0px,
+      rgba(22, 20, 16, 0.44) 1.35px,
+      var(--te-hi) 1.75px,
+      transparent 2.1px
+    );
+  background-size: 6px 6px;
+}
+
+[data-lang="teenage-engineering"][data-mode="dark"] .te-tex-speaker-vent,
+[data-lang="teenage-engineering"][data-mode="dark"].te-tex-speaker-vent {
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(0, 0, 0, 0.85) 0px,
+      rgba(0, 0, 0, 0.72) 1.35px,
+      rgba(255, 255, 255, 0.08) 1.85px,
+      transparent 2.15px
+    );
+  background-size: 6px 6px;
+}
+
+/* ==========================================================================
+   ENCLOSURE & HARDWARE CHROME
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-stage {
+  container-type: inline-size;
+  container-name: te-stage;
+  width: 100%;
+  padding: var(--te-sp-2);
+  background: radial-gradient(
+    120% 100% at 50% 0%,
+    color-mix(in srgb, var(--te-bg) 90%, white 10%),
+    var(--te-bg)
+  );
+  border-radius: calc(var(--te-r-enclosure) + 4px);
+}
+
+[data-lang="teenage-engineering"][data-mode="dark"] .te-stage {
+  background: radial-gradient(120% 100% at 50% 0%, #1E1D1B, var(--te-bg));
+}
+
+[data-lang="teenage-engineering"] .te-device {
+  container-type: inline-size;
+  container-name: te-device;
+  position: relative;
+  width: 100%;
+  padding: var(--te-sp-4);
+  background: linear-gradient(180deg, var(--te-panel-2) 0%, var(--te-enclosure) 100%);
+  border-radius: var(--te-r-enclosure);
+  border: 1px solid var(--te-seam);
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 2px 1px var(--te-sh-soft),
+    0 16px 32px -10px var(--te-sh);
+  color: var(--te-text);
+  overflow: hidden;
+}
+
+/* Machined Corner Screws */
+[data-lang="teenage-engineering"] .te-screw {
+  position: absolute;
+  width: var(--te-screw);
+  height: var(--te-screw);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--te-panel-2), var(--te-inset));
+  border: 1px solid var(--te-seam);
+  box-shadow:
+    0 1px 1px var(--te-hi),
+    0 1px 2px var(--te-sh) inset;
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-lang="teenage-engineering"] .te-screw::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 62%;
+  height: 1.5px;
+  background: var(--te-sh);
+  border-radius: 1px;
+  transform: rotate(-35deg);
+}
+
+[data-lang="teenage-engineering"] .te-screw--tl { top: 9px; left: 9px; }
+[data-lang="teenage-engineering"] .te-screw--tr { top: 9px; right: 9px; }
+[data-lang="teenage-engineering"] .te-screw--tr::after { transform: rotate(22deg); }
+[data-lang="teenage-engineering"] .te-screw--bl { bottom: 9px; left: 9px; }
+[data-lang="teenage-engineering"] .te-screw--bl::after { transform: rotate(50deg); }
+[data-lang="teenage-engineering"] .te-screw--br { bottom: 9px; right: 9px; }
+[data-lang="teenage-engineering"] .te-screw--br::after { transform: rotate(-18deg); }
+
+/* Header Strip */
+[data-lang="teenage-engineering"] .te-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--te-sp-2);
+  padding: 2px var(--te-sp-2) var(--te-sp-3);
+  margin-bottom: var(--te-sp-3);
+  border-bottom: 1px solid var(--te-seam);
+}
+
+[data-lang="teenage-engineering"] .te-wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: var(--te-sp-2);
+  font-family: var(--te-font-display);
+  font-weight: 700;
+  font-size: var(--te-fs-wordmark);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--te-text);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+[data-lang="teenage-engineering"] .te-wordmark-sub {
+  font-family: var(--te-font-mono);
+  font-size: var(--te-fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--te-text-3);
+}
+
+[data-lang="teenage-engineering"] .te-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--te-sp-2);
+  flex-shrink: 0;
+}
+
+[data-lang="teenage-engineering"] .te-micro {
+  font-family: var(--te-font-mono);
+  font-size: var(--te-fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--te-text-3);
+  white-space: nowrap;
+}
+
+[data-lang="teenage-engineering"] .te-led-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--te-font-mono);
+  font-size: var(--te-fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--te-text-2);
+}
+
+[data-lang="teenage-engineering"] .te-speaker-vent {
+  width: 42px;
+  height: 18px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   MODULES, LABELS, LEDS & DOTS
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-module {
+  background: var(--te-panel);
+  border-radius: var(--te-r-module);
+  border: 1px solid var(--te-seam);
+  padding: var(--te-sp-3);
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 -1px 0 var(--te-sh-soft) inset,
+    0 4px 10px var(--te-sh-soft);
+}
+
+[data-lang="teenage-engineering"] .te-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--te-sp-2);
+  margin-bottom: var(--te-sp-2);
+}
+
+[data-lang="teenage-engineering"] .te-label {
+  font-family: var(--te-font-mono);
+  font-size: var(--te-fs-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--te-text-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+[data-lang="teenage-engineering"] .te-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14) inset;
+}
+
+[data-lang="teenage-engineering"] .te-dot--orange { background: var(--te-accent); }
+[data-lang="teenage-engineering"] .te-dot--red { background: var(--te-dot-red); }
+[data-lang="teenage-engineering"] .te-dot--amber { background: var(--te-dot-amber); }
+[data-lang="teenage-engineering"] .te-dot--green { background: var(--te-dot-green); }
+[data-lang="teenage-engineering"] .te-dot--teal { background: var(--te-dot-teal); }
+[data-lang="teenage-engineering"] .te-dot--blue { background: var(--te-dot-blue); }
+[data-lang="teenage-engineering"] .te-dot--pink { background: var(--te-dot-pink); }
+[data-lang="teenage-engineering"] .te-dot--gray { background: var(--te-dot-gray); }
+
+[data-lang="teenage-engineering"] .te-led {
+  width: var(--te-led);
+  height: var(--te-led);
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+  background: var(--te-text-3);
+  box-shadow: 0 0 0 1px var(--te-seam-strong) inset;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+[data-lang="teenage-engineering"] .te-led.is-on {
+  background: var(--te-dot-green);
+  box-shadow: 0 0 7px var(--te-dot-green), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+}
+
+[data-lang="teenage-engineering"] .te-led.is-accent {
+  background: var(--te-accent);
+  box-shadow: 0 0 8px var(--te-accent), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+}
+
+[data-lang="teenage-engineering"] .te-led.is-warn {
+  background: var(--te-dot-red);
+  box-shadow: 0 0 8px var(--te-dot-red);
+}
+
+/* ==========================================================================
+   TACTILE BUTTONS & MODE CHIPS
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--te-font-display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--te-text);
+  min-height: var(--te-touch-min);
+  padding: 0 var(--te-sp-3);
+  background: linear-gradient(180deg, var(--te-panel-2) 0%, var(--te-panel) 100%);
+  border: 1px solid var(--te-seam);
+  border-radius: var(--te-r-control);
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 -1px 0 var(--te-sh-soft) inset,
+    0 2px 3px var(--te-sh-soft),
+    0 5px 10px var(--te-sh);
+  transition: transform 40ms ease, box-shadow 80ms ease, border-color 100ms ease;
+  user-select: none;
+}
+
+[data-lang="teenage-engineering"] .te-btn:hover {
+  border-color: var(--te-seam-strong);
+}
+
+[data-lang="teenage-engineering"] .te-btn:active,
+[data-lang="teenage-engineering"] .te-btn.is-pressed {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 2px var(--te-sh) inset,
+    0 2px 6px var(--te-sh-soft) inset;
+}
+
+[data-lang="teenage-engineering"] .te-btn:focus-visible {
+  outline: 2px solid var(--te-accent);
+  outline-offset: 2px;
+}
+
+[data-lang="teenage-engineering"] .te-btn--primary {
+  color: var(--te-on-accent);
+  font-weight: 700;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--te-accent) 88%, white 12%) 0%,
+    var(--te-accent) 100%
+  );
+  border-color: var(--te-accent-press);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.36) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.16) inset,
+    0 2px 6px color-mix(in srgb, var(--te-accent) 36%, transparent),
+    0 6px 14px var(--te-sh);
+}
+
+[data-lang="teenage-engineering"] .te-btn--primary:active,
+[data-lang="teenage-engineering"] .te-btn--primary.is-pressed {
+  background: var(--te-accent-press);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.32) inset,
+    0 1px 2px rgba(0, 0, 0, 0.25) inset;
+}
+
+[data-lang="teenage-engineering"] .te-btn--danger {
+  color: var(--te-dot-red);
+  border-color: color-mix(in srgb, var(--te-dot-red) 35%, var(--te-seam));
+}
+
+/* Segmented Mode Chips with Corner Dots */
+[data-lang="teenage-engineering"] .te-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+[data-lang="teenage-engineering"] .te-chip {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 var(--te-sp-2);
+  font-family: var(--te-font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--te-text-2);
+  background: linear-gradient(180deg, var(--te-panel-2) 0%, var(--te-panel) 100%);
+  border: 1px solid var(--te-seam);
+  border-radius: var(--te-r-control);
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 -1px 0 var(--te-sh-soft) inset,
+    0 2px 6px var(--te-sh-soft);
+  transition: transform 40ms ease, color 100ms ease, border-color 100ms ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+[data-lang="teenage-engineering"] .te-chip:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px var(--te-sh) inset;
+}
+
+[data-lang="teenage-engineering"] .te-chip-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--te-text-3);
+  opacity: 0.45;
+  box-shadow: 0 0 0 1px var(--te-seam) inset;
+}
+
+[data-lang="teenage-engineering"] .te-chip.is-active {
+  color: var(--te-accent);
+  border-color: color-mix(in srgb, var(--te-accent) 48%, var(--te-seam));
+  background: linear-gradient(180deg, var(--te-panel) 0%, var(--te-inset) 100%);
+  box-shadow:
+    0 1px 3px var(--te-sh-soft) inset,
+    0 -1px 0 var(--te-hi) inset;
+}
+
+[data-lang="teenage-engineering"] .te-chip.is-active .te-chip-dot {
+  background: var(--te-accent);
+  opacity: 1;
+  box-shadow: 0 0 6px var(--te-accent);
+}
+
+/* ==========================================================================
+   PHYSICAL TOGGLE SWITCH
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--te-sp-2);
+}
+
+[data-lang="teenage-engineering"] .te-switch {
+  appearance: none;
+  position: relative;
+  width: 48px;
+  height: 26px;
+  padding: 0;
+  border-radius: var(--te-r-pill);
+  background: var(--te-inset);
+  border: 1px solid var(--te-seam);
+  box-shadow: 0 2px 5px var(--te-sh) inset, 0 -1px 0 var(--te-hi) inset;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+[data-lang="teenage-engineering"] .te-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--te-panel-2), var(--te-panel));
+  border: 1px solid var(--te-seam);
+  box-shadow: 0 1px 0 var(--te-hi) inset, 0 2px 4px var(--te-sh);
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-lang="teenage-engineering"] .te-switch.is-on {
+  background: color-mix(in srgb, var(--te-accent) 30%, var(--te-inset));
+  border-color: color-mix(in srgb, var(--te-accent) 45%, var(--te-seam));
+}
+
+[data-lang="teenage-engineering"] .te-switch.is-on::after {
+  transform: translateX(22px);
+}
+
+/* ==========================================================================
+   RECESSED INPUT FIELD
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-lang="teenage-engineering"] .te-field {
+  width: 100%;
+  min-height: 36px;
+  font-family: var(--te-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--te-text);
+  padding: 6px var(--te-sp-3);
+  background: var(--te-inset);
+  border: 1px solid var(--te-seam);
+  border-radius: var(--te-r-control);
+  box-shadow:
+    0 2px 5px var(--te-sh) inset,
+    0 -1px 0 var(--te-hi) inset;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+[data-lang="teenage-engineering"] .te-field::placeholder {
+  color: var(--te-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+[data-lang="teenage-engineering"] .te-field:focus {
+  border-color: color-mix(in srgb, var(--te-accent) 60%, var(--te-seam));
+  box-shadow:
+    0 2px 5px var(--te-sh) inset,
+    0 0 0 2px color-mix(in srgb, var(--te-accent) 22%, transparent);
+}
+
+/* ==========================================================================
+   ROTARY ENCODER KNOBS (WITH TICK RING & COLOR-CODED NOTCH)
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-encoders {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--te-sp-2);
+}
+
+[data-lang="teenage-engineering"] .te-encoder-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: var(--te-sp-2) 4px;
+  background: var(--te-panel);
+  border: 1px solid var(--te-seam);
+  border-radius: var(--te-r-module);
+  box-shadow: 0 1px 0 var(--te-hi) inset, 0 3px 8px var(--te-sh-soft);
+}
+
+[data-lang="teenage-engineering"] .te-knob-seat {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--te-inset);
+  box-shadow: 0 2px 4px var(--te-sh) inset, 0 -1px 0 var(--te-hi) inset;
+}
+
+[data-lang="teenage-engineering"] .te-knob-seat--lg {
+  width: 78px;
+  height: 78px;
+}
+
+[data-lang="teenage-engineering"] .te-knob {
+  --angle: 0deg;
+  --knob-color: var(--te-accent);
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, var(--te-panel-2), var(--te-panel) 62%, var(--te-inset));
+  border: 1px solid var(--te-seam-strong);
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 4px 8px var(--te-sh),
+    0 0 0 2px color-mix(in srgb, var(--knob-color) 28%, transparent);
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+[data-lang="teenage-engineering"] .te-knob--lg {
+  width: 60px;
+  height: 60px;
+}
+
+/* Tick Ring */
+[data-lang="teenage-engineering"] .te-knob::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--te-text-3) 0 1.4deg, transparent 1.4deg 15deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Rotating Notch Cap */
+[data-lang="teenage-engineering"] .te-knob-dial {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 25%, var(--te-panel-2), var(--te-enclosure));
+  border: 1px solid var(--te-seam);
+  transform: rotate(var(--angle));
+  transition: transform 60ms linear;
+  pointer-events: none;
+}
+
+[data-lang="teenage-engineering"] .te-knob-dial::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 3px;
+  height: 36%;
+  background: var(--knob-color);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--knob-color) 45%, transparent);
+}
+
+[data-lang="teenage-engineering"] .te-knob:focus-visible {
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 4px 8px var(--te-sh),
+    0 0 0 2px var(--te-accent);
+}
+
+[data-lang="teenage-engineering"] .te-encoder-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--te-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--te-text-2);
+}
+
+[data-lang="teenage-engineering"] .te-encoder-val {
+  font-family: var(--te-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--te-text);
+  padding: 1px 6px;
+  background: var(--te-inset);
+  border: 1px solid var(--te-seam);
+  border-radius: 5px;
+  box-shadow: 0 1px 2px var(--te-sh-soft) inset;
+}
+
+/* ==========================================================================
+   DISPLAY SCREENS (RECESSED SAGE LCD & CRT PHOSPHOR)
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-screen {
+  position: relative;
+  overflow: hidden;
+  padding: var(--te-sp-3);
+  border-radius: var(--te-r-control);
+}
+
+[data-lang="teenage-engineering"] .te-screen--lcd {
+  background: linear-gradient(180deg, var(--te-lcd-bg) 0%, var(--te-lcd-bg-2) 100%);
+  color: var(--te-lcd-fg);
+  border: 1px solid var(--te-seam-strong);
+  box-shadow:
+    0 3px 8px var(--te-sh) inset,
+    0 -1px 0 var(--te-hi) inset;
+}
+
+[data-lang="teenage-engineering"] .te-screen--crt {
+  background: var(--te-crt-bg);
+  color: var(--te-crt-green);
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.72) inset,
+    0 -1px 0 var(--te-hi) inset;
+}
+
+[data-lang="teenage-engineering"] .te-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.055) 0px,
+    rgba(0, 0, 0, 0.055) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+[data-lang="teenage-engineering"] .te-screen--crt::after {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.30) 0px,
+    rgba(0, 0, 0, 0.30) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+[data-lang="teenage-engineering"] .te-lcd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--te-sp-2);
+  font-family: var(--te-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--te-lcd-fg-2);
+  margin-bottom: 6px;
+}
+
+[data-lang="teenage-engineering"] .te-lcd-canvas {
+  display: block;
+  width: 100%;
+  height: 58px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+[data-lang="teenage-engineering"] .te-crt-canvas {
+  display: block;
+  width: 100%;
+  height: 112px;
+  border-radius: 4px;
+}
+
+[data-lang="teenage-engineering"] .te-lcd-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--te-sp-2);
+  margin-top: 6px;
+}
+
+[data-lang="teenage-engineering"] .te-lcd-track {
+  min-width: 0;
+  flex: 1;
+}
+
+[data-lang="teenage-engineering"] .te-lcd-title {
+  font-family: var(--te-font-display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.15;
+  color: var(--te-lcd-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="teenage-engineering"] .te-lcd-artist {
+  font-family: var(--te-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--te-lcd-fg-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="teenage-engineering"] .te-lcd-timer {
+  font-family: var(--te-font-screen);
+  font-size: 26px;
+  line-height: 0.92;
+  letter-spacing: 0.05em;
+  color: var(--te-lcd-fg);
+  text-shadow: 0 0 6px var(--te-lcd-glow);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+[data-lang="teenage-engineering"] .te-lcd-progress {
+  position: relative;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: rgba(54, 64, 43, 0.16);
+  border: 1px solid rgba(54, 64, 43, 0.25);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+[data-lang="teenage-engineering"][data-mode="dark"] .te-lcd-progress {
+  background: rgba(157, 190, 126, 0.14);
+  border-color: rgba(157, 190, 126, 0.28);
+}
+
+[data-lang="teenage-engineering"] .te-lcd-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--te-lcd-fg);
+  transition: width 120ms linear;
+}
+
+/* ==========================================================================
+   TRANSPORT KEYS (SQUARE MECHANICAL ACTUATORS)
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-transport {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+[data-lang="teenage-engineering"] .te-key {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 4px 2px;
+  background: linear-gradient(180deg, var(--te-panel-2) 0%, var(--te-panel) 100%);
+  border: 1px solid var(--te-seam);
+  border-radius: var(--te-r-control);
+  color: var(--te-text);
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 -1px 0 var(--te-sh-soft) inset,
+    0 2px 3px var(--te-sh-soft),
+    0 5px 10px var(--te-sh);
+  transition: transform 40ms ease, box-shadow 80ms ease;
+  user-select: none;
+}
+
+[data-lang="teenage-engineering"] .te-key:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px var(--te-sh) inset, 0 2px 5px var(--te-sh-soft) inset;
+}
+
+[data-lang="teenage-engineering"] .te-key-glyph {
+  font-family: var(--te-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+[data-lang="teenage-engineering"] .te-key-cap {
+  font-family: var(--te-font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--te-text-3);
+  line-height: 1;
+}
+
+[data-lang="teenage-engineering"] .te-key--primary {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--te-accent) 88%, white 12%) 0%,
+    var(--te-accent) 100%
+  );
+  border-color: var(--te-accent-press);
+  color: var(--te-on-accent);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 2px 6px color-mix(in srgb, var(--te-accent) 36%, transparent),
+    0 5px 12px var(--te-sh);
+}
+
+[data-lang="teenage-engineering"] .te-key--primary .te-key-cap {
+  color: var(--te-on-accent);
+  opacity: 0.82;
+}
+
+[data-lang="teenage-engineering"] .te-key--primary:active {
+  background: var(--te-accent-press);
+}
+
+[data-lang="teenage-engineering"] .te-key-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--te-text-3);
+  opacity: 0.35;
+}
+
+[data-lang="teenage-engineering"] .te-key.is-lit .te-key-dot {
+  background: var(--te-accent);
+  opacity: 1;
+  box-shadow: 0 0 5px var(--te-accent);
+}
+
+[data-lang="teenage-engineering"] .te-key.is-lit-green .te-key-dot {
+  background: var(--te-dot-green);
+  opacity: 1;
+  box-shadow: 0 0 5px var(--te-dot-green);
+}
+
+/* ==========================================================================
+   RENDITION 2 — TAPE REEL INDEX (LIBRARY & QUEUE)
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-reel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-lang="teenage-engineering"] .te-tape-slot {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: auto 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, var(--te-panel-2) 0%, var(--te-panel) 100%);
+  border: 1px solid var(--te-seam);
+  border-radius: var(--te-r-control);
+  color: var(--te-text);
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 -1px 0 var(--te-sh-soft) inset,
+    0 2px 5px var(--te-sh-soft);
+  transition: transform 40ms ease, border-color 100ms ease;
+}
+
+[data-lang="teenage-engineering"] .te-tape-slot:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px var(--te-sh) inset;
+}
+
+[data-lang="teenage-engineering"] .te-tape-slot.is-active {
+  border-color: color-mix(in srgb, var(--te-accent) 52%, var(--te-seam));
+  background: linear-gradient(180deg, var(--te-panel) 0%, var(--te-inset) 100%);
+  box-shadow: 0 1px 3px var(--te-sh-soft) inset, 0 -1px 0 var(--te-hi) inset;
+}
+
+[data-lang="teenage-engineering"] .te-tape-idx {
+  font-family: var(--te-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--te-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="teenage-engineering"] .te-tape-slot.is-active .te-tape-idx {
+  color: var(--te-accent);
+}
+
+[data-lang="teenage-engineering"] .te-tape-main {
+  min-width: 0;
+}
+
+[data-lang="teenage-engineering"] .te-tape-title {
+  font-family: var(--te-font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--te-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="teenage-engineering"] .te-tape-sub {
+  font-family: var(--te-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--te-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="teenage-engineering"] .te-tape-stamps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+[data-lang="teenage-engineering"] .te-stamp {
+  font-family: var(--te-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--te-text-2);
+  padding: 1px 5px;
+  background: var(--te-inset);
+  border: 1px solid var(--te-seam);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="teenage-engineering"] .te-tape-dur {
+  font-family: var(--te-font-mono);
+  font-size: 9px;
+  color: var(--te-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   RENDITION 3 — SIGNAL & EQ CONSOLE (MIXER MODULE)
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-crt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--te-sp-2);
+  margin-bottom: 6px;
+  font-family: var(--te-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--te-crt-green);
+  text-shadow: 0 0 6px var(--te-crt-green-glow);
+}
+
+[data-lang="teenage-engineering"] .te-fader-bank {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+[data-lang="teenage-engineering"] .te-fader-ch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  background: var(--te-panel);
+  border: 1px solid var(--te-seam);
+  border-radius: var(--te-r-control);
+  box-shadow: 0 1px 0 var(--te-hi) inset, 0 2px 6px var(--te-sh-soft);
+}
+
+[data-lang="teenage-engineering"] .te-fader-db {
+  font-family: var(--te-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--te-text-2);
+}
+
+[data-lang="teenage-engineering"] .te-fader-track {
+  position: relative;
+  width: 24px;
+  height: 92px;
+  display: flex;
+  justify-content: center;
+  cursor: ns-resize;
+  touch-action: none;
+  outline: none;
+}
+
+[data-lang="teenage-engineering"] .te-fader-slot {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--te-inset);
+  border: 1px solid var(--te-seam-strong);
+  box-shadow: 0 2px 4px var(--te-sh) inset;
+}
+
+/* Center 0dB notch */
+[data-lang="teenage-engineering"] .te-fader-slot::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 50%;
+  height: 1px;
+  background: var(--te-text-3);
+  opacity: 0.45;
+}
+
+[data-lang="teenage-engineering"] .te-fader-thumb {
+  position: absolute;
+  left: 50%;
+  bottom: var(--fader-pct, 50%);
+  transform: translate(-50%, 50%);
+  width: 22px;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--te-panel-2), var(--te-panel));
+  border: 1px solid var(--te-seam-strong);
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 2px 4px var(--te-sh);
+  pointer-events: none;
+}
+
+[data-lang="teenage-engineering"] .te-fader-thumb::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: var(--te-accent);
+}
+
+[data-lang="teenage-engineering"] .te-fader-track:focus-visible .te-fader-thumb {
+  border-color: var(--te-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--te-accent) 30%, transparent);
+}
+
+[data-lang="teenage-engineering"] .te-fader-lbl {
+  font-family: var(--te-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--te-text-3);
+}
+
+/* Filter Slider Row */
+[data-lang="teenage-engineering"] .te-filter-row {
+  display: flex;
+  align-items: center;
+  gap: var(--te-sp-3);
+}
+
+[data-lang="teenage-engineering"] .te-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 10px;
+  border-radius: var(--te-r-pill);
+  background: var(--te-inset);
+  border: 1px solid var(--te-seam);
+  box-shadow: 0 2px 4px var(--te-sh) inset, 0 -1px 0 var(--te-hi) inset;
+  cursor: pointer;
+  outline: none;
+}
+
+[data-lang="teenage-engineering"] .te-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--te-panel-2), var(--te-panel));
+  border: 2px solid var(--te-dot-amber);
+  box-shadow: 0 1px 0 var(--te-hi) inset, 0 2px 5px var(--te-sh);
+  cursor: ew-resize;
+}
+
+[data-lang="teenage-engineering"] .te-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--te-panel-2), var(--te-panel));
+  border: 2px solid var(--te-dot-amber);
+  box-shadow: 0 1px 0 var(--te-hi) inset, 0 2px 5px var(--te-sh);
+  cursor: ew-resize;
+}
+
+/* ==========================================================================
+   STATUS BAR & ALERT BANNER
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--te-sp-2);
+  margin-top: var(--te-sp-3);
+  padding-top: var(--te-sp-2);
+  border-top: 1px solid var(--te-seam);
+  font-family: var(--te-font-mono);
+  font-size: var(--te-fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--te-text-3);
+}
+
+[data-lang="teenage-engineering"] .te-alert-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--te-sp-2);
+  padding: 8px 10px;
+  background: var(--te-inset);
+  border: 1px solid var(--te-seam);
+  border-radius: var(--te-r-control);
+  box-shadow: 0 2px 4px var(--te-sh-soft) inset;
+  font-family: var(--te-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--te-text-2);
+}
+
+/* ==========================================================================
+   PRIMITIVES LAYOUT & STACK HELPERS
+   ========================================================================== */
+
+[data-lang="teenage-engineering"] .te-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--te-sp-3);
+}
+
+[data-lang="teenage-engineering"] .te-prim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--te-sp-3);
+}
+
+[data-lang="teenage-engineering"] .te-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--te-sp-2);
+}
+
+[data-lang="teenage-engineering"] .te-btn-row .te-btn {
+  flex: 1 1 88px;
+}
+
+[data-lang="teenage-engineering"] .te-knob-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--te-sp-3);
+}
+
+[data-lang="teenage-engineering"] .te-readout-box {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-family: var(--te-font-screen);
+  font-size: 22px;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: 0.06em;
+  color: var(--te-lcd-fg);
+  background: linear-gradient(180deg, var(--te-lcd-bg), var(--te-lcd-bg-2));
+  border: 1px solid var(--te-seam-strong);
+  box-shadow: 0 2px 5px var(--te-sh) inset;
+}
+
+[data-lang="teenage-engineering"] .te-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   SIMULATED HARDWARE STATES ([data-sim="rest" | "focus" | "active" | "alert"])
+   ========================================================================== */
+
+[data-lang="teenage-engineering"][data-sim="focus"] .te-field,
+[data-lang="teenage-engineering"][data-sim="focus"] .te-chip.is-active,
+[data-lang="teenage-engineering"][data-sim="focus"] .te-btn--primary,
+[data-lang="teenage-engineering"][data-sim="focus"] .te-key--primary {
+  outline: 2px solid var(--te-accent);
+  outline-offset: 2px;
+}
+
+[data-lang="teenage-engineering"][data-sim="focus"] .te-knob {
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 4px 8px var(--te-sh),
+    0 0 0 2px color-mix(in srgb, var(--te-accent) 65%, transparent);
+}
+
+[data-lang="teenage-engineering"][data-sim="active"] .te-btn--primary,
+[data-lang="teenage-engineering"][data-sim="active"] .te-key--primary {
+  transform: translateY(1px);
+  background: var(--te-accent-press);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35) inset;
+}
+
+[data-lang="teenage-engineering"][data-sim="active"] .te-led.is-on {
+  background: var(--te-accent);
+  box-shadow: 0 0 10px var(--te-accent);
+}
+
+[data-lang="teenage-engineering"][data-sim="alert"] .te-device {
+  border-color: color-mix(in srgb, var(--te-dot-red) 55%, var(--te-seam));
+  box-shadow:
+    0 1px 0 var(--te-hi) inset,
+    0 0 0 1px color-mix(in srgb, var(--te-dot-red) 40%, transparent),
+    0 16px 32px -10px var(--te-sh);
+}
+
+[data-lang="teenage-engineering"][data-sim="alert"] .te-led.is-on {
+  background: var(--te-dot-red);
+  box-shadow: 0 0 10px var(--te-dot-red);
+  animation: te-alert-blink 0.9s steps(2, end) infinite;
+}
+
+[data-lang="teenage-engineering"][data-sim="alert"] .te-alert-bar,
+[data-lang="teenage-engineering"][data-sim="alert"] .te-status {
+  color: var(--te-accent);
+  border-color: color-mix(in srgb, var(--te-accent) 45%, var(--te-seam));
+}
+
+[data-lang="teenage-engineering"][data-sim="alert"] .te-crt-head {
+  color: var(--te-crt-amber);
+  text-shadow: 0 0 8px var(--te-crt-amber-glow);
+}
+
+@keyframes te-alert-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.32; }
+}
+
+/* ==========================================================================
+   RESPONSIVE CONTAINER QUERIES (320px Comparison Cards vs Wide Showcases)
+   ========================================================================== */
+
+@container te-stage (max-width: 448px) {
+  [data-lang="teenage-engineering"] .te-device {
+    padding: 12px;
+    border-radius: 18px;
+  }
+}
+
+@container te-device (max-width: 430px) {
+  [data-lang="teenage-engineering"] .te-wordmark {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  [data-lang="teenage-engineering"] .te-wordmark-sub {
+    display: none;
+  }
+
+  [data-lang="teenage-engineering"] .te-speaker-vent {
+    width: 30px;
+    height: 14px;
+  }
+
+  [data-lang="teenage-engineering"] .te-encoders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-lang="teenage-engineering"] .te-transport {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  [data-lang="teenage-engineering"] .te-prim-grid {
+    grid-template-columns: 1fr;
+  }
+
+  [data-lang="teenage-engineering"] .te-lcd-timer {
+    font-size: 22px;
+  }
+
+  [data-lang="teenage-engineering"] .te-tape-stamps .te-stamp {
+    font-size: 8px;
+    padding: 1px 4px;
+  }
+}
+
+@container te-stage (min-width: 660px) {
+  [data-lang="teenage-engineering"] .te-device {
+    padding: var(--te-sp-5);
+  }
+}
+
+@container te-device (min-width: 620px) {
+  [data-lang="teenage-engineering"] .te-lcd-canvas {
+    height: 76px;
+  }
+
+  [data-lang="teenage-engineering"] .te-crt-canvas {
+    height: 136px;
+  }
+
+  [data-lang="teenage-engineering"] .te-knob-seat {
+    width: 68px;
+    height: 68px;
+  }
+
+  [data-lang="teenage-engineering"] .te-knob {
+    width: 52px;
+    height: 52px;
+  }
+}

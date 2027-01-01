@@ -1,0 +1,1691 @@
+/* ==========================================================================
+   ANTIGRAVITY IDE DESIGN LANGUAGE — TOKENS & LATENT MATERIALITY PHYSICS
+   Thesis: "Minimalism with latent material complexity — using the future
+            to augment the design of the past."
+   Strictly scoped under [data-lang="antigravity"] — zero style bleed.
+   ========================================================================== */
+
+[data-lang="antigravity"] {
+  /* --- Core Native Dark Obsidian Palette (Default) --- */
+  --ag-bg: #0D0F12;
+  --ag-surface: #14171C;
+  --ag-surface-raised: #1B1F27;
+  --ag-well: #090B0E;
+  --ag-hairline: rgba(255, 255, 255, 0.09);
+  --ag-hairline-strong: rgba(255, 255, 255, 0.17);
+  --ag-ink: #EDF1F7;
+  --ag-ink-muted: #8C95A6;
+  --ag-ink-dim: #5D6678;
+
+  /* --- Single-Signal Cobalt-Cyan & Semantic Accents --- */
+  --ag-accent: #38BDF8;
+  --ag-accent-ink: #07131B;
+  --ag-warn: #F59E0B;
+  --ag-alert: #EF4444;
+  --ag-ok: #22C55E;
+
+  /* --- Latent Optical Surface Constants (Dark) --- */
+  --ag-spec-edge: rgba(255, 255, 255, 0.22);
+  --ag-spec-sheen: rgba(255, 255, 255, 0.045);
+  --ag-well-depth: rgba(0, 0, 0, 0.58);
+  --ag-dot-ink: rgba(237, 241, 247, 0.24);
+  --ag-latent-reveal: 0;
+
+  /* --- Live Synthesis Parametric Tokens (Overridden Live by Mixer/Editor) --- */
+  --ag-radius: 2px;
+  --ag-density: 0.45;
+  --ag-materiality: 0.65;
+  --ag-font-ui: "Inter", "Geist", system-ui, -apple-system, sans-serif;
+  --ag-font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  --ag-font-display: "Doto", "Geist Mono", monospace;
+  --ag-motion-ms: 140ms;
+  --ag-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* --- Derived Parametric Geometry & Spacing --- */
+  --ag-radius-sm: calc(var(--ag-radius) * 0.5);
+  --ag-radius-lg: calc(var(--ag-radius) * 1.35);
+  --ag-pad-x: calc(7px + var(--ag-density) * 9px);
+  --ag-pad-y: calc(5px + var(--ag-density) * 7px);
+  --ag-gap: calc(4px + var(--ag-density) * 7px);
+
+  /* --- Base Root Typographic & Box Normalization --- */
+  color-scheme: dark;
+  background-color: var(--ag-bg);
+  color: var(--ag-ink);
+  font-family: var(--ag-font-ui);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+  position: relative;
+}
+
+[data-lang="antigravity"] *,
+[data-lang="antigravity"] *::before,
+[data-lang="antigravity"] *::after {
+  box-sizing: border-box;
+}
+
+/* --- Antigravity IDE Daylight Mode --- */
+[data-lang="antigravity"][data-mode="light"] {
+  color-scheme: light;
+  --ag-bg: #F7F8FA;
+  --ag-surface: #FFFFFF;
+  --ag-surface-raised: #EEF1F5;
+  --ag-well: #E9EDF3;
+  --ag-hairline: rgba(15, 23, 42, 0.10);
+  --ag-hairline-strong: rgba(15, 23, 42, 0.21);
+  --ag-ink: #111418;
+  --ag-ink-muted: #5A6577;
+  --ag-ink-dim: #838E9E;
+  --ag-accent: #0284C7;
+  --ag-accent-ink: #FFFFFF;
+  --ag-warn: #D97706;
+  --ag-alert: #DC2626;
+  --ag-ok: #16A34A;
+  --ag-spec-edge: rgba(255, 255, 255, 0.95);
+  --ag-spec-sheen: rgba(15, 23, 42, 0.03);
+  --ag-well-depth: rgba(15, 23, 42, 0.12);
+  --ag-dot-ink: rgba(15, 23, 42, 0.18);
+}
+
+/* --- Simulated State Physics --- */
+[data-lang="antigravity"][data-sim="rest"] {
+  --ag-latent-reveal: 0;
+}
+
+[data-lang="antigravity"][data-sim="focus"] {
+  --ag-latent-reveal: 1;
+}
+
+[data-lang="antigravity"][data-sim="active"] {
+  --ag-latent-reveal: 1;
+}
+
+[data-lang="antigravity"][data-sim="alert"] {
+  --ag-latent-reveal: 1;
+}
+
+/* ==========================================================================
+   PROCEDURAL TEXTURE SWATCHES & SURFACE RECIPES
+   (Dual descendant + self selectors so swatches work standalone or nested)
+   ========================================================================== */
+
+[data-lang="antigravity"] .ag-tex-obsidian-pane,
+[data-lang="antigravity"].ag-tex-obsidian-pane {
+  background-color: var(--ag-surface);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 28%),
+    linear-gradient(90deg, var(--ag-hairline) 1px, transparent 1px),
+    linear-gradient(180deg, var(--ag-hairline) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+  border: 1px solid var(--ag-hairline);
+}
+
+[data-lang="antigravity"] .ag-tex-latent-specular,
+[data-lang="antigravity"].ag-tex-latent-specular {
+  background-color: var(--ag-surface-raised);
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ag-spec-edge) calc(var(--ag-materiality) * 45%), transparent) 0%,
+      transparent 16%,
+      transparent 84%,
+      color-mix(in srgb, var(--ag-well-depth) calc(var(--ag-materiality) * 35%), transparent) 100%
+    ),
+    radial-gradient(circle at 1px 1px, var(--ag-dot-ink) 0.75px, transparent 0);
+  background-size: 100% 100%, 6px 6px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ag-spec-edge) calc(var(--ag-materiality) * 90%), transparent),
+    inset 0 -1px 0 var(--ag-hairline);
+  border: 1px solid var(--ag-hairline-strong);
+}
+
+[data-lang="antigravity"] .ag-tex-micro-dot-telemetry,
+[data-lang="antigravity"].ag-tex-micro-dot-telemetry {
+  background-color: var(--ag-well);
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--ag-dot-ink) 0.85px, transparent 0),
+    linear-gradient(180deg, color-mix(in srgb, var(--ag-accent) 7%, transparent) 0%, transparent 65%);
+  background-size: 5px 5px, 100% 100%;
+  box-shadow: inset 0 2px 5px var(--ag-well-depth);
+  border: 1px solid var(--ag-hairline);
+}
+
+[data-lang="antigravity"] .ag-tex-ide-hairline,
+[data-lang="antigravity"].ag-tex-ide-hairline {
+  background-color: var(--ag-bg);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 11px,
+      var(--ag-hairline) 11px,
+      var(--ag-hairline) 12px
+    ),
+    linear-gradient(90deg, color-mix(in srgb, var(--ag-accent) 55%, transparent) 2px, transparent 2px);
+  border: 1px solid var(--ag-hairline);
+}
+
+/* ==========================================================================
+   LATENT MATERIAL SURFACE MIXIN BEHAVIOR
+   Quiet & razor-flat at rest; reveals specular top-edge + dot-matrix on
+   hover/focus/active proportional to --ag-materiality (0..1).
+   ========================================================================== */
+
+[data-lang="antigravity"] .ag-latent-surface {
+  position: relative;
+  background-color: var(--ag-surface);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  transition:
+    background-color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease),
+    box-shadow var(--ag-motion-ms) var(--ag-ease),
+    transform var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-latent-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, var(--ag-dot-ink) 0.7px, transparent 0);
+  background-size: 5px 5px;
+  opacity: calc(var(--ag-latent-reveal) * var(--ag-materiality) * 0.28);
+  transition: opacity var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-latent-surface:hover,
+[data-lang="antigravity"] .ag-latent-surface:focus-within,
+[data-lang="antigravity"][data-sim="focus"] .ag-latent-surface,
+[data-lang="antigravity"][data-sim="active"] .ag-latent-surface {
+  border-color: var(--ag-hairline-strong);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ag-spec-edge) calc(var(--ag-materiality) * 100%), transparent),
+    0 1px 0 color-mix(in srgb, var(--ag-well-depth) calc(var(--ag-materiality) * 35%), transparent);
+}
+
+[data-lang="antigravity"] .ag-latent-surface:hover::after,
+[data-lang="antigravity"] .ag-latent-surface:focus-within::after {
+  opacity: calc(var(--ag-materiality) * 0.28);
+}
+
+[data-lang="antigravity"][data-sim="focus"] .ag-latent-surface {
+  border-color: color-mix(in srgb, var(--ag-accent) 55%, var(--ag-hairline-strong));
+}
+
+[data-lang="antigravity"][data-sim="alert"] .ag-latent-surface {
+  border-color: color-mix(in srgb, var(--ag-alert) 62%, var(--ag-hairline));
+}
+
+/* ==========================================================================
+   ANTIGRAVITY PRIMITIVES SHOWCASE (mountPrimitives in spec.js)
+   ========================================================================== */
+
+[data-lang="antigravity"] .ag-prim-root {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--ag-bg);
+  color: var(--ag-ink);
+  font-family: var(--ag-font-ui);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+}
+
+[data-lang="antigravity"] .ag-prim-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-lang="antigravity"] .ag-prim-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ag-ink-muted);
+}
+
+[data-lang="antigravity"] .ag-prim-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Buttons */
+[data-lang="antigravity"] .ag-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: calc(var(--ag-pad-y) * 0.78) calc(var(--ag-pad-x) * 0.92);
+  font-family: var(--ag-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--ag-ink);
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease),
+    color var(--ag-motion-ms) var(--ag-ease),
+    box-shadow var(--ag-motion-ms) var(--ag-ease),
+    transform var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-btn:hover {
+  background: var(--ag-surface-raised);
+  border-color: var(--ag-hairline-strong);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ag-spec-edge) calc(var(--ag-materiality) * 95%), transparent);
+}
+
+[data-lang="antigravity"] .ag-btn:focus-visible {
+  outline: 1px solid var(--ag-accent);
+  outline-offset: 1px;
+}
+
+[data-lang="antigravity"] .ag-btn:active,
+[data-lang="antigravity"][data-sim="active"] .ag-btn.ag-btn-primary {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 3px var(--ag-well-depth);
+}
+
+[data-lang="antigravity"] .ag-btn-primary {
+  background: var(--ag-accent);
+  border-color: var(--ag-accent);
+  color: var(--ag-accent-ink);
+  font-weight: 600;
+}
+
+[data-lang="antigravity"] .ag-btn-primary:hover {
+  background: color-mix(in srgb, var(--ag-accent) 88%, #ffffff);
+  border-color: var(--ag-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, calc(var(--ag-materiality) * 0.45));
+}
+
+[data-lang="antigravity"] .ag-btn-danger {
+  color: var(--ag-alert);
+  border-color: color-mix(in srgb, var(--ag-alert) 35%, var(--ag-hairline));
+  background: color-mix(in srgb, var(--ag-alert) 8%, var(--ag-surface));
+}
+
+[data-lang="antigravity"] .ag-btn-danger:hover {
+  background: color-mix(in srgb, var(--ag-alert) 16%, var(--ag-surface));
+  border-color: var(--ag-alert);
+}
+
+/* Toggle Switch */
+[data-lang="antigravity"] .ag-switch {
+  appearance: none;
+  position: relative;
+  width: 34px;
+  height: 18px;
+  padding: 0;
+  background: var(--ag-well);
+  border: 1px solid var(--ag-hairline-strong);
+  border-radius: var(--ag-radius);
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--ag-well-depth) calc(var(--ag-materiality) * 85%), transparent);
+  transition:
+    background-color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  background: var(--ag-ink-muted);
+  border-radius: var(--ag-radius-sm);
+  transition:
+    transform var(--ag-motion-ms) var(--ag-ease),
+    background-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-switch[aria-checked="true"] {
+  border-color: var(--ag-accent);
+  background: color-mix(in srgb, var(--ag-accent) 18%, var(--ag-well));
+}
+
+[data-lang="antigravity"] .ag-switch[aria-checked="true"]::after {
+  transform: translateX(16px);
+  background: var(--ag-accent);
+}
+
+/* Precision Range Input */
+[data-lang="antigravity"] .ag-range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  margin: 0;
+  cursor: pointer;
+}
+
+[data-lang="antigravity"] .ag-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--ag-hairline-strong);
+  border-radius: var(--ag-radius-sm);
+}
+
+[data-lang="antigravity"] .ag-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 14px;
+  margin-top: -5.5px;
+  background: var(--ag-ink);
+  border: 1px solid var(--ag-bg);
+  border-radius: var(--ag-radius-sm);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ag-spec-edge) calc(var(--ag-materiality) * 100%), transparent);
+  transition: background-color var(--ag-motion-ms) var(--ag-ease), transform var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-range:hover::-webkit-slider-thumb,
+[data-lang="antigravity"] .ag-range:focus-visible::-webkit-slider-thumb {
+  background: var(--ag-accent);
+}
+
+[data-lang="antigravity"] .ag-range::-moz-range-track {
+  height: 3px;
+  background: var(--ag-hairline-strong);
+  border-radius: var(--ag-radius-sm);
+}
+
+[data-lang="antigravity"] .ag-range::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  background: var(--ag-ink);
+  border: 1px solid var(--ag-bg);
+  border-radius: var(--ag-radius-sm);
+}
+
+/* Command Palette Input */
+[data-lang="antigravity"] .ag-cmd-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--ag-well);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--ag-well-depth) calc(var(--ag-materiality) * 70%), transparent);
+  transition: border-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-cmd-wrap:focus-within,
+[data-lang="antigravity"][data-sim="focus"] .ag-cmd-wrap {
+  border-color: var(--ag-accent);
+}
+
+[data-lang="antigravity"] .ag-cmd-caret {
+  font-family: var(--ag-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ag-accent);
+  flex-shrink: 0;
+}
+
+[data-lang="antigravity"] .ag-cmd-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--ag-ink);
+  font-family: var(--ag-font-mono);
+  font-size: 11.5px;
+  outline: none;
+}
+
+[data-lang="antigravity"] .ag-cmd-input::placeholder {
+  color: var(--ag-ink-dim);
+}
+
+/* IDE File Tabs (Primitives) */
+[data-lang="antigravity"] .ag-prim-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--ag-hairline);
+  background: var(--ag-surface);
+  border-radius: var(--ag-radius) var(--ag-radius) 0 0;
+  overflow: hidden;
+}
+
+[data-lang="antigravity"] .ag-prim-tab {
+  appearance: none;
+  flex: 1;
+  padding: 6px 8px;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid transparent;
+  border-right: 1px solid var(--ag-hairline);
+  color: var(--ag-ink-muted);
+  font-family: var(--ag-font-mono);
+  font-size: 10.5px;
+  cursor: pointer;
+  transition:
+    color var(--ag-motion-ms) var(--ag-ease),
+    background-color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-prim-tab:last-child {
+  border-right: 0;
+}
+
+[data-lang="antigravity"] .ag-prim-tab:hover {
+  color: var(--ag-ink);
+  background: var(--ag-surface-raised);
+}
+
+[data-lang="antigravity"] .ag-prim-tab[aria-selected="true"] {
+  color: var(--ag-ink);
+  background: var(--ag-bg);
+  border-top-color: var(--ag-accent);
+}
+
+/* Status Pills */
+[data-lang="antigravity"] .ag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ag-ink-muted);
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+}
+
+[data-lang="antigravity"] .ag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ag-ink-dim);
+  flex-shrink: 0;
+}
+
+[data-lang="antigravity"] .ag-dot-accent { background: var(--ag-accent); }
+[data-lang="antigravity"] .ag-dot-warn { background: var(--ag-warn); }
+[data-lang="antigravity"] .ag-dot-alert { background: var(--ag-alert); }
+[data-lang="antigravity"] .ag-dot-ok { background: var(--ag-ok); }
+
+/* Slim Telemetry Meter */
+[data-lang="antigravity"] .ag-meter-track {
+  position: relative;
+  height: 5px;
+  width: 100%;
+  background: var(--ag-well);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+[data-lang="antigravity"] .ag-meter-fill {
+  height: 100%;
+  background: var(--ag-accent);
+  transition: width var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"][data-sim="alert"] .ag-meter-fill {
+  background: var(--ag-alert);
+}
+
+/* Inline Diagnostic Banner */
+[data-lang="antigravity"] .ag-diag-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  background: color-mix(in srgb, var(--ag-warn) 8%, var(--ag-surface));
+  border: 1px solid color-mix(in srgb, var(--ag-warn) 34%, var(--ag-hairline));
+  border-left: 2px solid var(--ag-warn);
+  border-radius: var(--ag-radius);
+  font-family: var(--ag-font-mono);
+  font-size: 10.5px;
+  color: var(--ag-ink);
+}
+
+[data-lang="antigravity"][data-sim="alert"] .ag-diag-banner {
+  background: color-mix(in srgb, var(--ag-alert) 10%, var(--ag-surface));
+  border-color: color-mix(in srgb, var(--ag-alert) 45%, var(--ag-hairline));
+  border-left-color: var(--ag-alert);
+}
+
+/* ==========================================================================
+   COLUMN 6 WORKBENCH: ANTIGRAVITY IDE LIVE SYNTHESIS & MUSIC MOCKUP
+   ========================================================================== */
+
+[data-lang="antigravity"] .ag-wb {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 430px;
+  background: var(--ag-bg);
+  color: var(--ag-ink);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  overflow: hidden;
+  font-family: var(--ag-font-ui);
+  transition:
+    border-color var(--ag-motion-ms) var(--ag-ease),
+    border-radius var(--ag-motion-ms) var(--ag-ease),
+    box-shadow var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"][data-sim="focus"] .ag-wb {
+  border-color: var(--ag-accent);
+}
+
+[data-lang="antigravity"][data-sim="alert"] .ag-wb {
+  border-color: var(--ag-alert);
+}
+
+/* --- IDE Top Chrome Strip (Tabs + Quick Preset Pills) --- */
+[data-lang="antigravity"] .ag-ide-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0;
+  background: var(--ag-surface);
+  border-bottom: 1px solid var(--ag-hairline);
+}
+
+[data-lang="antigravity"] .ag-ide-tabs {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-lang="antigravity"] .ag-ide-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid transparent;
+  border-right: 1px solid var(--ag-hairline);
+  color: var(--ag-ink-muted);
+  font-family: var(--ag-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--ag-motion-ms) var(--ag-ease),
+    background-color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-ide-tab:hover {
+  color: var(--ag-ink);
+  background: var(--ag-surface-raised);
+}
+
+[data-lang="antigravity"] .ag-ide-tab[aria-selected="true"] {
+  color: var(--ag-ink);
+  background: var(--ag-bg);
+  border-top-color: var(--ag-accent);
+}
+
+[data-lang="antigravity"] .ag-ide-tab-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ag-ink-dim);
+}
+
+[data-lang="antigravity"] .ag-ide-tab[aria-selected="true"] .ag-ide-tab-dot {
+  background: var(--ag-accent);
+}
+
+[data-lang="antigravity"] .ag-ide-presets {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border-left: 1px solid var(--ag-hairline);
+  background: var(--ag-surface);
+}
+
+[data-lang="antigravity"] .ag-preset-pill {
+  appearance: none;
+  padding: 3px 7px;
+  font-family: var(--ag-font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  color: var(--ag-ink-muted);
+  background: var(--ag-bg);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease),
+    background-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-preset-pill:hover {
+  color: var(--ag-ink);
+  border-color: var(--ag-hairline-strong);
+}
+
+[data-lang="antigravity"] .ag-preset-pill[aria-pressed="true"] {
+  color: var(--ag-accent);
+  border-color: color-mix(in srgb, var(--ag-accent) 60%, var(--ag-hairline));
+  background: color-mix(in srgb, var(--ag-accent) 10%, var(--ag-bg));
+}
+
+/* --- Optional Rendition Sub-Bar (Inside Preview) --- */
+[data-lang="antigravity"] .ag-rend-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px var(--ag-pad-x);
+  background: var(--ag-bg);
+  border-bottom: 1px solid var(--ag-hairline);
+}
+
+[data-lang="antigravity"] .ag-rend-pills {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+[data-lang="antigravity"] .ag-rend-btn {
+  appearance: none;
+  padding: 3px 7px;
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--ag-radius);
+  cursor: pointer;
+  transition:
+    color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease),
+    background-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-rend-btn:hover {
+  color: var(--ag-ink);
+  background: var(--ag-surface);
+}
+
+[data-lang="antigravity"] .ag-rend-btn[aria-selected="true"] {
+  color: var(--ag-ink);
+  background: var(--ag-surface);
+  border-color: var(--ag-hairline-strong);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ag-spec-edge) calc(var(--ag-materiality) * 80%), transparent);
+}
+
+[data-lang="antigravity"] .ag-rend-meta {
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-dim);
+  white-space: nowrap;
+}
+
+/* --- Main Workbench Panel Area --- */
+[data-lang="antigravity"] .ag-wb-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 332px;
+}
+
+[data-lang="antigravity"] .ag-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: var(--ag-pad-y) var(--ag-pad-x);
+  gap: var(--ag-gap);
+}
+
+[data-lang="antigravity"] .ag-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   RENDITION 1: NOW PLAYING — PRECISION STUDIO DECK
+   ========================================================================== */
+
+[data-lang="antigravity"] .ag-deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-muted);
+  letter-spacing: 0.04em;
+}
+
+[data-lang="antigravity"] .ag-deck-format {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ag-ink);
+}
+
+[data-lang="antigravity"] .ag-deck-stage {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--ag-gap) + 4px);
+  padding: calc(var(--ag-pad-y) + 2px) var(--ag-pad-x);
+}
+
+/* Recessed Optical Artwork / Phase Well */
+[data-lang="antigravity"] .ag-art-well {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  background: var(--ag-well);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px color-mix(in srgb, var(--ag-well-depth) calc(var(--ag-materiality) * 95%), transparent);
+  transition: border-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-art-well::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, var(--ag-dot-ink) 0.75px, transparent 0);
+  background-size: 5px 5px;
+  opacity: calc(0.18 + var(--ag-materiality) * 0.42);
+  pointer-events: none;
+}
+
+[data-lang="antigravity"] .ag-art-svg {
+  width: 56px;
+  height: 56px;
+  position: relative;
+  z-index: 1;
+}
+
+[data-lang="antigravity"] .ag-art-ring {
+  fill: none;
+  stroke: var(--ag-hairline-strong);
+  stroke-width: 1;
+}
+
+[data-lang="antigravity"] .ag-art-arc {
+  fill: none;
+  stroke: var(--ag-accent);
+  stroke-width: 1.75;
+  stroke-linecap: butt;
+  transform-origin: 28px 28px;
+  transition: stroke-dashoffset 220ms linear;
+}
+
+[data-lang="antigravity"][data-sim="alert"] .ag-art-arc {
+  stroke: var(--ag-alert);
+}
+
+[data-lang="antigravity"] .ag-art-core {
+  fill: var(--ag-ink);
+}
+
+[data-lang="antigravity"] .ag-art-glyph {
+  position: absolute;
+  bottom: 3px;
+  right: 4px;
+  font-family: var(--ag-font-display);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ag-accent);
+  letter-spacing: 0.04em;
+  opacity: calc(0.55 + var(--ag-materiality) * 0.45);
+}
+
+/* Track Meta & Dot-Matrix Telemetry */
+[data-lang="antigravity"] .ag-track-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+[data-lang="antigravity"] .ag-track-kicker {
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-lang="antigravity"][data-sim="alert"] .ag-track-kicker {
+  color: var(--ag-alert);
+}
+
+[data-lang="antigravity"] .ag-track-title {
+  margin: 0;
+  font-family: var(--ag-font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ag-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="antigravity"] .ag-track-artist {
+  font-size: 12px;
+  color: var(--ag-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="antigravity"] .ag-telemetry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-family: var(--ag-font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ag-ink-muted);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-deck-stage:hover .ag-telemetry-strip,
+[data-lang="antigravity"][data-sim="focus"] .ag-telemetry-strip,
+[data-lang="antigravity"][data-sim="active"] .ag-telemetry-strip {
+  color: var(--ag-ink);
+}
+
+/* Scrub Timeline */
+[data-lang="antigravity"] .ag-scrub-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-lang="antigravity"] .ag-scrub-bar {
+  position: relative;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+[data-lang="antigravity"] .ag-scrub-rail {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: var(--ag-well);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius-sm);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ag-well-depth) calc(var(--ag-materiality) * 80%), transparent);
+}
+
+[data-lang="antigravity"] .ag-scrub-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ag-accent);
+  transition: width 120ms linear;
+}
+
+[data-lang="antigravity"][data-sim="alert"] .ag-scrub-fill {
+  background: var(--ag-alert);
+}
+
+[data-lang="antigravity"] .ag-scrub-head {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 3px;
+  height: 12px;
+  background: var(--ag-ink);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 1px;
+  transition: left 120ms linear, background-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-scrub-bar:hover .ag-scrub-head {
+  background: var(--ag-accent);
+}
+
+[data-lang="antigravity"] .ag-scrub-times {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Transport Controls */
+[data-lang="antigravity"] .ag-transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+[data-lang="antigravity"] .ag-transport-main {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+[data-lang="antigravity"] .ag-tbtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 8px;
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  color: var(--ag-ink-muted);
+  font-family: var(--ag-font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    color var(--ag-motion-ms) var(--ag-ease),
+    background-color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease),
+    box-shadow var(--ag-motion-ms) var(--ag-ease),
+    transform var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-tbtn:hover {
+  color: var(--ag-ink);
+  background: var(--ag-surface-raised);
+  border-color: var(--ag-hairline-strong);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ag-spec-edge) calc(var(--ag-materiality) * 90%), transparent);
+}
+
+[data-lang="antigravity"] .ag-tbtn:active {
+  transform: translateY(1px);
+}
+
+[data-lang="antigravity"] .ag-tbtn[aria-pressed="true"] {
+  color: var(--ag-accent);
+  border-color: color-mix(in srgb, var(--ag-accent) 55%, var(--ag-hairline));
+  background: color-mix(in srgb, var(--ag-accent) 10%, var(--ag-surface));
+}
+
+[data-lang="antigravity"] .ag-tbtn-play {
+  min-width: 68px;
+  padding: 0 12px;
+  background: var(--ag-accent);
+  border-color: var(--ag-accent);
+  color: var(--ag-accent-ink);
+  font-weight: 600;
+}
+
+[data-lang="antigravity"] .ag-tbtn-play:hover {
+  color: var(--ag-accent-ink);
+  background: color-mix(in srgb, var(--ag-accent) 88%, #ffffff);
+  border-color: var(--ag-accent);
+}
+
+[data-lang="antigravity"][data-sim="alert"] .ag-tbtn-play {
+  background: var(--ag-alert);
+  border-color: var(--ag-alert);
+  color: #ffffff;
+}
+
+/* Volume Row */
+[data-lang="antigravity"] .ag-vol-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+}
+
+[data-lang="antigravity"] .ag-vol-label {
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-muted);
+  letter-spacing: 0.05em;
+  width: 28px;
+  flex-shrink: 0;
+}
+
+[data-lang="antigravity"] .ag-vol-val {
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink);
+  font-variant-numeric: tabular-nums;
+  width: 32px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   RENDITION 2: LIBRARY & QUEUE — IDE FILE/TRACK EXPLORER
+   ========================================================================== */
+
+[data-lang="antigravity"] .ag-exp-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-lang="antigravity"] .ag-exp-count {
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-dim);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="antigravity"] .ag-exp-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  background: var(--ag-surface);
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+
+[data-lang="antigravity"] .ag-exp-row {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: calc(var(--ag-pad-y) * 0.85) var(--ag-pad-x);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ag-hairline);
+  border-left: 2px solid transparent;
+  text-align: left;
+  color: var(--ag-ink);
+  cursor: pointer;
+  transition:
+    background-color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease),
+    box-shadow var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-exp-row:last-child {
+  border-bottom: 0;
+}
+
+[data-lang="antigravity"] .ag-exp-row:hover {
+  background: var(--ag-surface-raised);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ag-spec-edge) calc(var(--ag-materiality) * 65%), transparent);
+}
+
+[data-lang="antigravity"] .ag-exp-row.is-active {
+  background: color-mix(in srgb, var(--ag-accent) 9%, var(--ag-surface-raised));
+  border-left-color: var(--ag-accent);
+}
+
+[data-lang="antigravity"][data-sim="alert"] .ag-exp-row.is-active {
+  border-left-color: var(--ag-alert);
+  background: color-mix(in srgb, var(--ag-alert) 10%, var(--ag-surface-raised));
+}
+
+[data-lang="antigravity"] .ag-exp-num {
+  font-family: var(--ag-font-mono);
+  font-size: 10.5px;
+  color: var(--ag-ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="antigravity"] .ag-exp-row.is-active .ag-exp-num {
+  color: var(--ag-accent);
+  font-weight: 600;
+}
+
+[data-lang="antigravity"] .ag-exp-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+[data-lang="antigravity"] .ag-exp-title {
+  font-family: var(--ag-font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ag-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="antigravity"] .ag-exp-sub {
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="antigravity"] .ag-exp-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-lang="antigravity"] .ag-exp-fmt {
+  padding: 1px 4px;
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius-sm);
+  font-size: 9px;
+  color: var(--ag-ink-dim);
+}
+
+[data-lang="antigravity"] .ag-exp-empty {
+  padding: 20px 12px;
+  text-align: center;
+  font-family: var(--ag-font-mono);
+  font-size: 11px;
+  color: var(--ag-ink-muted);
+}
+
+/* ==========================================================================
+   RENDITION 3: SIGNAL & EQ CONSOLE — LIVE TELEMETRY SCOPE
+   ========================================================================== */
+
+[data-lang="antigravity"] .ag-scope-well {
+  position: relative;
+  height: 92px;
+  background: var(--ag-well);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px color-mix(in srgb, var(--ag-well-depth) calc(var(--ag-materiality) * 95%), transparent);
+}
+
+[data-lang="antigravity"] .ag-scope-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-lang="antigravity"] .ag-scope-overlay {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  right: 7px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  font-family: var(--ag-font-display);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ag-ink-muted);
+}
+
+[data-lang="antigravity"] .ag-eq-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+[data-lang="antigravity"] .ag-eq-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 3px;
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  transition: border-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-eq-col:hover,
+[data-lang="antigravity"] .ag-eq-col:focus-within {
+  border-color: var(--ag-hairline-strong);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ag-spec-edge) calc(var(--ag-materiality) * 85%), transparent);
+}
+
+[data-lang="antigravity"] .ag-eq-db {
+  font-family: var(--ag-font-mono);
+  font-size: 9.5px;
+  color: var(--ag-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="antigravity"] .ag-eq-slider-box {
+  height: 68px;
+  width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-lang="antigravity"] .ag-eq-vrange {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 64px;
+  height: 16px;
+  transform: rotate(-90deg);
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+[data-lang="antigravity"] .ag-eq-vrange::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--ag-hairline-strong);
+  border-radius: 1px;
+}
+
+[data-lang="antigravity"] .ag-eq-vrange::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 9px;
+  height: 13px;
+  margin-top: -5px;
+  background: var(--ag-accent);
+  border: 1px solid var(--ag-bg);
+  border-radius: var(--ag-radius-sm);
+}
+
+[data-lang="antigravity"] .ag-eq-vrange::-moz-range-track {
+  height: 3px;
+  background: var(--ag-hairline-strong);
+  border-radius: 1px;
+}
+
+[data-lang="antigravity"] .ag-eq-vrange::-moz-range-thumb {
+  width: 9px;
+  height: 13px;
+  background: var(--ag-accent);
+  border: 1px solid var(--ag-bg);
+  border-radius: var(--ag-radius-sm);
+}
+
+[data-lang="antigravity"] .ag-eq-hz {
+  font-family: var(--ag-font-mono);
+  font-size: 9px;
+  color: var(--ag-ink-muted);
+}
+
+[data-lang="antigravity"] .ag-cutoff-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+}
+
+[data-lang="antigravity"] .ag-route-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+[data-lang="antigravity"] .ag-route-btn {
+  appearance: none;
+  padding: 5px 4px;
+  font-family: var(--ag-font-mono);
+  font-size: 9.5px;
+  color: var(--ag-ink-muted);
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease),
+    background-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-route-btn:hover {
+  color: var(--ag-ink);
+  border-color: var(--ag-hairline-strong);
+}
+
+[data-lang="antigravity"] .ag-route-btn[aria-selected="true"] {
+  color: var(--ag-accent);
+  border-color: var(--ag-accent);
+  background: color-mix(in srgb, var(--ag-accent) 10%, var(--ag-surface));
+}
+
+/* ==========================================================================
+   TAB 2: [mixer.ui] — 5-ANCESTOR LIVE SYNTHESIS MIXER
+   ========================================================================== */
+
+[data-lang="antigravity"] .ag-mixer-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+[data-lang="antigravity"] .ag-mx-preset {
+  appearance: none;
+  padding: 4px 7px;
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-muted);
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  cursor: pointer;
+  transition:
+    color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease),
+    background-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-mx-preset:hover {
+  color: var(--ag-ink);
+  border-color: var(--ag-hairline-strong);
+}
+
+[data-lang="antigravity"] .ag-mx-preset[aria-pressed="true"] {
+  color: var(--ag-accent-ink);
+  background: var(--ag-accent);
+  border-color: var(--ag-accent);
+  font-weight: 600;
+}
+
+[data-lang="antigravity"] .ag-mx-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+[data-lang="antigravity"] .ag-mx-control {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+}
+
+[data-lang="antigravity"] .ag-mx-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-muted);
+}
+
+[data-lang="antigravity"] .ag-mx-val {
+  color: var(--ag-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lang="antigravity"] .ag-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+[data-lang="antigravity"] .ag-swatch {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: var(--ag-radius);
+  border: 1px solid var(--ag-hairline-strong);
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-swatch:hover {
+  transform: scale(1.08);
+}
+
+[data-lang="antigravity"] .ag-swatch[aria-pressed="true"] {
+  outline: 2px solid var(--ag-ink);
+  outline-offset: 1px;
+}
+
+[data-lang="antigravity"] .ag-select {
+  width: 100%;
+  padding: 5px 7px;
+  background: var(--ag-well);
+  color: var(--ag-ink);
+  border: 1px solid var(--ag-hairline-strong);
+  border-radius: var(--ag-radius);
+  font-family: var(--ag-font-mono);
+  font-size: 10.5px;
+  outline: none;
+  cursor: pointer;
+}
+
+[data-lang="antigravity"] .ag-select:focus-visible {
+  border-color: var(--ag-accent);
+}
+
+[data-lang="antigravity"] .ag-seg-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+[data-lang="antigravity"] .ag-seg-btn {
+  appearance: none;
+  padding: 4px 5px;
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-muted);
+  background: var(--ag-well);
+  border: 1px solid var(--ag-hairline);
+  border-radius: var(--ag-radius);
+  cursor: pointer;
+  transition:
+    color var(--ag-motion-ms) var(--ag-ease),
+    border-color var(--ag-motion-ms) var(--ag-ease),
+    background-color var(--ag-motion-ms) var(--ag-ease);
+}
+
+[data-lang="antigravity"] .ag-seg-btn[aria-pressed="true"] {
+  color: var(--ag-accent);
+  border-color: var(--ag-accent);
+  background: color-mix(in srgb, var(--ag-accent) 12%, var(--ag-well));
+}
+
+[data-lang="antigravity"] .ag-mx-preview-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: var(--ag-pad-y) var(--ag-pad-x);
+  font-size: 11.5px;
+}
+
+/* ==========================================================================
+   TAB 3: [tokens.css] — LIVE EDITABLE ANTIGRAVITY IDE CODE EDITOR
+   ========================================================================== */
+
+[data-lang="antigravity"] .ag-ed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--ag-font-mono);
+  font-size: 10px;
+  color: var(--ag-ink-muted);
+}
+
+[data-lang="antigravity"] .ag-ed-status {
+  color: var(--ag-accent);
+}
+
+[data-lang="antigravity"] .ag-ed-textarea {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 205px;
+  padding: 9px 10px;
+  background: var(--ag-well);
+  color: var(--ag-ink);
+  border: 1px solid var(--ag-hairline-strong);
+  border-radius: var(--ag-radius);
+  font-family: var(--ag-font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  tab-size: 2;
+  box-shadow: inset 0 2px 6px color-mix(in srgb, var(--ag-well-depth) calc(var(--ag-materiality) * 85%), transparent);
+}
+
+[data-lang="antigravity"] .ag-ed-textarea:focus {
+  border-color: var(--ag-accent);
+}
+
+[data-lang="antigravity"] .ag-ed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+/* --- IDE Live Telemetry Status Footer --- */
+[data-lang="antigravity"] .ag-status-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 9px;
+  background: var(--ag-surface);
+  border-top: 1px solid var(--ag-hairline);
+  font-family: var(--ag-font-mono);
+  font-size: 9.5px;
+  color: var(--ag-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+[data-lang="antigravity"] .ag-status-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="antigravity"] .ag-status-right {
+  color: var(--ag-accent);
+  flex-shrink: 0;
+}
+
+[data-lang="antigravity"][data-sim="alert"] .ag-status-right {
+  color: var(--ag-alert);
+}
+
+/* ==========================================================================
+   CONTAINER-QUERY RESPONSIVE ADAPTATIONS (Narrow 320px vs Wide Studio View)
+   ========================================================================== */
+
+@container (max-width: 350px) {
+  [data-lang="antigravity"] .ag-ide-presets {
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid var(--ag-hairline);
+    justify-content: flex-start;
+  }
+
+  [data-lang="antigravity"] .ag-deck-stage {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+
+  [data-lang="antigravity"] .ag-art-well {
+    width: 60px;
+    height: 60px;
+  }
+
+  [data-lang="antigravity"] .ag-art-svg {
+    width: 46px;
+    height: 46px;
+  }
+
+  [data-lang="antigravity"] .ag-exp-fmt {
+    display: none;
+  }
+}
+
+@container (min-width: 560px) {
+  [data-lang="antigravity"] .ag-mx-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-lang="antigravity"] .ag-deck-stage {
+    grid-template-columns: 92px minmax(0, 1fr);
+    padding: 14px 16px;
+  }
+
+  [data-lang="antigravity"] .ag-art-well {
+    width: 92px;
+    height: 92px;
+  }
+
+  [data-lang="antigravity"] .ag-art-svg {
+    width: 68px;
+    height: 68px;
+  }
+
+  [data-lang="antigravity"] .ag-scope-well {
+    height: 124px;
+  }
+}

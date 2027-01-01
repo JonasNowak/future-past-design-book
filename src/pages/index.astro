@@ -1,0 +1,114 @@
+---
+import BookLayout from '../layouts/BookLayout.astro';
+import { DESIGNS } from '../designs/index.js';
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BookLayout
+  title="Cover & Index"
+  description="Interactive Design Book & 6-Column Comparative Observatory spanning Nothing OS, Teenage Engineering, Bauhaus, suckless, Metro UI, and Antigravity IDE."
+  activePath="/"
+>
+  <div class="book-wrap">
+    <section class="cover-hero">
+      <div>
+        <p class="book-kicker">VOL. 01 · COMPARATIVE INTERFACE ARCHIVE & SYNTHESIS LAB</p>
+        <h1 class="book-h1">Minimalism with Latent Material Complexity</h1>
+        <p class="book-lead">
+          Using the future to augment the design of the past. Five canonical design languages—<strong>Nothing OS</strong>,
+          <strong>Teenage Engineering</strong>, <strong>Bauhaus</strong>, <strong>suckless</strong>, and <strong>Metro UI</strong>—placed
+          side-by-side with a live <strong>6th Column: Antigravity IDE Synthesis Workbench</strong>. Every design system and
+          3-rendition JavaScript music mockup is authored independently by its own specialist subagent from measured source specs.
+        </p>
+        <div class="cover-actions">
+          <a href={`${B}/compare`} class="book-btn book-btn-primary">Open 6-Column Compare Observatory →</a>
+          <a href={`${B}/music`} class="book-btn">Launch 3-Rendition Music Studio</a>
+          <a href={`${B}/book/nothing`} class="book-btn">Start Reading Chapter 01</a>
+        </div>
+      </div>
+
+      <aside class="colophon-box" aria-label="Edition Colophon">
+        <p class="book-kicker" style="margin-bottom: 10px;">EDITION COLOPHON</p>
+        <div class="colophon-row">
+          <span class="colophon-key">Architecture</span>
+          <span class="colophon-val">Astro 5 · Vanilla CSS & JS</span>
+        </div>
+        <div class="colophon-row">
+          <span class="colophon-key">Authorship</span>
+          <span class="colophon-val">6 Isolated Specialist Subagents</span>
+        </div>
+        <div class="colophon-row">
+          <span class="colophon-key">Typography</span>
+          <span class="colophon-val">20 Local SIL OFL Binaries</span>
+        </div>
+        <div class="colophon-row">
+          <span class="colophon-key">Mockup Engine</span>
+          <span class="colophon-val">3 Renditions × 6 Dialects = 18 Views</span>
+        </div>
+        <div class="colophon-row">
+          <span class="colophon-key">Column 6</span>
+          <span class="colophon-val">Antigravity IDE + Live Synthesizer</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="plates-section">
+      <div class="chapter-section-head">
+        <div>
+          <p class="book-kicker">CHAPTER PLATES · LIVE SPECIMENS</p>
+          <h2 class="book-h2">Six Design Languages, Six Independent Artisans</h2>
+        </div>
+        <p style="font-size: 13px; color: var(--book-ink-2); margin: 0;">
+          Each cover plate renders live with its language’s authentic local fonts, palette, and procedural texture.
+        </p>
+      </div>
+
+      <div class="plates-grid">
+        {DESIGNS.map((d) => {
+          const defaultPalette = d.defaultMode === 'light' ? d.colors.light : d.colors.dark;
+          const bg = defaultPalette[0]?.hex || '#111111';
+          const fg = defaultPalette.find((c) => c.name.toLowerCase().includes('ink') || c.name.toLowerCase().includes('text') || c.name.toLowerCase().includes('fg') || c.name.toLowerCase().includes('foreground'))?.hex || (d.defaultMode === 'light' ? '#141210' : '#FFFFFF');
+          const accent = d.atomic?.palette?.[d.atomic.palette.length - 1] || '#D71921';
+          return (
+            <a href={`${B}/book/${d.id}`} class="plate-card">
+              <div
+                class={`plate-specimen ${d.atomic?.textureClass || ''}`}
+                data-lang={d.id}
+                data-mode={d.defaultMode || 'dark'}
+                style={`background-color: ${bg}; color: ${fg};`}
+              >
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span style={`font-family:${d.atomic?.monoFamily || 'monospace'}; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.8;`}>
+                    CH. 0{d.order} · {d.era}
+                  </span>
+                  <span style={`width:10px; height:10px; background:${accent}; display:inline-block; border-radius:${d.id === 'nothing' || d.id === 'teenage-engineering' ? '999px' : '0px'};`}></span>
+                </div>
+                <div>
+                  <div style={`font-family:${d.atomic?.typeFamily || 'sans-serif'}; font-weight:${d.atomic?.typeWeight || 600}; font-size:30px; line-height:1.08; letter-spacing:-0.02em;`}>
+                    {d.atomic?.sampleHeading || d.name}
+                  </div>
+                  <div style={`font-family:${d.atomic?.monoFamily || 'monospace'}; font-size:11px; margin-top:8px; opacity:0.75;`}>
+                    {d.typography.display} / {d.typography.mono} · {d.geometry.grid}
+                  </div>
+                </div>
+              </div>
+
+              <div class="plate-meta">
+                <div class="plate-head">
+                  <span class="book-h3" style="margin:0;">{d.name}</span>
+                  <span class="plate-agent">{d.authorAgent}</span>
+                </div>
+                <p style="margin:0; font-size:13px; color: var(--book-ink-2);">{d.tagline}</p>
+                <div class="plate-swatches" aria-label="Primary palette strip">
+                  {(d.atomic?.palette || []).map((hex) => (
+                    <span class="plate-swatch" style={`background:${hex};`} title={hex}></span>
+                  ))}
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+</BookLayout>
