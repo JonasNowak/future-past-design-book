@@ -36,7 +36,7 @@ fs.rmSync(TMP_OUT, { recursive: true, force: true });
 
 // Inline vendored SIL OFL fonts as base64 data URIs
 const fontsCssRaw = fs.readFileSync(path.join(ROOT, 'src/styles/fonts.css'), 'utf8');
-const inlinedFontsCss = fontsCssRaw.replace(/url\("\/fonts\/([^"]+)"\)/g, (_m, fname) => {
+const inlinedFontsCss = fontsCssRaw.replace(/url\("(?:\/future-past-design-book)?\/fonts\/([^"]+)"\)/g, (_m, fname) => {
   const fp = path.join(ROOT, 'public/fonts', fname);
   const buf = fs.readFileSync(fp);
   const mime = fname.endsWith('.woff2') ? 'font/woff2' : 'font/ttf';
@@ -50,7 +50,7 @@ const html = `<!doctype html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Future-Past Design Book — 6 Systems &amp; Live Antigravity IDE</title>
+  <title>Future-Past Design Book — 7 Systems including DE-CLARUS</title>
   <style>
 ${inlinedFontsCss}
 ${bookCss}
@@ -62,11 +62,11 @@ ${bundledDesignCss}
     <div class="book-nav-inner">
       <a href="#/" class="book-brand">
         <span>FUTURE—PAST</span>
-        <span class="book-brand-folio">DESIGN MONOGRAPH · 6 SYSTEMS</span>
+        <span class="book-brand-folio">DESIGN MONOGRAPH · 7 SYSTEMS</span>
       </a>
       <nav class="book-nav-links" aria-label="Primary navigation">
         <a href="#/" class="book-nav-link" data-route="/">Cover</a>
-        <a href="#/compare" class="book-nav-link" data-route="/compare">Compare (6-Col)</a>
+        <a href="#/compare" class="book-nav-link" data-route="/compare">Compare</a>
         <a href="#/music" class="book-nav-link" data-route="/music">Music Studio (3×)</a>
         <span class="book-nav-sep" aria-hidden="true"></span>
         <a href="#/book/nothing" class="book-nav-link" data-route="/book/nothing">01 Nothing</a>
@@ -75,6 +75,7 @@ ${bundledDesignCss}
         <a href="#/book/suckless" class="book-nav-link" data-route="/book/suckless">04 suckless</a>
         <a href="#/book/metro" class="book-nav-link" data-route="/book/metro">05 Metro</a>
         <a href="#/book/antigravity" class="book-nav-link" data-route="/book/antigravity">06 Antigravity</a>
+        <a href="#/book/de-clarus" class="book-nav-link" data-route="/book/de-clarus">07 DE-CLARUS</a>
       </nav>
     </div>
   </header>

@@ -10,6 +10,7 @@ const RADAR_COLORS = {
   suckless: '#005577',
   metro: '#008A00',
   antigravity: '#0284C7',
+  'de-clarus': '#5B7A94',
 };
 
 let activeCleanup = [];

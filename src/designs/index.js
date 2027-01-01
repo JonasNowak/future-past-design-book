@@ -5,6 +5,7 @@ import './bauhaus/tokens.css';
 import './suckless/tokens.css';
 import './metro/tokens.css';
 import './antigravity/tokens.css';
+import './de-clarus/tokens.css';
 
 import { spec as nothingSpec, mountPrimitives as nothingPrimitives } from './nothing/spec.js';
 import { mountMusicMockup as nothingMusic } from './nothing/music-mockup.js';
@@ -24,6 +25,9 @@ import { mountMusicMockup as metroMusic } from './metro/music-mockup.js';
 import { spec as antigravitySpec, mountPrimitives as antigravityPrimitives } from './antigravity/spec.js';
 import { mountMusicMockup as antigravityMusic } from './antigravity/music-mockup.js';
 
+import { spec as deClarusSpec, mountPrimitives as deClarusPrimitives } from './de-clarus/spec.js';
+import { mountMusicMockup as deClarusMusic } from './de-clarus/music-mockup.js';
+
 export const DESIGNS = [
   { ...nothingSpec, mountPrimitives: nothingPrimitives, mountMusicMockup: nothingMusic },
   { ...teSpec, mountPrimitives: tePrimitives, mountMusicMockup: teMusic },
@@ -31,6 +35,7 @@ export const DESIGNS = [
   { ...sucklessSpec, mountPrimitives: sucklessPrimitives, mountMusicMockup: sucklessMusic },
   { ...metroSpec, mountPrimitives: metroPrimitives, mountMusicMockup: metroMusic },
   { ...antigravitySpec, mountPrimitives: antigravityPrimitives, mountMusicMockup: antigravityMusic },
+  { ...deClarusSpec, mountPrimitives: deClarusPrimitives, mountMusicMockup: deClarusMusic },
 ].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
 export const DESIGN_MAP = Object.fromEntries(DESIGNS.map((d) => [d.id, d]));
